@@ -629,7 +629,7 @@ function montaHoje(){
 }
 function montaIdeiaHoje(){
   const d=hoje(), p=ideiaDoDia(d,produtoSemana(d).id);
-  $("#ideiaHoje").innerHTML=`<div class="idea" style="border:0;padding-bottom:4px"><div class="em"><div>${p.em}</div></div><div style="flex:1"><h4>${p.nome}</h4><p>${p.preco} · palavra <span class="kw">${p.kw}</span><br>Resolve: ${p.dor}.</p><div class="row"><button class="btn sm g" data-act="dia">Fazer story de oferta hoje</button><button class="btn sm" data-act="sem" data-id="${p.id}">Usar na semana</button></div></div></div>`;
+  $("#ideiaHoje").innerHTML=`<div class="idea" style="border:0;padding-bottom:4px"><div class="em"><div>${p.em}</div></div><div style="flex:1"><h4>${p.nome}</h4><p>${p.preco} · palavra <span class="kw">${p.kw}</span><br>Pra quem ${p.dor}.</p><div class="row"><button class="btn sm g" data-act="dia">Fazer story de oferta hoje</button><button class="btn sm" data-act="sem" data-id="${p.id}">Usar na semana</button></div></div></div>`;
 }
 function textoCompleto(){const h=$("#eHead").value.trim(),b=$("#eBody").value.trim(),c=$("#eCta").value.trim(),k=$("#eKw").value.trim();return [h,b,c+(k?" 👇":"")].filter(Boolean).join("\n\n")}
 
@@ -637,7 +637,7 @@ function textoCompleto(){const h=$("#eHead").value.trim(),b=$("#eBody").value.tr
 function montaSemana(){
   const d=hoje(), p=produtoSemana(d), seg=segundaDe(d);
   const sel=$("#selProd"); sel.innerHTML=todos().map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${x.em||"⭐"} ${x.nome} (${x.preco})</option>`).join("");
-  $("#selInfo").textContent=`Palavra da oferta: ${p.kw}. Resolve: ${p.dor}.`;
+  $("#selInfo").textContent=`Palavra da oferta: ${p.kw}. Pra quem ${p.dor}.`;
   const v=DB.var[dKey(d)+"_semana"]||0;
   let html="";
   for(let i=0;i<7;i++){
