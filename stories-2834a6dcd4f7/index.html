@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stories que Vendem</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stories">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --g:linear-gradient(45deg,#feda75 0%,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5 100%);
+  --pink:#d62976; --orange:#fa7e1e; --purple:#962fbf; --blue:#4f5bd5; --yellow:#feda75;
+  --bg:#000; --card:#121212; --card2:#1c1c1e; --line:#2a2a2e; --tx:#f5f5f5; --mut:#a8a8a8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.45}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hd{display:flex;align-items:center;gap:12px;padding:12px 0}
+.ring{width:42px;height:42px;border-radius:50%;background:var(--g);padding:3px;flex:none}
+.ring>div{width:100%;height:100%;border-radius:50%;background:#000;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ring>div span{width:100%;height:100%;border-radius:50%;background:#1c1c1e;display:flex;align-items:center;justify-content:center}
+.hd h1{font-size:18px;margin:0;font-weight:700}
+.hd small{color:var(--mut);display:block;font-size:13px}
+.gtext{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(0,0,0,.95);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;background:none;border:0;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;font-family:inherit}
+nav.tabs button .ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;padding:2px}
+nav.tabs button.on{color:#fff;font-weight:600}
+nav.tabs button.on .ic{background:var(--g)}
+nav.tabs button.on .ic i{background:#000;border-radius:50%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-style:normal}
+nav.tabs button .ic i{font-style:normal}
+@media(min-width:900px){nav.tabs{top:auto;max-width:560px;margin:0 auto;bottom:14px;border:1px solid var(--line);border-radius:20px}}
+section.tab{display:none;padding:18px 0 10px}
+section.tab.on{display:block}
+h2{font-size:22px;margin:4px 0 4px;line-height:1.2}
+h3{font-size:16px;margin:0 0 8px}
+p.mut,.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.gb{position:relative;border:0;background:var(--card)}
+.gb::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1.5px;background:var(--g);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--card2);color:#fff;letter-spacing:.2px}
+.pill.g{background:var(--g)}
+.pill.o{background:rgba(250,126,30,.16);color:#ffb37a}
+.pill.p{background:rgba(214,41,118,.18);color:#ff8cc0}
+.pill.b{background:rgba(79,91,213,.2);color:#a9b0ff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:0;border-radius:12px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:#fff;background:var(--card2);display:inline-flex;align-items:center;gap:7px}
+.btn.g{background:var(--g)}
+.btn.w{background:#fff;color:#000}
+.btn.sm{padding:8px 11px;font-size:13px;border-radius:10px}
+.btn:active{transform:scale(.97)}
+.grid2{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:860px){.grid2{grid-template-columns:360px 1fr;align-items:start}}
+.phone{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#222;box-shadow:0 0 0 1px var(--line)}
+.phone canvas{width:100%;height:100%;display:block}
+.sbar{position:absolute;top:8px;left:10px;right:10px;height:3px;border-radius:3px;background:rgba(255,255,255,.45)}
+.sbar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:#fff;border-radius:3px}
+.suser{position:absolute;top:18px;left:12px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.suser .ring{width:26px;height:26px;padding:2px}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+input[type=text],input[type=number],textarea,select{width:100%;background:#0b0b0d;border:1px solid var(--line);color:#fff;border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+textarea.h{min-height:58px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink)}
+.days{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.days{grid-template-columns:1fr 1fr}}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.day.today{border-color:transparent;box-shadow:0 0 0 2px var(--pink)}
+.day .dt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.story-txt{white-space:pre-line;font-size:14px;background:#0b0b0d;border-radius:12px;padding:12px;margin:8px 0;border:1px solid var(--line)}
+.story-txt b.hl{display:block;font-size:15px;margin-bottom:6px}
+.kw{color:#ff6fb0;font-weight:800}
+.idea{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.idea:first-child{border-top:0}
+.idea .em{width:44px;height:44px;border-radius:50%;background:var(--g);padding:2px;flex:none}
+.idea .em div{width:100%;height:100%;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;font-size:20px}
+.idea h4{margin:0 0 2px;font-size:15px}
+.idea p{margin:2px 0 8px;font-size:13px;color:var(--mut)}
+ol.steps,ul.ck{padding-left:20px;margin:6px 0}
+ol.steps li,ul.ck li{margin:7px 0}
+.tip{font-size:13px;color:var(--mut);background:#0b0b0d;border-radius:12px;padding:10px 12px;border-left:3px solid var(--orange);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#fff;color:#000;font-weight:700;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:9px 6px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.seg button.on{background:#fff;color:#000}
+.empty{text-align:center;color:var(--mut);padding:24px 10px}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.stars{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <div class="ring"><div><span>📲</span></div></div>
+  <div><h1>Stories <span class="gtext">que Vendem</span></h1><small id="hdDate"></small></div>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOJE -->
+<section class="tab on" id="t-hoje">
+  <div class="row" style="justify-content:space-between">
+    <div><span class="pill g" id="faseTag"></span></div>
+    <div class="seg" id="modoSeg" style="flex:1;min-width:260px">
+      <button data-m="semana" class="on">Produto da semana</button>
+      <button data-m="dia">Produto do dia</button>
+    </div>
+  </div>
+  <h2 id="hojeTit" style="margin-top:12px"></h2>
+  <p class="mut" id="hojeDica" style="margin:4px 0 0"></p>
+
+  <div class="grid2" style="margin-top:16px">
+    <div>
+      <div class="phone">
+        <canvas id="cv" width="1080" height="1920"></canvas>
+        <div class="sbar"></div>
+        <div class="suser"><div class="ring"><div><span style="font-size:11px">A</span></div></div>alinetransforma <span style="opacity:.7;font-weight:400">2 h</span></div>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        <label class="btn sm" for="foto">📷 Escolher foto</label>
+        <input type="file" id="foto" accept="image/*" hidden>
+        <select id="pos" style="width:auto;padding:8px 10px;font-size:14px">
+          <option value="top">Texto no topo</option>
+          <option value="mid">Texto no meio</option>
+          <option value="bot">Texto embaixo</option>
+        </select>
+        <button class="btn sm g" id="baixar">⬇️ Baixar story</button>
+      </div>
+      <p class="hint" style="text-align:center" id="fotoDica"></p>
+    </div>
+
+    <div>
+      <div class="card gb" style="margin-top:0">
+        <div class="row" style="justify-content:space-between">
+          <h3 style="margin:0">Texto do story de hoje</h3>
+          <button class="btn sm" id="outra">🔄 Outra versão</button>
+        </div>
+        <label class="f">Headline (1 linha, com emoji)</label>
+        <textarea class="h" id="eHead"></textarea>
+        <div class="row" style="margin-top:6px"><button class="btn sm" id="trocaHead">✨ Outra headline</button><button class="btn sm" data-copy="eHead">Copiar</button></div>
+        <label class="f">Texto curto (cada frase puxa a próxima)</label>
+        <textarea id="eBody"></textarea>
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-copy="eBody">Copiar texto</button></div>
+        <label class="f">Chamada final</label>
+        <textarea class="h" id="eCta"></textarea>
+        <label class="f">Palavra-chave (pinte de outra cor no Instagram)</label>
+        <input type="text" id="eKw" maxlength="20">
+        <div class="row" style="margin-top:14px">
+          <button class="btn g" id="copiaTudo">📋 Copiar tudo</button>
+          <button class="btn" id="copiaIA">🤖 Copiar pra ajustar na IA</button>
+          <button class="btn" id="salvar">⭐ Salvar</button>
+        </div>
+      </div>
+
+      <div class="card" id="dmCard">
+        <h3>💬 Mensagem automática do direct</h3>
+        <p class="mut" style="margin:0 0 8px;font-size:14px">Cole isso no ManyChat pra quem comentar a palavra.</p>
+        <div class="story-txt" id="dmTxt"></div>
+        <button class="btn sm" id="copiaDm">Copiar mensagem</button>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3 style="margin:0">💡 Ideia pra vender hoje</h3><span class="pill o">muda todo dia</span></div>
+        <div id="ideiaHoje"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMANA -->
+<section class="tab" id="t-semana">
+  <h2>Plano da semana</h2>
+  <p class="mut" style="margin-top:2px">Seg a qua: aquece falando do problema ou do resultado, sem dizer o que é. Qui e sex: abre a oferta com 1 story. Sáb e dom: só conexão.</p>
+  <div class="card gb">
+    <label class="f" style="margin-top:0">Produto desta semana</label>
+    <select id="selProd"></select>
+    <p class="hint" id="selInfo"></p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm" id="sorteia">🎲 Sugerir outro</button>
+      <button class="btn sm" id="irCriar">➕ Usar um produto meu</button>
+    </div>
+  </div>
+  <div class="days" id="dias"></div>
+</section>
+
+<!-- IDEIAS -->
+<section class="tab" id="t-ideias">
+  <h2>Ideias de produtos baratos</h2>
+  <p class="mut" style="margin-top:2px">Pra vender no direct depois do story. Os preços dos seus produtos atuais são sugestões: confira antes de usar.</p>
+  <div class="seg" id="filtroSeg" style="margin-top:12px">
+    <button data-f="todos" class="on">Todos</button>
+    <button data-f="meu">Já tenho</button>
+    <button data-f="novo">Ideias novas</button>
+    <button data-f="custom">Meus</button>
+  </div>
+  <div class="card" id="listaIdeias" style="padding-top:4px;padding-bottom:4px"></div>
+
+  <div class="card gb" id="criarCard">
+    <h3>➕ Cadastrar um produto meu</h3>
+    <p class="mut" style="margin:0;font-size:14px">A ferramenta monta os stories da semana com ele.</p>
+    <label class="f">Nome do produto</label><input type="text" id="cNome" placeholder="Ex.: Planilha de preço certo">
+    <div class="row" style="gap:10px;flex-wrap:nowrap">
+      <div style="flex:1"><label class="f">Preço</label><input type="text" id="cPreco" placeholder="R$ 19,90"></div>
+      <div style="flex:1"><label class="f">Palavra-chave</label><input type="text" id="cKw" placeholder="PREÇO" maxlength="20"></div>
+    </div>
+    <label class="f">Como era antes (no passado, sem "eu")</label><input type="text" id="cDor" placeholder="vendia bem e não sobrava dinheiro no fim do mês">
+    <label class="f">Resultado que conseguiu (começando com verbo)</label><input type="text" id="cRes" placeholder="ver lucro de verdade em cada venda">
+    <label class="f">O que te ajudou</label><input type="text" id="cAj" placeholder="uma planilha simples de preço">
+    <label class="f">Começo da chamada final</label><input type="text" id="cPara" placeholder="Pra acertar teu preço ainda hoje">
+    <div class="row" style="margin-top:14px"><button class="btn g" id="cSalvar">Salvar produto</button></div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section class="tab" id="t-metodo">
+  <h2>O método do story único</h2>
+  <p class="mut" style="margin-top:2px">O que a Stella ensina nas duas aulas, organizado pra você seguir.</p>
+
+  <div class="card gb">
+    <h3>📲 A estrutura (menos de 10 minutos)</h3>
+    <ol class="steps">
+      <li><b>Uma foto que chama atenção</b> e conversa com o texto (você fazendo algo, o produto, o resultado).</li>
+      <li><b>Headline de 1 linha, no máximo 2, com emoji.</b> Ela tem um único trabalho: fazer a pessoa parar de passar os stories.</li>
+      <li><b>Texto de 6 a 7 linhas.</b> A primeira frase existe pra pessoa ler a segunda, a segunda pra ler a terceira. A cada frase a pessoa pensa "opa, como assim?".</li>
+      <li><b>Chamada com contexto:</b> "Pra [benefício], comenta PALAVRA", com a palavra pintada de outra cor e um 👇 ou setinha.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>🔑 A palavra-chave</h3>
+    <ul class="ck">
+      <li>Curta e fácil de digitar, sem preguiça e sem erro.</li>
+      <li>Melhor ainda se for o nome do produto ou da mudança que ele traz.</li>
+      <li>Palavras de compromisso também funcionam: EU QUERO, TÔ DENTRO.</li>
+      <li>Você pode configurar a automação pra responder só quem digitar a palavra certa. Isso treina sua audiência a prestar atenção.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Por que pedir comentário e não colocar link</h3>
+    <p style="margin:0">Segundo ela, o story com figurinha de link chega a cerca de 1/5 das pessoas que o story com comentário alcança. Cada comentário faz o Instagram entregar pra mais gente, que comenta também, e vira uma bola de neve. Ela mostra stories com 58 mil e 76 mil de alcance e de 1.700 a 3.800 comentários.</p>
+  </div>
+
+  <div class="card">
+    <h3>🤖 O funil por trás</h3>
+    <ol class="steps">
+      <li>Pessoa comenta a palavra no story.</li>
+      <li>A automação (ManyChat) manda no direct a mensagem com o link.</li>
+      <li>O link vai direto pro checkout, o mais simples possível. O checkout "feinho" dela é o que mais converte.</li>
+      <li>O destino pode ser produto barato, isca gratuita, ferramenta ou link de parceria.</li>
+    </ol>
+    <div class="tip">No ManyChat: crie a automação "Comentário em story", coloque a palavra-chave e escreva a mensagem com o link. A aba Hoje já te dá a mensagem pronta.</div>
+  </div>
+
+  <div class="card">
+    <h3>♻️ Pulos do gato</h3>
+    <ul class="ck">
+      <li><b>Reposte os campeões.</b> Ela postou o melhor story 3 vezes e vendeu o mesmo nas 3. Use a aba Salvos pra guardar os seus.</li>
+      <li><b>IA como revisora:</b> ela tira print do story pronto e pede "ajusta pra converter 20x mais". Usa só o que fizer sentido (às vezes só o título).</li>
+      <li><b>Crianças:</b> não mostre o rosto. Só mãozinha, de costas ou desfocado. Prefira fotos suas.</li>
+      <li>Ela trocou os stories de "novelinha", que tomavam o dia, por esse formato de 1 story só.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🧲 Modelos de headline que funcionaram pra ela</h3>
+    <ul class="ck" id="modelosHead"></ul>
+  </div>
+</section>
+
+<!-- SALVOS -->
+<section class="tab" id="t-salvos">
+  <h2>Meus campeões</h2>
+  <p class="mut" style="margin-top:2px">Guarde os stories que deram certo e anote quantos comentários tiveram. Story campeão se reposta.</p>
+  <div id="listaSalvos"></div>
+  <div class="card">
+    <h3>💾 Backup</h3>
+    <p class="mut" style="margin:0 0 10px;font-size:14px">Seus dados ficam só neste aparelho. Pra passar do computador pro celular, copie o backup e cole no outro.</p>
+    <div class="row"><button class="btn sm" id="bkCopiar">Copiar backup</button><button class="btn sm" id="bkColar">Colar backup</button></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="tabs">
+  <button data-t="hoje" class="on"><span class="ic"><i>📲</i></span>Hoje</button>
+  <button data-t="semana"><span class="ic"><i>🗓️</i></span>Semana</button>
+  <button data-t="ideias"><span class="ic"><i>💡</i></span>Ideias</button>
+  <button data-t="metodo"><span class="ic"><i>📖</i></span>Método</button>
+  <button data-t="salvos"><span class="ic"><i>⭐</i></span>Salvos</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== DADOS ================== */
+const PRODUTOS = [
+ {id:"pwv", tipo:"meu", em:"📲", nome:"Protocolo WhatsApp que Vende", preco:"R$ 67", kw:"GRUPO",
+  dor:"mandava oferta no grupo de WhatsApp e ninguém respondia",
+  res:"vender toda semana pelo grupo sem correr atrás de cliente no privado",
+  aj:"uma sequência de 7 mensagens pro grupo",
+  para:"Pra fazer teu grupo vender ainda essa semana",
+  heads:["Meu grupo de WhatsApp vende sozinho 📲","Grupo cheio e ninguém compra? 😶","7 mensagens que fazem o grupo vender 💸"],
+  corpos:["Eu mandava oferta no grupo e ouvia o silêncio.\nAté entender que grupo não vende com oferta solta.\nVende com sequência.\nHoje eu sigo 7 dias de mensagens, cada uma com um papel.\nUma acorda, outra cria vontade, outra abre a venda.\nE a cliente chega no privado perguntando como paga.",
+          "Tinha semana que eu achava que meu grupo tinha morrido.\nNinguém respondia nada.\nO problema não era o grupo.\nEra a ordem das mensagens.\nEnquete, spoiler, desejo, oferta.\nNessa ordem, o grupo volta a conversar com você."]},
+ {id:"sl", tipo:"meu", em:"🔥", nome:"Sequência Lucrativa (stories prontos)", preco:"R$ 27", kw:"STORIES",
+  dor:"abria a câmera dos stories e não saía nada",
+  res:"postar stories que vendem em poucos minutos por dia",
+  aj:"sequências de stories prontas, só trocando pro meu produto",
+  para:"Pra nunca mais travar nos stories",
+  heads:["Parei de travar nos stories 🤯","Stories prontos que vendem 🔥","Eu não invento mais stories do zero 🙌"],
+  corpos:["Eu abria o Instagram, olhava a câmera e não saía nada.\nPostava uma foto do café e pronto.\nAté entender que story que vende tem ordem.\nPergunta, problema, solução, prova, convite.\nHoje eu pego uma sequência pronta e troco pro meu produto.\nLevo 15 minutos e o direct começa a mexer.",
+          "Story bonito não paga boleto.\nEu postava todo dia e ninguém perguntava o preço.\nO que mudou foi parar de improvisar.\nAgora eu sigo sequências que já foram testadas.\nCada tela puxa a próxima.\nE no final a pessoa já sabe o que fazer."]},
+ {id:"pv", tipo:"meu", em:"🛍️", nome:"Perfil Vendedor", preco:"R$ 49,90", kw:"PERFIL",
+  dor:"via gente entrando no meu perfil e saindo sem comprar",
+  res:"ter um perfil que explica sozinho o que eu vendo e como comprar",
+  aj:"ajustar 5 pontos do perfil: nome, bio, link, destaques e fixados",
+  para:"Pra arrumar teu perfil ainda hoje",
+  heads:["Arrumei 5 coisas no perfil e o direct mexeu 👀","Teu perfil pode estar espantando cliente 😬","O perfil que vende antes de você falar 🛍️"],
+  corpos:["Gente entrava no meu perfil e saía em segundos.\nEu achava que era o conteúdo.\nEra o perfil.\nNome que não dizia o que eu vendo, bio sem direção, link perdido.\nArrumei 5 pontos numa tarde.\nE o \"como compra?\" começou a aparecer."]},
+ {id:"seg", tipo:"meu", em:"📈", nome:"Desafio Seguidores Todo Dia", preco:"R$ 67", kw:"SEGUIR",
+  dor:"achava que não vendia porque tinha poucos seguidores",
+  res:"ganhar seguidor com cara de cliente todo dia",
+  aj:"um jeito de postar que atrai quem compra, não só quem curte",
+  para:"Pra atrair quem compra de verdade",
+  heads:["Seguidor que compra, não seguidor fantasma 👻","Poucos seguidores não é o teu problema 🤫"],
+  corpos:["Eu tinha poucos seguidores e achava que era por isso que não vendia.\nMas o problema era outro.\nQuem chegava não era cliente.\nQuando comecei a postar pra atrair quem compra,\nveio menos curioso e mais gente perguntando preço.\nCada seguidor novo agora tem cara de cliente."]},
+ {id:"cal", tipo:"meu", em:"🗓️", nome:"Calendário de Vendas", preco:"confira o preço", kw:"DATAS",
+  dor:"lembrava das datas que vendem faltando 3 dias",
+  res:"saber o que vender em cada mês com antecedência",
+  aj:"um calendário com as datas e a campanha de cada uma",
+  para:"Pra não perder nenhuma data que vende",
+  heads:["Nunca mais perdi uma data que vende 🗓️","Faltando 3 dias pro Dia das Mães, de novo? 😅"],
+  corpos:["Eu sempre lembrava do Dia das Mães faltando 3 dias.\nCorria, fazia arte, mandava no grupo...\ne vendia metade do que podia.\nAgora eu olho o mês com antecedência.\nSei a data, o produto e a campanha antes de começar.\nVender virou rotina, não susto."]},
+ {id:"preco", tipo:"novo", em:"🧮", nome:"Planilha do Preço Certo", preco:"R$ 19,90", kw:"PREÇO",
+  dor:"vendia bem e não sobrava dinheiro no fim do mês",
+  res:"ver lucro de verdade em cada venda",
+  aj:"uma planilha simples que mostra o preço certo",
+  para:"Pra descobrir hoje se teu preço está certo",
+  heads:["Eu vendia e não sobrava nada 😮‍💨","Teu preço pode estar te deixando no zero 🧮","A conta que mudou meu lucro 💰"],
+  corpos:["Eu vendia bem e o dinheiro sumia.\nAchava que era gasto demais.\nEra preço errado.\nEu não colocava embalagem, taxa da maquininha, meu tempo.\nQuando passei tudo numa planilha simples, levei um susto.\nAjustei o preço e, pela primeira vez, sobrou."]},
+ {id:"enq", tipo:"novo", em:"📊", nome:"50 Enquetes que Vendem", preco:"R$ 9,90", kw:"ENQUETE",
+  dor:"fazia enquete de 'qual cor vocês preferem' e não vendia nada",
+  res:"abrir conversa de venda no direct todo dia",
+  aj:"enquetes que fazem a cliente se ver usando o produto",
+  para:"Pra abrir conversa de venda amanhã cedo",
+  heads:["A enquete que abre venda no direct 📊","Pare de perguntar \"qual cor você prefere\" 🙅‍♀️"],
+  corpos:["Enquete pra mim era \"qual cor vocês preferem?\".\nEra legal, mas não vendia nada.\nAté eu aprender a fazer pergunta que abre venda.\nPergunta que faz a cliente se ver usando o produto.\nQuem responde, eu chamo no direct.\nE muitas dessas conversas terminam em pedido."]},
+ {id:"caro", tipo:"novo", em:"💬", nome:"Respostas Prontas pro \"Tá Caro\"", preco:"R$ 14,90", kw:"CARO",
+  dor:"dava desconto na hora sempre que alguém dizia 'tá caro'",
+  res:"fechar a venda sem baixar o preço",
+  aj:"uma resposta certa pra cada tipo de 'tá caro'",
+  para:"Pra nunca mais travar no \"tá caro\"",
+  heads:["Parei de dar desconto quando dizem \"tá caro\" 🙅‍♀️","O que eu respondo quando dizem \"tá caro\" 👀"],
+  corpos:["\"Tá caro\" me deixava sem chão.\nEu dava desconto na hora, com medo de perder a venda.\nAté entender que quase nunca é sobre o preço.\nÉ sobre a pessoa não ter entendido o valor.\nHoje eu tenho a resposta certa pra cada \"tá caro\".\nE parei de vender no desconto."]},
+ {id:"bio", tipo:"novo", em:"✍️", nome:"Bio que Vende (20 modelos)", preco:"R$ 9,90", kw:"BIO",
+  dor:"tinha uma bio bonita e ninguém entendia o que eu vendia",
+  res:"fazer as pessoas clicarem no meu link",
+  aj:"uma bio de 3 linhas: o que vendo, pra quem e o que fazer agora",
+  para:"Pra arrumar tua bio em 5 minutos",
+  heads:["Troquei 3 linhas da bio e começaram a clicar 👆","Tua bio é vitrine, não cartão de visita ✍️"],
+  corpos:["Minha bio tinha frase bonita e emoji de coração.\nE ninguém entendia o que eu vendia.\nTroquei por 3 linhas simples:\no que eu vendo, pra quem e o que fazer agora.\nNa mesma semana começaram a clicar no link.\nBio não é cartão de visita, é vitrine."]},
+ {id:"camp", tipo:"novo", em:"🎯", nome:"Roteiro de Campanha de 7 Dias", preco:"R$ 27", kw:"CAMPANHA",
+  dor:"postava oferta do nada e torcia pra alguém comprar",
+  res:"ter cliente esperando a minha oferta chegar",
+  aj:"um roteiro de 7 dias: 3 aquecendo, 2 vendendo, 2 de conexão",
+  para:"Pra vender com plano já na próxima semana",
+  heads:["Minha cliente agora espera a oferta chegar 🎯","Eu vendia na sorte. Agora vendo com roteiro 🗓️"],
+  corpos:["Eu postava oferta do nada e torcia pra alguém comprar.\nNão era falta de cliente, era falta de plano.\nHoje cada semana tem um produto e um roteiro:\n3 dias aquecendo, 2 vendendo, 2 de conexão.\nA cliente já espera a oferta chegar.\nE quando abre, ela compra."]},
+ {id:"leg", tipo:"novo", em:"💸", nome:"30 Textos de Oferta pro Grupo", preco:"R$ 12,90", kw:"OFERTA",
+  dor:"escrevia 'Promoção! Chama no privado' e ninguém chamava",
+  res:"fazer a mesma oferta vender muito mais",
+  aj:"textos de oferta que contam pra quem é, o que resolve e até quando vale",
+  para:"Pra tua próxima oferta vender mais",
+  heads:["Mesma oferta, outro texto, o triplo de vendas 💸","\"Promoção, chama no privado\" não vende 😬"],
+  corpos:["Eu escrevia \"Promoção! Chama no privado\" e ficava esperando.\nNinguém chamava.\nAté eu entender que oferta precisa de uma história curta:\npra quem é, o que resolve, até quando vale.\nQuando mudei o texto, a mesma oferta vendeu muito mais.\nO produto era o mesmo. As palavras não."]},
+ {id:"foto", tipo:"novo", em:"📸", nome:"Checklist da Foto que Vende", preco:"R$ 9,90", kw:"FOTO",
+  dor:"tinha um produto lindo que na foto parecia de bazar",
+  res:"fazer foto que vende usando só o celular",
+  aj:"luz da janela, fundo limpo e o ângulo certo",
+  para:"Pra tua próxima foto já vender",
+  heads:["Minha foto parecia de bazar 😅","Não precisa de câmera cara pra vender 📸"],
+  corpos:["Meu produto era lindo pessoalmente.\nNa foto parecia coisa de bazar.\nEu achava que precisava de câmera cara.\nNão precisava.\nLuz da janela, fundo limpo e o ângulo certo.\nHoje a foto vende antes de eu falar o preço."]},
+ {id:"volta", tipo:"novo", em:"🔁", nome:"Mensagens de Pós-venda que Fazem Recomprar", preco:"R$ 14,90", kw:"VOLTA",
+  dor:"vendia uma vez e nunca mais via a cliente",
+  res:"fazer cliente comprar de novo sem gastar com anúncio",
+  aj:"3 mensagens simples depois da venda",
+  para:"Pra tua cliente voltar a comprar",
+  heads:["Quem já comprou é quem mais compra 🔁","Eu corria atrás de cliente nova à toa 🏃‍♀️"],
+  corpos:["Eu vendia uma vez e nunca mais via a cliente.\nCorria atrás de gente nova toda semana.\nAté perceber que quem já comprou é quem mais compra de novo.\nComecei a mandar 3 mensagens depois da venda.\nUma de cuidado, uma pedindo opinião, uma de novidade.\nE muita cliente voltou pra comprar."]},
+ {id:"loja", tipo:"novo", em:"🗂️", nome:"Catálogo do WhatsApp que Vende", preco:"R$ 14,90", kw:"LOJA",
+  dor:"respondia preço, tamanho e cor uma por uma o dia inteiro",
+  res:"ganhar horas no dia e vender mais",
+  aj:"o catálogo do WhatsApp Business montado do jeito certo",
+  para:"Pra parar de responder a mesma pergunta 50 vezes",
+  heads:["Parei de responder \"qual o preço?\" o dia todo 🙌","Meu WhatsApp virou uma lojinha 🗂️"],
+  corpos:["Toda cliente me perguntava as mesmas coisas.\nPreço, tamanho, cor, se tinha pronta entrega.\nEu respondia uma por uma o dia inteiro.\nAté montar o catálogo do WhatsApp do jeito certo.\nAgora eu mando o link e a cliente já chega escolhendo.\nGanhei horas no dia e vendi mais."]},
+ {id:"um", tipo:"novo", em:"⚡", nome:"1 Story que Vende (modelos prontos)", preco:"R$ 17", kw:"STORY",
+  dor:"fazia 15 stories de novelinha por dia e levava a tarde inteira",
+  res:"vender com 1 story só, em menos de 10 minutos",
+  aj:"uma foto, uma frase que faz parar e uma palavra pra comentar",
+  para:"Pra vender com 1 story amanhã",
+  heads:["1 story vendeu mais que 15 😳","Eu parei de fazer novelinha nos stories ⚡"],
+  corpos:["Eu fazia 15 stories por dia, contando novelinha.\nLevava a tarde inteira.\nHoje faço 1.\nUma foto, uma frase que faz parar e um texto curto.\nNo final, uma palavra pra comentar.\nE esse 1 story vende mais que os 15 juntos."]},
+ {id:"d27", tipo:"novo", em:"📅", nome:"Datas que Vendem em 2027 (por nicho)", preco:"R$ 9,90", kw:"2027",
+  dor:"via a data comercial chegar sem nada pronto",
+  res:"chegar em cada data com a campanha pronta",
+  aj:"uma lista de datas do meu nicho com uma ideia de campanha pra cada",
+  para:"Pra começar 2027 sem perder nenhuma data",
+  heads:["Meu 2027 já tem campanha pra cada data 📅","Todo ano a data chegava e eu sem nada 😩"],
+  corpos:["Todo ano era a mesma coisa:\na data chegava e eu não tinha nada pronto.\nPra 2027 eu fiz diferente.\nAnotei todas as datas que vendem no meu nicho\ne, pra cada uma, uma ideia de campanha.\nAgora eu não perco mais venda por esquecimento."]},
+ {id:"sexta", tipo:"novo", em:"🎉", nome:"Sexta da Oferta Relâmpago (modelo)", preco:"R$ 9,90", kw:"SEXTA",
+  dor:"via meu grupo virar um deserto na sexta-feira",
+  res:"vender num dia o que eu vendia na semana",
+  aj:"um dia fixo de oferta relâmpago no grupo",
+  para:"Pra tua sexta virar dia de venda",
+  heads:["Minhas clientes esperam a sexta chegar 🎉","Sexta-feira virou meu melhor dia de venda 💸"],
+  corpos:["Sexta-feira meu grupo era um deserto.\nAté eu criar um dia só de oferta relâmpago.\nProduto escolhido, preço especial e prazo curto.\nAs clientes começaram a esperar a sexta.\nTem cliente que entra no grupo só por causa dela.\nE eu vendo num dia o que vendia na semana."]},
+ {id:"dm", tipo:"novo", em:"✉️", nome:"Atendimento no Direct que Fecha", preco:"R$ 19,90", kw:"DIRECT",
+  dor:"via a cliente pedir o preço no direct e sumir",
+  res:"transformar conversa no direct em Pix",
+  aj:"2 perguntas antes de falar o preço",
+  para:"Pra tua próxima conversa no direct virar venda",
+  heads:["Ela pedia o preço e sumia. Até eu mudar isso ✉️","O erro que faz a cliente sumir no direct 👻"],
+  corpos:["Muita gente me chamava no direct e sumia.\nEu respondia o preço e pronto, acabou a conversa.\nO erro era responder rápido demais.\nAgora eu faço 2 perguntas antes do preço.\nA cliente se sente atendida e entende o valor.\nE a conversa termina em Pix, não em \"vou pensar\"."]}
+];
+
+const AQUECE = [
+ [ // segunda: problema
+  p=>({h:"Isso me tirava o sono 😮‍💨", b:`Eu fazia tudo certinho e mesmo assim...\n${cap(p.dor)}.\nE o pior: eu achava que o problema era eu.\nNão era.\nEra uma coisa que ninguém tinha me ensinado.\nEssa semana eu vou te contar o que mudou.`, c:"Se isso também acontece com você, comenta EU", k:"EU"}),
+  p=>({h:"Me conta se é só comigo 🙋‍♀️", b:`Por muito tempo eu ${p.dor}.\nPostava, insistia, tentava de novo.\nE nada.\nAté que eu percebi um detalhe\nque mudou a forma como eu vendo.\nNos próximos dias eu te mostro qual é.`, c:"Se você já passou por isso, comenta EU", k:"EU"}),
+  p=>({h:"Ninguém fala disso, mas acontece muito 👀", b:`Sabe aquela fase em que a gente ${p.dor}?\nEu vivi isso por meses.\nAchava que era falta de seguidor, de sorte, de tempo.\nNão era nada disso.\nO problema estava num lugar que eu nem olhava.\nAté quinta você vai entender.`, c:"Quer saber onde estava o erro? Comenta EU", k:"EU"})
+ ],
+ [ // terça: resultado
+  p=>({h:"Foi aqui que virou a chave 🔑", b:`Lembra do que eu te contei ontem?\nQuando eu parei de fazer do jeito antigo,\nconsegui ${p.res}.\nNão foi sorte.\nNão foi ter mais seguidores.\nFoi uma mudança simples que quinta eu te mostro.`, c:"Quer que eu te avise primeiro? Comenta QUERO", k:"QUERO"}),
+  p=>({h:"O que mudou quando eu parei de insistir no errado 😌", b:`Hoje eu consigo ${p.res}.\nParece óbvio falando assim.\nMas eu levei muito tempo pra chegar aqui.\nE o caminho foi mais simples do que eu imaginava.\nTão simples que deu raiva de não ter feito antes.\nQuinta eu abro tudo.`, c:"Pra ser avisada primeiro, comenta QUERO", k:"QUERO"}),
+  p=>({h:"Eu não acreditei quando aconteceu 😳", b:`Durante muito tempo eu ${p.dor}.\nEssa semana eu consegui ${p.res}.\nE não, eu não fiz nada mirabolante.\nSó parei de fazer uma coisa\ne comecei a fazer outra.\nVou te contar qual foi.`, c:"Se você também quer isso, comenta QUERO", k:"QUERO"})
+ ],
+ [ // quarta: antecipação
+  p=>({h:"Amanhã eu abro uma coisa 🤫", b:`Essa semana eu te contei que ${p.dor}\ne que hoje eu consigo ${p.res}.\nMuita gente me pediu pra mostrar o caminho.\nEntão eu organizei tudo de um jeito simples.\nAmanhã eu abro, só pra quem estiver aqui.\nE vai ser baratinho.`, c:"Pra ser a primeira a saber, comenta AVISA", k:"AVISA"}),
+  p=>({h:"Recebi tanta mensagem que vou fazer isso 👇", b:`Desde segunda meu direct não para.\nTodo mundo perguntando como eu consegui ${p.res}.\nNão dá pra explicar pra cada uma no privado.\nEntão eu juntei tudo num lugar só.\nAmanhã eu mostro aqui.\nVai custar menos que um lanche.`, c:"Quer receber antes de todo mundo? Comenta AVISA", k:"AVISA"}),
+  p=>({h:"Última dica antes de amanhã 🔥", b:`Se hoje você está onde eu estava,\nquando eu ${p.dor},\no problema não é você.\nÉ o jeito que te ensinaram.\nAmanhã eu te mostro o que eu uso\npra ${p.res}.`, c:"Pra eu te mandar no direct, comenta AVISA", k:"AVISA"})
+ ]
+];
+
+const CONEXAO = [
+ ["Você tomando café, celular na mão","Nem todo dia é dia de venda grande. Mas todo dia é dia de não desistir. ☕"],
+ ["Você no seu cantinho de trabalho, de lado","Ninguém vê as horas que a gente passa aqui. Mas o resultado aparece. 🤍"],
+ ["Selfie sem filtro, cara de fim de semana","Empreender é isso: tem dia que é Pix, tem dia que é aprendizado. Os dois contam."],
+ ["Você andando na rua ou no mercado","Já reparou que a ideia boa sempre aparece quando a gente larga o celular? 😅"],
+ ["Você com caderno e caneta, planejando","Planejar no domingo é o meu jeito de não começar a segunda no susto. 📒"],
+ ["Céu ou pôr do sol da sua janela","Fazer até dar certo. Não tem outro segredo."],
+ ["Você rindo, foto espontânea","Motivação de empreendedora adulta é vendas e Pix. O resto é bônus. 😂"],
+ ["Mesa bagunçada com notebook e café","A vida real do negócio não é bonita igual no feed. E tá tudo bem."],
+ ["Você num lugar que te dá paz","Domingo é dia de recarregar. Segunda a gente volta com tudo."],
+ ["Você com seus bichinhos","Minha equipe de apoio emocional não cobra salário. 🐶"],
+ ["Você cozinhando ou comendo algo gostoso","Semana puxada pede uma comida boa no fim de semana. Merecido."],
+ ["Print de mensagem de cliente feliz (nome borrado)","É por mensagem assim que eu não largo isso aqui. 🥹"],
+ ["Você olhando pela janela, pensativa","Já pensei em desistir mais vezes do que eu conto. Ainda bem que continuei."],
+ ["Foto sua antiga, do começo do negócio","Se eu do começo me visse hoje, ia chorar. De alegria e de susto. 😂"],
+ ["Você descansando no sofá","Descansar também faz parte do trabalho. Aprendi isso tarde."],
+ ["Você ao ar livre, praça ou praia","Liberdade pra mim é escolher onde eu estou numa tarde de sábado."],
+ ["Café em cima da agenda aberta","Segunda tem coisa nova por aqui. Hoje é só café e paz. ☕"],
+ ["Você no espelho, arrumada","Me arrumei pra ninguém, só pra mim. Às vezes é isso que levanta o dia."],
+ ["Mãos segurando uma xícara ou o celular","Tem semana que a venda vem fácil. Tem semana que vem no detalhe. Eu sigo."],
+ ["Você trabalhando em pedidos ou materiais","Sábado também tem empreendedora trabalhando. E tá tudo bem amar o que faz."]
+];
+const FIGURINHAS = ["Caixinha: \"E o teu fim de semana, como tá?\"","Enquete: \"Você também trabalha no fim de semana?\" Sim / Às vezes","Figurinha de reação com emoji 🙋‍♀️","Enquete: \"Você descansa ou adianta a semana?\" Descanso / Adianto","Caixinha: \"Qual foi tua maior venda essa semana?\"","Controle deslizante com 😍 \"Quanto você precisava desse descanso?\""];
+
+const MODELOS_HEAD = ["Se você tem [situação], leia isso 👇","Confissão: eu nunca me imaginei fazendo isso 🫣","7 dias fazendo [X] e [resultado surpreendente]","Como sobrevivi a [situação difícil]","[Benefício] que você tem direito e não sabia","Metas de [mês] pra [situação]","O maior pulo do gato pra [resultado]","Como dar conta de [X] sem [Y]","Zero culpa de [fazer algo]","[Algo] mais barato em 3 segundos","De 0 a 3k com 1 story 🤯"];
+
+const FORMULAS_HEAD = [
+ p=>`O maior pulo do gato pra ${p.res} 🐈`,
+ p=>`Se você vende pelo Instagram, leia isso 👇`,
+ p=>`Confissão: eu ${p.dor} 🫣`,
+ p=>`O que me ajudou a ${p.res} 👇`
+];
+
+/* ================== UTIL ================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const LS="sqv_v1";
+let DB; try{DB=JSON.parse(localStorage.getItem(LS))||{}}catch(e){DB={}}
+DB.custom=DB.custom||[]; DB.semanas=DB.semanas||{}; DB.var=DB.var||{}; DB.salvos=DB.salvos||[]; DB.modo=DB.modo||"semana";
+function save(){try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copiado ✓")}
+function hoje(){return new Date()}
+function dayNum(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
+function dKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function segundaDe(d){const x=new Date(d);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);x.setHours(12,0,0,0);return x}
+function wKey(d){return dKey(segundaDe(d))}
+function todos(){return PRODUTOS.concat(DB.custom)}
+function prodById(id){return todos().find(p=>p.id===id)}
+function produtoSemana(d){
+  const k=wKey(d); if(DB.semanas[k]&&prodById(DB.semanas[k])) return prodById(DB.semanas[k]);
+  const n=Math.floor(dayNum(segundaDe(d))/7); return PRODUTOS[n%PRODUTOS.length];
+}
+function ideiaDoDia(d,skip){const n=dayNum(d);let i=(n*7+3)%PRODUTOS.length;if(PRODUTOS[i].id===skip)i=(i+1)%PRODUTOS.length;return PRODUTOS[i]}
+function pick(arr,n){return arr[((n%arr.length)+arr.length)%arr.length]}
+
+/* corpo genérico para produtos cadastrados */
+function corposDe(p){
+  if(p.corpos&&p.corpos.length) return p.corpos;
+  return [`Eu ${p.dor}.\nTentei de tudo e nada mudava.\nAté encontrar ${p.aj}.\nParecia simples demais pra funcionar.\nMas foi o que me fez ${p.res}.\nE eu deixei isso pronto pra você.`,
+          `Por muito tempo eu ${p.dor}.\nAchava que o problema era eu.\nNão era.\nFaltava ${p.aj}.\nHoje eu consigo ${p.res}.\nE você pode começar ainda hoje.`];
+}
+function headsDe(p){return (p.heads&&p.heads.length?p.heads:[`O que me ajudou a ${p.res} 👇`,`Eu ${p.dor}. Até descobrir isso 👀`]).concat(FORMULAS_HEAD.map(f=>f(p)))}
+
+/* ================== PLANO DO DIA ================== */
+function planoDia(d, p, v){
+  const w=d.getDay(), n=dayNum(d)+v;
+  if(w>=1&&w<=3){
+    const t=pick(AQUECE[w-1],n)(p);
+    return {fase:"aquecer",tag:["","🔥 Aquecer · dia 1 de 3","🔥 Aquecer · dia 2 de 3","🔥 Aquecer · dia 3 de 3"][w],
+      tit:["","Fale do problema, sem dizer o produto","Fale do resultado, sem dizer o produto","Crie expectativa pra amanhã"][w],
+      dica:`Hoje você não fala o nome nem o que é o produto (${p.nome}). Quem comentar ${t.k} entra na sua lista pra receber a oferta na quinta.`,
+      h:t.h,b:t.b,c:t.c,k:t.k,
+      dm:`Oi! Que bom que você comentou 💛\nAnotei teu nome aqui. Quinta eu te mando em primeira mão, antes de todo mundo.\nMe conta: hoje o que mais te trava nas vendas?`,
+      foto:"Foto sua com cara de quem está contando um segredo, ou fazendo algo do dia a dia do negócio."};
+  }
+  if(w===4||w===5){
+    const hs=headsDe(p), cs=corposDe(p);
+    let h=pick(hs,n), b=w===5?(cs.length>1?pick(cs,n+1):`Ontem eu abri e meu direct não parou.\nTeve gente me contando que vive o que eu vivia,\nquando eu ${p.dor}.\nPor isso eu deixei tudo pronto e simples.\nÉ o que eu uso pra ${p.res}.\nE essa condição fica só até hoje.`):pick(cs,n), c=`${p.para}, comenta ${p.kw}`;
+    if(w===5){ h=pick(["Hoje é o último dia 🔥","Fecha hoje à noite ⏰","Pra quem deixou pra depois 👀"],n); c=`Vai até hoje às 23h59. ${p.para}, comenta ${p.kw}`;}
+    return {fase:"oferta",tag:w===4?"💸 Oferta · abre hoje":"💸 Oferta · último dia",
+      tit:w===4?"Abra a oferta com 1 story só":"Último dia da oferta, mesmo formato",
+      dica:`Quem comenta ${p.kw} recebe o link no direct. Mande também, à mão, pra quem comentou na segunda, terça e quarta.`,
+      h,b,c,k:p.kw,
+      dm:`Oi! Que bom que você comentou 💛\nAqui está o ${p.nome} por ${p.preco}:\n[COLE O LINK DO CHECKOUT]\n${w===5?"A condição vai até hoje às 23h59.\n":""}Se ficar com alguma dúvida, me responde aqui.`,
+      foto:"Foto que mostra o resultado: você trabalhando, o celular com vendas, o produto em uso."};
+  }
+  const cx=pick(CONEXAO,n+(w===0?7:0));
+  return {fase:"conexao",tag:"🤍 Conexão · "+(w===6?"sábado":"domingo"),
+    tit:"Só conexão: foto sua e uma frase",
+    dica:"Sem oferta hoje. Uma foto sua e uma frase em que a audiência se reconheça. Se quiser conversa, use uma figurinha.",
+    h:cx[1],b:"",c:"Figurinha sugerida: "+pick(FIGURINHAS,n),k:"",
+    dm:"", foto:"Ideia de foto: "+cx[0]+"."};
+}
+function planoModoDia(d,v){
+  const p=ideiaDoDia(d,produtoSemana(d).id), n=dayNum(d)+v;
+  return {fase:"oferta",tag:"⚡ Produto do dia",tit:"Venda "+p.nome+" hoje",
+    dica:"Story único de oferta. Quem comenta "+p.kw+" recebe o link no direct.",
+    h:pick(headsDe(p),n),b:pick(corposDe(p),n),c:`${p.para}, comenta ${p.kw}`,k:p.kw,
+    dm:`Oi! Que bom que você comentou 💛\nAqui está o ${p.nome} por ${p.preco}:\n[COLE O LINK DO CHECKOUT]\nSe ficar com alguma dúvida, me responde aqui.`,
+    foto:"Foto sua mostrando o resultado ou o produto.", p};
+}
+
+/* ================== CANVAS ================== */
+const cv=$("#cv"), cx=cv.getContext("2d"); let IMG=null;
+const FONT='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+function wrapWords(text,maxW,font){
+  cx.font=font; const out=[];
+  String(text).split("\n").forEach(par=>{
+    if(!par.trim()){out.push([]);return}
+    let line=[],w=0; const sp=cx.measureText(" ").width;
+    par.split(/\s+/).filter(Boolean).forEach(word=>{
+      const ww=cx.measureText(word).width;
+      if(line.length&&w+sp+ww>maxW){out.push(line);line=[word];w=ww}else{w+=(line.length?sp:0)+ww;line.push(word)}
+    });
+    if(line.length) out.push(line);
+  });
+  return out;
+}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function blockSize(lines,font,lh){cx.font=font;let mw=0;lines.forEach(l=>{mw=Math.max(mw,cx.measureText(l.join(" ")).width)});return {w:mw,h:lines.length*lh}}
+function drawBlock(lines,font,lh,y,opt){
+  const pad=opt.pad, W=1080; cx.font=font;
+  const s=blockSize(lines,font,lh), bw=Math.min(s.w+pad*2,W-80), bx=(W-bw)/2;
+  cx.fillStyle=opt.bg; rr(bx,y,bw,s.h+pad*1.4,opt.r); cx.fill();
+  cx.textBaseline="middle";
+  lines.forEach((l,i)=>{
+    const lw=cx.measureText(l.join(" ")).width; let x=(W-lw)/2; const ly=y+pad*0.7+lh*i+lh/2;
+    l.forEach((word,j)=>{
+      const clean=word.replace(/[^\p{L}\p{N}]/gu,"");
+      cx.fillStyle=(opt.kw&&clean&&clean===clean.toUpperCase()&&clean.toUpperCase()===opt.kw.replace(/[^\p{L}\p{N}]/gu,"").toUpperCase())?"#d62976":opt.fg;
+      const t=word+(j<l.length-1?" ":""); cx.fillText(t,x,ly); x+=cx.measureText(t).width;
+    });
+  });
+  return s.h+pad*1.4;
+}
+function render(){
+  const W=1080,H=1920;
+  cx.clearRect(0,0,W,H);
+  if(IMG){const r=Math.max(W/IMG.width,H/IMG.height),w=IMG.width*r,h=IMG.height*r;cx.drawImage(IMG,(W-w)/2,(H-h)/2,w,h);cx.fillStyle="rgba(0,0,0,.08)";cx.fillRect(0,0,W,H)}
+  else{const g=cx.createLinearGradient(0,H,W,0);[["#feda75",0],["#fa7e1e",.25],["#d62976",.5],["#962fbf",.75],["#4f5bd5",1]].forEach(([c,s])=>g.addColorStop(s,c));cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    cx.fillStyle="rgba(255,255,255,.9)";cx.font="600 40px "+FONT;cx.textAlign="left";cx.textBaseline="alphabetic";cx.fillText("📷 Escolha sua foto",W/2-170,H-150);}
+  cx.textAlign="left";
+  const h=$("#eHead").value.trim(), b=$("#eBody").value.trim(), c=$("#eCta").value.trim(), k=$("#eKw").value.trim();
+  const fH="800 62px "+FONT, fB="500 42px "+FONT, fC="800 44px "+FONT;
+  const lH=wrapWords(h,880,fH), lB=b?wrapWords(b,860,fB):[], lC=(c&&!c.startsWith("Figurinha"))?wrapWords(c+(k?" 👇":""),860,fC):[];
+  const gap=26, hh=lH.length*76+38, bh=lB.length?lB.length*58+34:0, ch=lC.length?lC.length*60+34:0;
+  const total=hh+(bh?gap+bh:0)+(ch?gap+ch:0);
+  const pos=$("#pos").value; let y=pos==="top"?230:pos==="mid"?(H-total)/2:H-total-260;
+  y+=drawBlock(lH,fH,76,y,{pad:28,bg:"#ffffff",fg:"#000",r:26})+gap;
+  if(lB.length) y+=drawBlock(lB,fB,58,y,{pad:24,bg:"rgba(255,255,255,.93)",fg:"#111",r:24})+gap;
+  if(lC.length) drawBlock(lC,fC,60,y,{pad:24,bg:"#ffffff",fg:"#000",r:24,kw:k});
+}
+let rT; function rerender(){clearTimeout(rT);rT=setTimeout(render,60)}
+
+/* ================== HOJE ================== */
+let CUR=null, headIdx=0;
+function vKey(){return dKey(hoje())+"_"+DB.modo}
+function montaHoje(){
+  const d=hoje(), v=DB.var[vKey()]||0;
+  const pS=produtoSemana(d);
+  CUR = DB.modo==="dia" ? planoModoDia(d,v) : planoDia(d,pS,v);
+  CUR.prod = CUR.p||pS;
+  $("#faseTag").textContent=CUR.tag;
+  $("#hojeTit").textContent=CUR.tit;
+  $("#hojeDica").textContent=CUR.dica;
+  $("#eHead").value=CUR.h; $("#eBody").value=CUR.b; $("#eCta").value=CUR.c; $("#eKw").value=CUR.k;
+  $("#fotoDica").textContent=CUR.foto;
+  $("#dmCard").style.display=CUR.dm?"":"none";
+  $("#dmTxt").textContent=CUR.dm;
+  $$("#modoSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===DB.modo));
+  headIdx=0; render(); montaIdeiaHoje();
+}
+function montaIdeiaHoje(){
+  const d=hoje(), p=ideiaDoDia(d,produtoSemana(d).id);
+  $("#ideiaHoje").innerHTML=`<div class="idea" style="border:0;padding-bottom:4px"><div class="em"><div>${p.em}</div></div><div style="flex:1"><h4>${p.nome}</h4><p>${p.preco} · palavra <span class="kw">${p.kw}</span><br>Resolve: ${p.dor}.</p><div class="row"><button class="btn sm g" data-act="dia">Fazer story de oferta hoje</button><button class="btn sm" data-act="sem" data-id="${p.id}">Usar na semana</button></div></div></div>`;
+}
+function textoCompleto(){const h=$("#eHead").value.trim(),b=$("#eBody").value.trim(),c=$("#eCta").value.trim(),k=$("#eKw").value.trim();return [h,b,c+(k?" 👇":"")].filter(Boolean).join("\n\n")}
+
+/* ================== SEMANA ================== */
+function montaSemana(){
+  const d=hoje(), p=produtoSemana(d), seg=segundaDe(d);
+  const sel=$("#selProd"); sel.innerHTML=todos().map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${x.em||"⭐"} ${x.nome} (${x.preco})</option>`).join("");
+  $("#selInfo").textContent=`Palavra da oferta: ${p.kw}. Resolve: ${p.dor}.`;
+  const v=DB.var[dKey(d)+"_semana"]||0;
+  let html="";
+  for(let i=0;i<7;i++){
+    const dd=new Date(seg); dd.setDate(seg.getDate()+i);
+    const isT=dKey(dd)===dKey(d); const pl=planoDia(dd,p,isT?v:0);
+    const cls=pl.fase==="aquecer"?"o":pl.fase==="oferta"?"p":"b";
+    const txt=pl.fase==="conexao"?`<b class="hl">${esc(pl.h)}</b><span class="mut">${esc(pl.foto)}\n${esc(pl.c)}</span>`:`<b class="hl">${esc(pl.h)}</b>${esc(pl.b)}\n\n${kwSpan(esc(pl.c),esc(pl.k))} 👇`;
+    html+=`<div class="day ${isT?"today":""}"><div class="dt"><b>${DIAS[dd.getDay()]} <span class="mut" style="font-weight:400">${dd.getDate()}/${dd.getMonth()+1}</span>${isT?' <span class="pill g" style="margin-left:4px">hoje</span>':""}</b><span class="pill ${cls}">${pl.tag.split("·")[0].trim()}</span></div><div class="mut" style="font-size:13px">${esc(pl.tit)}</div><div class="story-txt">${txt}</div><div class="row"><button class="btn sm" data-copyday="${i}">Copiar</button></div></div>`;
+  }
+  $("#dias").innerHTML=html;
+  $("#dias")._p=p; $("#dias")._seg=seg;
+}
+function kwSpan(t,k){const i=k?t.lastIndexOf(k):-1;return i<0?t:t.slice(0,i)+`<span class="kw">${k}</span>`+t.slice(i+k.length)}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+
+/* ================== IDEIAS ================== */
+let FILTRO="todos";
+function montaIdeias(){
+  const d=hoje(), pid=produtoSemana(d).id;
+  const lista=todos().filter(p=>FILTRO==="todos"||(FILTRO==="custom"?p.custom:p.tipo===FILTRO));
+  $("#listaIdeias").innerHTML=lista.length?lista.map(p=>`<div class="idea"><div class="em"><div>${p.em||"⭐"}</div></div><div style="flex:1"><h4>${esc(p.nome)} ${p.id===pid?'<span class="pill g">da semana</span>':""}</h4><p>${esc(p.preco)} · palavra <span class="kw">${esc(p.kw)}</span> · ${p.custom?"meu produto":p.tipo==="meu"?"já tenho":"ideia nova"}<br>Pra quem ${esc(p.dor)}.<br>Promessa: ${esc(p.res)}.</p><div class="row"><button class="btn sm g" data-act="sem" data-id="${p.id}">Usar na semana</button>${p.custom?`<button class="btn sm" data-del="${p.id}">Apagar</button>`:""}</div></div></div>`).join(""):`<div class="empty">Nada aqui ainda. Cadastre um produto seu abaixo.</div>`;
+}
+
+/* ================== SALVOS ================== */
+function montaSalvos(){
+  const l=DB.salvos;
+  $("#listaSalvos").innerHTML=l.length?l.map((s,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13px">${s.data}${s.prod?" · "+esc(s.prod):""}</span>${s.campeao?'<span class="pill g">🏆 campeão</span>':""}</div><div class="story-txt"><b class="hl">${esc(s.h)}</b>${esc(s.b)}${s.c?"\n\n"+esc(s.c):""}</div><label class="f" style="margin-top:4px">Quantos comentários teve?</label><input type="number" inputmode="numeric" value="${s.com||""}" data-com="${i}" placeholder="Ex.: 85"><div class="row" style="margin-top:10px"><button class="btn sm g" data-repost="${i}">♻️ Repostar hoje</button><button class="btn sm" data-camp="${i}">${s.campeao?"Tirar 🏆":"Marcar 🏆"}</button><button class="btn sm" data-delsalvo="${i}">Apagar</button></div></div>`).join(""):`<div class="card empty">Quando gostar de um story, toque em ⭐ Salvar na aba Hoje.</div>`;
+}
+
+/* ================== EVENTOS ================== */
+$$("nav.tabs button").forEach(b=>b.onclick=()=>{$$("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));$$("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+b.dataset.t));
+  if(b.dataset.t==="semana")montaSemana(); if(b.dataset.t==="ideias")montaIdeias(); if(b.dataset.t==="salvos")montaSalvos(); window.scrollTo(0,0)});
+function irAba(t){$(`nav.tabs button[data-t="${t}"]`).click()}
+$$("#modoSeg button").forEach(b=>b.onclick=()=>{DB.modo=b.dataset.m;save();montaHoje()});
+["#eHead","#eBody","#eCta","#eKw"].forEach(s=>$(s).addEventListener("input",rerender));
+$("#eKw").addEventListener("change",()=>{$("#eKw").value=$("#eKw").value.toUpperCase();render()});
+$("#pos").onchange=render;
+$("#foto").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{IMG=im;render()};im.src=r.result};r.readAsDataURL(f)};
+$("#outra").onclick=()=>{const k=vKey();DB.var[k]=(DB.var[k]||0)+1;save();montaHoje();toast("Nova versão ✨")};
+$("#trocaHead").onclick=()=>{
+  let hs;
+  if(CUR.fase==="conexao") hs=CONEXAO.map(c=>c[1]);
+  else if(CUR.fase==="aquecer") hs=AQUECE[hoje().getDay()-1].map(f=>f(CUR.prod).h);
+  else hs=headsDe(CUR.prod);
+  headIdx=(headIdx+1)%hs.length; let h=hs[headIdx]; if(h===$("#eHead").value){headIdx=(headIdx+1)%hs.length;h=hs[headIdx]}
+  $("#eHead").value=h; render();
+};
+$$("[data-copy]").forEach(b=>b.onclick=()=>copy($("#"+b.dataset.copy).value));
+$("#copiaTudo").onclick=()=>copy(textoCompleto());
+$("#copiaDm").onclick=()=>copy($("#dmTxt").textContent);
+$("#copiaIA").onclick=()=>copy(`Você é especialista em stories que vendem no Instagram. Ajuste este story pra converter 20x mais.\nRegras:\n- Headline de 1 linha com emoji, que faça a pessoa parar de passar os stories.\n- Texto de 6 a 7 linhas curtas, em que cada frase faz a pessoa querer ler a próxima.\n- Linguagem simples, de quem conversa com uma empreendedora de negócio pequeno. Sem as palavras "transformar", "jornada" e "publicar".\n- Terminar com "Pra [benefício], comenta ${$("#eKw").value.trim()||"[PALAVRA]"}".\nMe dê 3 versões.\n\nStory:\n${textoCompleto()}`);
+$("#salvar").onclick=()=>{DB.salvos.unshift({data:new Date().toLocaleDateString("pt-BR"),prod:CUR.fase==="conexao"?"conexão":CUR.prod.nome,h:$("#eHead").value.trim(),b:$("#eBody").value.trim(),c:$("#eCta").value.trim()+($("#eKw").value.trim()?" 👇":""),k:$("#eKw").value.trim()});save();toast("Salvo em ⭐")};
+$("#baixar").onclick=()=>{render();cv.toBlob(async bl=>{
+  const f=new File([bl],"story-"+dKey(hoje())+".png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
+  const u=URL.createObjectURL(bl), a=document.createElement("a"); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000); toast("Story baixado ✓");
+},"image/png")};
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t)return;
+  if(t.dataset.act==="dia"){DB.modo="dia";save();irAba("hoje");montaHoje();}
+  if(t.dataset.act==="sem"){DB.semanas[wKey(hoje())]=t.dataset.id;DB.modo="semana";save();toast("Produto da semana trocado ✓");irAba("hoje");montaHoje();}
+  if(t.dataset.del){DB.custom=DB.custom.filter(p=>p.id!==t.dataset.del);save();montaIdeias()}
+  if(t.dataset.copyday!==undefined){const i=+t.dataset.copyday,seg=$("#dias")._seg,dd=new Date(seg);dd.setDate(seg.getDate()+i);const isT=dKey(dd)===dKey(hoje());const pl=planoDia(dd,$("#dias")._p,isT?(DB.var[dKey(hoje())+"_semana"]||0):0);copy(pl.fase==="conexao"?pl.h+"\n\n"+pl.foto+"\n"+pl.c:[pl.h,pl.b,pl.c+" 👇"].join("\n\n"))}
+  if(t.dataset.repost!==undefined){const s=DB.salvos[+t.dataset.repost];irAba("hoje");$("#eHead").value=s.h;$("#eBody").value=s.b;$("#eCta").value=s.c.replace(/\s*👇$/,"");$("#eKw").value=s.k||"";render();toast("Carregado pra repostar ♻️")}
+  if(t.dataset.camp!==undefined){const s=DB.salvos[+t.dataset.camp];s.campeao=!s.campeao;save();montaSalvos()}
+  if(t.dataset.delsalvo!==undefined){DB.salvos.splice(+t.dataset.delsalvo,1);save();montaSalvos()}
+});
+document.addEventListener("change",e=>{if(e.target.dataset.com!==undefined){DB.salvos[+e.target.dataset.com].com=e.target.value;save()}});
+$("#selProd").onchange=e=>{DB.semanas[wKey(hoje())]=e.target.value;save();montaSemana();montaHoje()};
+$("#sorteia").onclick=()=>{const cur=produtoSemana(hoje()).id;let p;do{p=PRODUTOS[Math.floor(Math.random()*PRODUTOS.length)]}while(p.id===cur);DB.semanas[wKey(hoje())]=p.id;save();montaSemana();montaHoje();toast(p.em+" "+p.nome)};
+$("#irCriar").onclick=()=>{irAba("ideias");setTimeout(()=>$("#criarCard").scrollIntoView({behavior:"smooth"}),50)};
+$$("#filtroSeg button").forEach(b=>b.onclick=()=>{FILTRO=b.dataset.f;$$("#filtroSeg button").forEach(x=>x.classList.toggle("on",x===b));montaIdeias()});
+$("#cSalvar").onclick=()=>{
+  const g=s=>$(s).value.trim(); const nome=g("#cNome");
+  if(!nome||!g("#cDor")||!g("#cRes")){toast("Preencha nome, antes e resultado");return}
+  const kw=(g("#cKw")||nome.split(/\s+/)[0]).toUpperCase();
+  const p={id:"c"+Date.now(),custom:true,tipo:"custom",em:"⭐",nome,preco:g("#cPreco")||"R$ ?",kw,dor:g("#cDor").replace(/^eu\s+/i,""),res:g("#cRes"),aj:g("#cAj")||"um passo a passo simples",para:g("#cPara")||"Pra começar hoje"};
+  DB.custom.push(p); DB.semanas[wKey(hoje())]=p.id; save();
+  ["#cNome","#cPreco","#cKw","#cDor","#cRes","#cAj","#cPara"].forEach(s=>$(s).value="");
+  toast("Produto salvo e colocado na semana ✓"); montaIdeias(); montaHoje();
+};
+$("#bkCopiar").onclick=()=>copy(JSON.stringify(DB));
+$("#bkColar").onclick=()=>{const t=prompt("Cole aqui o backup:");if(!t)return;try{const o=JSON.parse(t);DB=Object.assign({custom:[],semanas:{},var:{},salvos:[],modo:"semana"},o);save();montaHoje();montaSalvos();toast("Backup restaurado ✓")}catch(e){toast("Backup inválido")}};
+
+/* ================== INÍCIO ================== */
+function cabecalho(){const d=hoje();$("#hdDate").textContent=`${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`}
+$("#modelosHead").innerHTML=MODELOS_HEAD.map(m=>`<li>${esc(m)}</li>`).join("");
+let ultimoDia=dKey(hoje());
+cabecalho(); montaHoje();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dKey(hoje())!==ultimoDia){ultimoDia=dKey(hoje());cabecalho();montaHoje();montaSemana()}});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
