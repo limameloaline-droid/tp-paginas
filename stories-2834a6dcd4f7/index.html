@@ -274,6 +274,7 @@ ol.steps li::marker{color:var(--pink);font-weight:900}
     <label class="f">Nome do produto</label><input type="text" id="cNome" placeholder="Ex.: Planilha do preço certo">
     <div class="row" style="gap:10px;flex-wrap:nowrap">
       <div style="flex:1"><label class="f">Preço</label><input type="text" id="cPreco" placeholder="R$ 19,90"></div>
+      <div style="flex:1"><label class="f">Preço cheio</label><input type="text" id="cDe" placeholder="R$ 57"></div>
       <div style="flex:1"><label class="f">Palavra-chave</label><input type="text" id="cKw" placeholder="PREÇO" maxlength="20"></div>
     </div>
     <label class="f">Problema da cliente (ex.: posta todo dia e ninguém compra)</label><input type="text" id="cDor" placeholder="vende bem e não sobra dinheiro no fim do mês">
@@ -313,6 +314,19 @@ Pra [benefício no dia a dia], comenta <span class="kw">PALAVRA</span> 👇</div
       <li><b>Tire o peso:</b> "sem lançamento, sem gravar vídeo, sem aparecer horas".</li>
       <li><b>Chamada com contexto:</b> "Pra [benefício], comenta X" ou "Comenta X que eu te mostro exatamente como eu faço".</li>
     </ul>
+  </div>
+
+  <div class="card gb">
+    <h3>Oferta relâmpago em 1 story</h3>
+    <p style="margin:0 0 8px">O formato do story "Comprei seguidor 😬" dela. Tudo num bloco só de texto:</p>
+    <ol class="steps">
+      <li><b>Headline de choque ou confissão.</b> Algo que parece errado ou surpreendente e faz parar.</li>
+      <li><b>Prova com números reais.</b> Seguidores, faturamento, alunas, resultado de cliente.</li>
+      <li><b>O que você fez ou criou.</b> "Montei", "acabei de gravar", "juntei tudo".</li>
+      <li><b>Preço âncora e prazo:</b> "Vou liberar aqui de R$ X por R$ Y, só por 24h."</li>
+      <li><b>Chamada direta:</b> Diga "<span class="kw">PALAVRA</span>" pra ter acesso agora 👇</li>
+    </ol>
+    <div class="tip">Na ferramenta, a sexta vem nesse formato. Na quinta, toque em "Outra versão" pra trocar. Use só números verdadeiros e um preço cheio que exista de fato.</div>
   </div>
 
   <div class="card">
@@ -517,6 +531,33 @@ const FORMULAS_HEAD = [
  p=>`Se você ${p.dv}, leia isso 👇`
 ];
 
+/* oferta relâmpago (formato "Comprei seguidor" da Stella) */
+const REL = {
+ pwv:{de:"[preço cheio]",h:"Meu grupo vende mais que meu Instagram 😬",b:"Tenho 29 grupos de WhatsApp com mais de 8 mil pessoas, e é lá que a venda acontece toda semana. Uma aluna minha saiu de R$ 176 pra R$ 1.813 usando a mesma sequência de mensagens que eu uso. Coloquei tudo num protocolo: as mensagens prontas, a ordem certa e como lotar o grupo."},
+ sl:{de:"[preço cheio]",h:"Eu não escrevo mais stories 🤫",b:"São mais de 29 mil alunas e todo dia alguma me pergunta o que postar nos stories. A resposta: eu não invento, eu copio. Juntei mais de 500 sequências que vendem. É só trocar pro teu produto e postar em 15 minutos."},
+ pv:{de:"[preço cheio]",h:"Teu perfil está perdendo venda 😬",b:"Já analisei o perfil de muita aluna, e o erro é quase sempre o mesmo: a pessoa entra, não entende o que você vende e vai embora. Com 5 ajustes numa tarde, o direct começa a receber \"como compra?\". Montei o passo a passo com tudo que eu olho num perfil."},
+ seg:{de:"[preço cheio]",h:"500 seguidores e R$ 10 mil em vendas 🤯",b:"Foi o que a Bia fez. Ela não tinha audiência grande, tinha a audiência certa. Eu ensino o jeito de postar que atrai seguidor que compra, não seguidor fantasma, em poucos minutos por dia."},
+ cal:{de:"[preço cheio]",h:"Meu ano de vendas já está planejado 📅",b:"Cada data que vende no ano já tem produto e campanha definidos, do Dia da Mulher ao Natal. É o mesmo calendário que eu entrego pras minhas alunas. Você abre o mês e já sabe o que vender."},
+ preco:{de:"R$ 57",h:"Muita aluna vendia no prejuízo e não sabia 😬",b:"Embalagem, taxa da maquininha, frete e o próprio tempo ficavam fora do preço. Vendiam muito e não sobrava nada. Montei a planilha que eu uso com as minhas alunas: calcula o preço certo em 2 minutos."},
+ enq:{de:"R$ 27",h:"A enquete que enche o direct 📊",b:"Nos meus grupos, com mais de 8 mil pessoas, a enquete certa é o que abre a venda. Não é \"qual cor vocês preferem?\". É a pergunta que faz a cliente se ver usando o produto. Separei 50 prontas pra copiar."},
+ caro:{de:"R$ 47",h:"Nunca mais dei desconto 🙅‍♀️",b:"Quando dizem \"tá caro\", a maioria baixa o preço. Eu não. Tenho uma resposta pronta pra cada tipo de \"tá caro\", e é assim que ensino minhas alunas a fechar a venda sem tirar um real. Juntei todas num arquivo pra copiar e colar."},
+ bio:{de:"R$ 27",h:"Troquei 3 linhas e começaram a clicar 👆",b:"Bio bonita não vende. Bio clara vende: o que você vende, pra quem e o que fazer agora. Separei 20 modelos de bio por nicho, os mesmos que eu uso com as minhas alunas, pra você trocar em 5 minutos."},
+ camp:{de:"R$ 67",h:"Vendo toda semana sem lançamento 🎯",b:"3 dias aquecendo, 2 vendendo e 2 de conexão. É o roteiro que eu e as minhas alunas usamos pra vender toda semana, sem desespero no fim do mês. Deixei pronto, story por story."},
+ leg:{de:"R$ 37",h:"Mesma oferta, outro texto 💸",b:"\"Promoção, chama no privado\" não vende. Nos meus grupos eu escrevo pra quem é, o que resolve e até quando vale, e o grupo começa a pedir. Juntei 30 textos de oferta prontos pra copiar e colar."},
+ foto:{de:"R$ 27",h:"Foto de celular que vende 📸",b:"Não é a câmera. É a luz, o fundo e o ângulo. Com o celular e a luz da janela, o produto para de parecer de bazar e vende antes de você falar o preço. Montei o checklist que eu passo pras minhas alunas."},
+ volta:{de:"R$ 47",h:"Quem mais compra é quem já comprou 💛",b:"Correr atrás de cliente nova toda semana cansa e custa caro. Com 3 mensagens depois da venda, a cliente volta a comprar, sem gastar um real com anúncio. Deixei as 3 prontas pra copiar."},
+ loja:{de:"R$ 47",h:"Meu WhatsApp virou loja 🗂️",b:"Parei de responder preço, tamanho e cor uma por uma. Mando um link e a cliente chega escolhendo. Gravei o passo a passo pra montar o catálogo do WhatsApp Business do jeito certo."},
+ um:{de:"R$ 47",h:"1 story vendeu mais que 15 😳",b:"Parei de fazer novelinha. Uma foto, uma frase que faz parar e uma palavra pra comentar. Menos de 15 minutos pra postar, e o direct enche de gente pedindo o link. Juntei os modelos prontos que eu uso."},
+ d27:{de:"R$ 27",h:"Meu 2027 inteiro já tem campanha 📅",b:"Separei todas as datas que vendem em 2027, por nicho, com uma ideia de campanha pra cada uma: moda, semijoia, cosmético, confeitaria e serviço. Você abre o mês e já sabe o que vender."},
+ sexta:{de:"R$ 27",h:"Minha sexta vende mais que a semana 🎉",b:"Um dia fixo de oferta relâmpago no grupo: um produto, preço especial e prazo de horas. As clientes entram no grupo só pra não perder. Te passo o modelo pronto pra trocar pro teu produto."},
+ dm:{de:"R$ 57",h:"Ela pediu o preço e comprou 💸",b:"O erro no direct é responder o preço rápido demais. Eu faço 2 perguntas antes, a cliente entende o valor e a conversa termina em Pix, não em \"vou pensar\". Deixei o roteiro pronto pra copiar."}
+};
+function relDe(p){
+  const r=REL[p.id]||{h:`Se você ${p.dv}, leia isso 👇`,b:`Mais de 29 mil alunas já passaram por mim, e o que mais funciona pra ${p.r} é ${p.aj}. Deixei tudo pronto pra você usar hoje.`};
+  const de=p.de||r.de||"[preço cheio]";
+  return {h:r.h,b:`${r.b} Vou liberar aqui de ${de} por ${p.preco}, só por 24h.`,c:`Diga "${p.kw}" pra ter acesso agora`};
+}
+
 /* ============ UTIL ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
@@ -524,7 +565,7 @@ const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"], D
 const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const LS="sqv_v1";
 let DB; try{DB=JSON.parse(localStorage.getItem(LS))||{}}catch(e){DB={}}
-DB.custom=DB.custom||[]; DB.semanas=DB.semanas||{}; DB.var=DB.var||{}; DB.salvos=DB.salvos||[];
+DB.custom=DB.custom||[]; DB.precos=DB.precos||{}; DB.semanas=DB.semanas||{}; DB.var=DB.var||{}; DB.salvos=DB.salvos||[];
 function save(){try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}}
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1700)}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copiado")}
@@ -533,10 +574,11 @@ function dayNum(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.get
 function dKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function segundaDe(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(12,0,0,0);return x}
 const wKey=d=>dKey(segundaDe(d));
-const todos=()=>PRODUTOS.concat(DB.custom);
+const PP=()=>PRODUTOS.map(p=>Object.assign({},p,DB.precos[p.id]||{}));
+const todos=()=>PP().concat(DB.custom.map(p=>Object.assign({},p,DB.precos[p.id]||{})));
 const prodById=id=>todos().find(p=>p.id===id);
-function produtoSemana(d){const k=wKey(d);if(DB.semanas[k]&&prodById(DB.semanas[k]))return prodById(DB.semanas[k]);return PRODUTOS[Math.floor(dayNum(segundaDe(d))/7)%PRODUTOS.length]}
-function ideiaDoDia(d,skip){let i=(dayNum(d)*7+3)%PRODUTOS.length;if(PRODUTOS[i].id===skip)i=(i+1)%PRODUTOS.length;return PRODUTOS[i]}
+function produtoSemana(d){const k=wKey(d);if(DB.semanas[k]&&prodById(DB.semanas[k]))return prodById(DB.semanas[k]);return PP()[Math.floor(dayNum(segundaDe(d))/7)%PRODUTOS.length]}
+function ideiaDoDia(d,skip){const L=PP();let i=(dayNum(d)*7+3)%L.length;if(L[i].id===skip)i=(i+1)%L.length;return L[i]}
 const pick=(a,n)=>a[((n%a.length)+a.length)%a.length];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 function kwSpan(t,k){const i=k?t.lastIndexOf(k):-1;return i<0?t:t.slice(0,i)+`<span class="kw">${k}</span>`+t.slice(i+k.length)}
@@ -558,12 +600,14 @@ function planoDia(d,p,v){
   }
   if(f==="of"){
     const hs=headsDe(p), cs=corposDe(p); let h=pick(hs,n), b=pick(cs,n), c=p.cta;
-    if(w===5){h=hs.length>1?pick(hs,n+1):h; b=cs.length>1?pick(cs,n+1):b; c="Só até hoje às 23h59. "+p.cta;}
-    return {f,etapa:w===4?"Oferta · abertura":"Oferta · último dia",
-      obj:w===4?`Hoje o produto aparece: ${p.nome} (${p.preco}). Mande o link também pra quem comentou de segunda a quarta.`:`Mesmo formato de ontem, agora com prazo. Fecha hoje às 23h59.`,
+    const relampago = w===5 ? (v%2===0) : (v%2===1);
+    if(w===5&&!relampago){h=hs.length>1?pick(hs,n+1):h; b=cs.length>1?pick(cs,n+1):b; c="Só até hoje às 23h59. "+p.cta;}
+    if(relampago){const r=relDe(p); h=r.h; b=r.b; c=r.c;}
+    return {f,etapa:relampago?"Oferta · relâmpago 24h":w===4?"Oferta · abertura":"Oferta · último dia",
+      obj:relampago?`Oferta relâmpago: ${p.nome} com preço especial só por 24h. Prova com números reais, preço "de/por" e prazo curto.${String(p.de||(REL[p.id]||{}).de||"").includes("[")?" Coloque o preço cheio em Produtos > Editar preço.":""}`:w===4?`Hoje o produto aparece: ${p.nome} (${p.preco}). Mande o link também pra quem comentou de segunda a quarta.`:`Mesmo formato de ontem, agora com prazo. Fecha hoje às 23h59.`,
       img:"Foto que mostra o resultado: você trabalhando, o celular com pedidos, o produto em uso.",
       h,b,c,k:p.kw,
-      dm:`Oi! Que bom que você comentou 💛\nAqui está o ${p.nome} por ${p.preco}:\n[COLE O LINK DO CHECKOUT]\n${w===5?"A condição vai até hoje às 23h59.\n":""}Qualquer dúvida, me responde aqui.`};
+      dm:`Oi! Que bom que você comentou 💛\nAqui está o ${p.nome} por ${p.preco}:\n[COLE O LINK DO CHECKOUT]\n${relampago?"Esse valor vale só por 24h.\n":w===5?"A condição vai até hoje às 23h59.\n":""}Qualquer dúvida, me responde aqui.`};
   }
   const x=pick(CONEXAO,n+(w===0?7:0));
   return {f,etapa:"Conexão · "+(w===6?"sábado":"domingo"),
@@ -651,16 +695,16 @@ let FILTRO="todos";
 function montaIdeias(){
   const pid=produtoSemana(hoje()).id;
   const l=todos().filter(p=>FILTRO==="todos"||(FILTRO==="custom"?p.custom:p.tipo===FILTRO));
-  $("#listaIdeias").innerHTML=l.length?l.map(p=>`<div class="item"><div class="em">${p.em||"⭐"}</div><div style="flex:1"><h4>${esc(p.nome)} ${p.id===pid?'<span class="tag dk">desta semana</span>':""}</h4><p>${esc(p.preco)} · palavra <span class="kw">${esc(p.kw)}</span> · ${p.custom?"meu produto":p.tipo==="meu"?"já tenho":"ideia nova"}<br>Pra quem ${esc(p.dv)}.<br>Promessa: ${esc(p.r)}.</p><div class="row">${p.id===pid?"":`<button class="btn sm" data-sem="${p.id}">Usar como produto da semana</button>`}${p.custom?`<button class="btn sm" data-del="${p.id}">Apagar</button>`:""}</div></div></div>`).join(""):`<div class="empty">Nada aqui ainda. Cadastre um produto seu abaixo.</div>`;
+  $("#listaIdeias").innerHTML=l.length?l.map(p=>`<div class="item"><div class="em">${p.em||"⭐"}</div><div style="flex:1"><h4>${esc(p.nome)} ${p.id===pid?'<span class="tag dk">desta semana</span>':""}</h4><p>${esc(p.preco)} · palavra <span class="kw">${esc(p.kw)}</span> · ${p.custom?"meu produto":p.tipo==="meu"?"já tenho":"ideia nova"}<br>Preço cheio (oferta relâmpago): ${esc(p.de||(REL[p.id]||{}).de||"[preço cheio]")}<br>Pra quem ${esc(p.dv)}.<br>Promessa: ${esc(p.r)}.</p><div class="row">${p.id===pid?"":`<button class="btn sm" data-sem="${p.id}">Usar como produto da semana</button>`}<button class="btn sm" data-edit="${p.id}">Editar preço</button>${p.custom?`<button class="btn sm" data-del="${p.id}">Apagar</button>`:""}</div></div></div>`).join(""):`<div class="empty">Nada aqui ainda. Cadastre um produto seu abaixo.</div>`;
 }
 $$("#filtroSeg button").forEach(b=>b.onclick=()=>{FILTRO=b.dataset.f;$$("#filtroSeg button").forEach(x=>x.classList.toggle("on",x===b));montaIdeias()});
 $("#cSalvar").onclick=()=>{
   const g=s=>$(s).value.trim(), nome=g("#cNome");
   if(!nome||!g("#cDor")||!g("#cRes")){toast("Preencha nome, problema e resultado");return}
   const kw=(g("#cKw")||nome.split(/\s+/)[0]).toUpperCase();
-  DB.custom.push({id:"c"+Date.now(),custom:true,tipo:"custom",em:"⭐",nome,preco:g("#cPreco")||"R$ ?",kw,dv:g("#cDor").replace(/^(você|voce)\s+/i,""),r:g("#cRes"),aj:g("#cAj")||"um passo a passo simples",cta:g("#cPara")||`Comenta ${kw} que eu te mostro exatamente como eu faço`});
+  DB.custom.push({id:"c"+Date.now(),custom:true,tipo:"custom",em:"⭐",nome,preco:g("#cPreco")||"R$ ?",de:g("#cDe")||undefined,kw,dv:g("#cDor").replace(/^(você|voce)\s+/i,""),r:g("#cRes"),aj:g("#cAj")||"um passo a passo simples",cta:g("#cPara")||`Comenta ${kw} que eu te mostro exatamente como eu faço`});
   DB.semanas[wKey(hoje())]=DB.custom[DB.custom.length-1].id; save();
-  ["#cNome","#cPreco","#cKw","#cDor","#cRes","#cAj","#cPara"].forEach(s=>$(s).value="");
+  ["#cNome","#cPreco","#cDe","#cKw","#cDor","#cRes","#cAj","#cPara"].forEach(s=>$(s).value="");
   toast("Salvo e colocado nesta semana"); montaIdeias();
 };
 
@@ -677,6 +721,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button"); if(!t)return;
   if(t.dataset.go)go(t.dataset.go);
   if(t.dataset.sem){DB.semanas[wKey(hoje())]=t.dataset.sem;save();toast("Produto da semana trocado");if($("#v-home").classList.contains("on"))montaHome();else montaIdeias()}
+  if(t.dataset.edit){const p=prodById(t.dataset.edit);const pr=prompt("Preço de venda (ex.: R$ 27)",p.preco);if(pr===null)return;const de=prompt("Preço cheio pra oferta relâmpago (ex.: R$ 97)",p.de||(REL[p.id]||{}).de||"");DB.precos[p.id]={preco:pr.trim()||p.preco,de:(de||"").trim()||undefined};save();montaIdeias();toast("Preço atualizado")}
   if(t.dataset.del){DB.custom=DB.custom.filter(p=>p.id!==t.dataset.del);save();montaIdeias()}
   if(t.dataset.cday!==undefined){const i=+t.dataset.cday,dd=new Date($("#dias")._seg);dd.setDate(dd.getDate()+i);const tt=dKey(dd)===dKey(hoje());copy(textoDe(planoDia(dd,$("#dias")._p,tt?(DB.var[dKey(hoje())]||0):0)))}
   if(t.dataset.rep!==undefined){const s=DB.salvos[+t.dataset.rep];copy(s.fig?[s.h,"Figurinha: "+s.c].join("\n\n"):[s.h,s.b,s.c+(s.k?" 👇":"")].filter(Boolean).join("\n\n"))}
