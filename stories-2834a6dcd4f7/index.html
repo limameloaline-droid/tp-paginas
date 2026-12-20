@@ -195,6 +195,10 @@ ol.steps li::marker{color:var(--pink);font-weight:900}
       <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#e8336d,#a8359e)"><svg class="i"><use href="#i-cal"/></svg></span><div><b>Semana</b><small>Plano de segunda a domingo</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
       <div class="bp"><div class="week" id="hmWeek"></div><div class="legend"><span style="--c:var(--c-aq)">Aquecimento</span><span style="--c:var(--c-of)">Oferta</span><span style="--c:var(--c-cx)">Conexão</span></div></div>
     </button>
+    <button class="board" data-go="prox">
+      <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#7b5cd6,#3d8bf0)"><svg class="i"><use href="#i-cal"/></svg></span><div><b>Próxima semana</b><small id="hmProxD"></small></div><svg class="i go"><use href="#i-chev"/></svg></div>
+      <div class="bp"><div class="bpl">Produto</div><div class="bph sm" id="hmProxP"></div><div class="bpo" id="hmProxH"></div></div>
+    </button>
     <button class="board" data-go="livres">
       <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#f08a24,#f9c23c)"><svg class="i"><use href="#i-spark"/></svg></span><div><b>Stories livres</b><small>Fora de lançamento, todo dia</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
       <div class="bp"><div class="bpl">Sugestão de hoje</div><div class="bph sm" id="hmLivre"></div><div class="bpo">Ou crie o seu no modelo da Stella.</div></div>
@@ -259,6 +263,17 @@ ol.steps li::marker{color:var(--pink);font-weight:900}
     </div>
   </div>
   <div id="dias"></div>
+</section>
+
+<!-- PROXIMA -->
+<section class="view" id="v-prox">
+  <p class="lead" id="proxDatas"></p>
+  <div class="card">
+    <label class="f" style="margin-top:0">Produto da próxima semana</label>
+    <select id="selProd2"></select>
+    <div class="row" style="margin-top:12px"><button class="btn sm" id="volta2"><svg class="i"><use href="#i-ref"/></svg>Usar o produto sugerido</button></div>
+  </div>
+  <div id="dias2"></div>
 </section>
 
 <!-- PRODUTOS -->
@@ -697,13 +712,13 @@ function planoDia(d,p,v){
 }
 
 /* ============ NAVEGAÇÃO ============ */
-const TITULOS={home:"Stories Lucrativos",hoje:"Story de hoje",semana:"Plano da semana",ideias:"Produtos",metodo:"Método",salvos:"Salvos",livres:"Stories livres"};
+const TITULOS={home:"Stories Lucrativos",hoje:"Story de hoje",semana:"Plano da semana",ideias:"Produtos",metodo:"Método",salvos:"Salvos",livres:"Stories livres",prox:"Próxima semana"};
 function go(v,push=true){
   if(!TITULOS[v])v="home";
   $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.body.classList.toggle("inner",v!=="home");
   $("#hT").textContent=TITULOS[v];
-  if(v==="home")montaHome(); if(v==="hoje")montaHoje(); if(v==="semana")montaSemana(); if(v==="ideias")montaIdeias(); if(v==="salvos")montaSalvos(); if(v==="livres")montaLivres();
+  if(v==="home")montaHome(); if(v==="hoje")montaHoje(); if(v==="semana")montaSemana(); if(v==="ideias")montaIdeias(); if(v==="salvos")montaSalvos(); if(v==="livres")montaLivres(); if(v==="prox")montaProx();
   if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
   window.scrollTo(0,0); cabecalho();
 }
@@ -725,6 +740,7 @@ function montaHome(){
   const id=ideiaDoDia(d,p.id); $("#hmIdeia").textContent=id.nome+" · "+id.preco;
   const n=DB.salvos.length, c=DB.salvos.filter(x=>x.campeao).length;
   $("#hmLivre").textContent=livreDoDia().h;
+  {const b=proxBase(),sg=segundaDe(b),f=new Date(sg);f.setDate(sg.getDate()+6);const pp=produtoSemana(b);$("#hmProxD").textContent=`De ${sg.getDate()}/${sg.getMonth()+1} a ${f.getDate()}/${f.getMonth()+1}`;$("#hmProxP").textContent=pp.nome;$("#hmProxH").textContent="Segunda: "+planoDia(sg,pp,0).h;}
   $("#hmSalvos").textContent=n?`${n} salvo${n>1?"s":""}${c?` · ${c} campeão${c>1?"ões":""}`:""}`:"Nenhum story salvo ainda";
 }
 
@@ -756,20 +772,27 @@ $("#copiaIA").onclick=()=>copy(`Ajusta esse story pra converter 20x mais.\nRegra
 $("#salvar").onclick=()=>{DB.salvos.unshift({data:new Date().toLocaleDateString("pt-BR"),prod:CUR.f==="cx"?"Conexão":CUR.prod.nome,h:$("#eHead").value.trim(),b:$("#eBody").value.trim(),c:$("#eCta").value.trim(),k:CUR.k,fig:!!CUR.fig});save();toast("Salvo")};
 
 /* ============ SEMANA ============ */
-function montaSemana(){
-  const d=hoje(), p=produtoSemana(d), seg=segundaDe(d);
-  $("#selProd").innerHTML=todos().map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${esc(x.nome)} · ${esc(x.preco)}</option>`).join("");
-  let h="";
+function semanaHTML(base){
+  const d=hoje(), p=produtoSemana(base), seg=segundaDe(base); let h="";
   for(let i=0;i<7;i++){
     const dd=new Date(seg);dd.setDate(seg.getDate()+i);const t=dKey(dd)===dKey(d);
     const pl=planoDia(dd,p,t?(DB.var[dKey(d)]||0):0);
     const body=pl.fig?`<span class="im">Imagem: ${esc(pl.img)}</span><span class="h">${esc(pl.h)}</span>Figurinha: ${esc(pl.c)}`:`<span class="im">Imagem: ${esc(pl.img)}</span><span class="h">${esc(pl.h)}</span>${esc(pl.b)}\n\n${kwSpan(esc(pl.c),esc(pl.k))} 👇`;
-    h+=`<details class="day ${t?"t":""}" ${t?"open":""}><summary><div class="dd"><small>${DC[dd.getDay()]}</small><b>${dd.getDate()}</b></div><div class="ds"><div class="st" style="color:${ETAPA[pl.f].c}">${esc(pl.etapa)}</div><div class="h">${esc(pl.h)}</div></div><svg class="i chev"><use href="#i-chev"/></svg></summary><div class="body"><p class="mut" style="font-size:13.5px;margin:12px 0 0">${esc(pl.obj)}</p><div class="txt">${body}</div><button class="btn sm" data-cday="${i}"><svg class="i"><use href="#i-copy"/></svg>Copiar</button></div></details>`;
+    h+=`<details class="day ${t?"t":""}" ${t?"open":""}><summary><div class="dd"><small>${DC[dd.getDay()]}</small><b>${dd.getDate()}</b></div><div class="ds"><div class="st" style="color:${ETAPA[pl.f].c}">${esc(pl.etapa)}</div><div class="h">${esc(pl.h)}</div></div><svg class="i chev"><use href="#i-chev"/></svg></summary><div class="body"><p class="mut" style="font-size:13.5px;margin:12px 0 0">${esc(pl.obj)}</p><div class="txt">${body}</div><button class="btn sm" data-cday="${dKey(dd)}"><svg class="i"><use href="#i-copy"/></svg>Copiar</button></div></details>`;
   }
-  const W=semanaEscrita(d); if(W&&W.produto===p.id&&W.nota)h=`<p class="note" style="margin-top:4px">✍️ Semana escrita especialmente: ${esc(W.nota)}</p>`+h;
-  $("#dias").innerHTML=h; $("#dias")._p=p; $("#dias")._seg=seg;
+  const W=semanaEscrita(base); if(W&&W.produto===p.id&&W.nota)h=`<p class="note" style="margin-top:4px">✍️ Semana escrita especialmente: ${esc(W.nota)}</p>`+h;
+  return h;
 }
+function opcoes(p){return todos().map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${esc(x.nome)} · ${esc(x.preco)}</option>`).join("")}
+const proxBase=()=>new Date(segundaDe(hoje()).getTime()+7*864e5);
+function montaSemana(){const d=hoje();$("#selProd").innerHTML=opcoes(produtoSemana(d));$("#dias").innerHTML=semanaHTML(d)}
+function montaProx(){const b=proxBase(),s=segundaDe(b),f=new Date(s);f.setDate(s.getDate()+6);
+  $("#proxDatas").textContent=`De ${s.getDate()}/${s.getMonth()+1} a ${f.getDate()}/${f.getMonth()+1}`;
+  $("#selProd2").innerHTML=opcoes(produtoSemana(b)); $("#dias2").innerHTML=semanaHTML(b)}
+function produtoNaData(k){const dd=new Date(k+"T12:00:00");return produtoSemana(dd)}
 $("#selProd").onchange=e=>{DB.semanas[wKey(hoje())]=e.target.value;save();montaSemana();toast("Produto da semana trocado")};
+$("#selProd2").onchange=e=>{DB.semanas[wKey(proxBase())]=e.target.value;save();montaProx();toast("Produto da próxima semana trocado")};
+$("#volta2").onclick=()=>{delete DB.semanas[wKey(proxBase())];save();montaProx();toast("Voltou pro produto sugerido")};
 $("#sorteia").onclick=()=>{const cur=produtoSemana(hoje()).id;let p;do{p=PRODUTOS[Math.floor(Math.random()*PRODUTOS.length)]}while(p.id===cur);DB.semanas[wKey(hoje())]=p.id;save();montaSemana();toast(p.nome)};
 $("#irCriar").onclick=()=>{go("ideias");setTimeout(()=>$("#criarCard").scrollIntoView({behavior:"smooth"}),60)};
 
@@ -839,7 +862,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.lsave!==undefined){const x=livItem(t.dataset.lsave);DB.salvos.unshift({data:new Date().toLocaleDateString("pt-BR"),prod:"Story livre",h:x.h,b:paragrafo(x.b),c:x.c,k:x.k});save();toast("Salvo")}
   if(t.dataset.edit){const p=prodById(t.dataset.edit);const pr=prompt("Preço de venda (ex.: R$ 27)",p.preco);if(pr===null)return;const de=prompt("Preço cheio pra oferta relâmpago (ex.: R$ 97)",p.de||(REL[p.id]||{}).de||"");DB.precos[p.id]={preco:pr.trim()||p.preco,de:(de||"").trim()||undefined};save();montaIdeias();toast("Preço atualizado")}
   if(t.dataset.del){DB.custom=DB.custom.filter(p=>p.id!==t.dataset.del);save();montaIdeias()}
-  if(t.dataset.cday!==undefined){const i=+t.dataset.cday,dd=new Date($("#dias")._seg);dd.setDate(dd.getDate()+i);const tt=dKey(dd)===dKey(hoje());copy(textoDe(planoDia(dd,$("#dias")._p,tt?(DB.var[dKey(hoje())]||0):0)))}
+  if(t.dataset.cday){const k=t.dataset.cday,dd=new Date(k+"T12:00:00");copy(textoDe(planoDia(dd,produtoNaData(k),k===dKey(hoje())?(DB.var[k]||0):0)))}
   if(t.dataset.rep!==undefined){const s=DB.salvos[+t.dataset.rep];copy(s.fig?[s.h,"Figurinha: "+s.c].join("\n\n"):[s.h,s.b,s.c+(s.k?" 👇":"")].filter(Boolean).join("\n\n"))}
   if(t.dataset.camp!==undefined){const s=DB.salvos[+t.dataset.camp];s.campeao=!s.campeao;save();montaSalvos()}
   if(t.dataset.dels!==undefined){DB.salvos.splice(+t.dataset.dels,1);save();montaSalvos()}
