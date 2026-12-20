@@ -195,6 +195,10 @@ ol.steps li::marker{color:var(--pink);font-weight:900}
       <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#e8336d,#a8359e)"><svg class="i"><use href="#i-cal"/></svg></span><div><b>Semana</b><small>Plano de segunda a domingo</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
       <div class="bp"><div class="week" id="hmWeek"></div><div class="legend"><span style="--c:var(--c-aq)">Aquecimento</span><span style="--c:var(--c-of)">Oferta</span><span style="--c:var(--c-cx)">Conexão</span></div></div>
     </button>
+    <button class="board" data-go="livres">
+      <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#f08a24,#f9c23c)"><svg class="i"><use href="#i-spark"/></svg></span><div><b>Stories livres</b><small>Fora de lançamento, todo dia</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
+      <div class="bp"><div class="bpl">Sugestão de hoje</div><div class="bph sm" id="hmLivre"></div><div class="bpo">Ou crie o seu no modelo da Stella.</div></div>
+    </button>
     <button class="board" data-go="ideias">
       <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#a8359e,#6d48d8)"><svg class="i"><use href="#i-bulb"/></svg></span><div><b>Produtos</b><small>O que vender no direct</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
       <div class="bp"><div class="bpl">Produto da semana</div><div class="bph sm" id="hmProd"></div><div class="bpl" style="margin-top:10px">Ideia pra hoje</div><div class="bpo" id="hmIdeia"></div></div>
@@ -372,6 +376,31 @@ Pra [benefício no dia a dia], comenta <span class="kw">PALAVRA</span> 👇</div
 
 </section>
 
+<!-- LIVRES -->
+<section class="view" id="v-livres">
+  <p class="lead">Stories pra qualquer dia, fora do lançamento. Um story só: headline, texto curto e palavra-chave.</p>
+  <div class="seg" id="livSeg">
+    <button data-l="hoje" class="on">Hoje</button>
+    <button data-l="todos">Todos</button>
+    <button data-l="criar">Criar o meu</button>
+  </div>
+  <div id="livHoje"></div>
+  <div id="livTodos" style="display:none"></div>
+  <div id="livCriar" style="display:none">
+    <div class="card">
+      <h3>Criar story no modelo da Stella</h3>
+      <p class="mut" style="margin:0;font-size:14px">Responda com as palavras que você usaria numa conversa. A ferramenta monta 3 versões.</p>
+      <label class="f">Qual problema da tua cliente? (ex.: a cliente pede o preço e some)</label><input type="text" id="lProb" placeholder="a cliente pede o preço e some">
+      <label class="f">O que você faz diferente? (começa com verbo, ex.: faço duas perguntas antes do preço)</label><input type="text" id="lVir" placeholder="faço duas perguntas antes de passar o valor">
+      <label class="f">O que acontece depois? (ex.: a conversa termina em Pix)</label><input type="text" id="lRes" placeholder="a conversa termina em Pix, não em vou pensar">
+      <label class="f">Benefício pra chamada (começa com verbo, ex.: fechar mais vendas no direct)</label><input type="text" id="lBen" placeholder="fechar mais vendas no direct">
+      <label class="f">Palavra-chave</label><input type="text" id="lKw" placeholder="DIRECT" maxlength="20">
+      <button class="btn p full" id="lGerar" style="margin-top:16px"><svg class="i"><use href="#i-spark"/></svg>Montar 3 versões</button>
+    </div>
+    <div id="lOut"></div>
+  </div>
+</section>
+
 <!-- SALVOS -->
 <section class="view" id="v-salvos">
   <p class="lead">Guarde os stories que deram certo. Story campeão se reposta.</p>
@@ -410,7 +439,7 @@ const PRODUTOS = [
   cta:"Comenta SEGUIR que eu te mostro como",
   heads:["R$ 10 mil em vendas com 500 seguidores 🤯","Poucos seguidores não é o teu problema 🤫"],
   corpos:["A Bia vendeu R$ 10 mil com 500 seguidores.\nComo?\nEla não postava pra ganhar seguidor.\nPostava pra atrair quem compra.\nUm post por dia, do jeito certo, e cada seguidor novo já chega com cara de cliente."]},
- {id:"cal", tipo:"meu", em:"🗓️", nome:"Calendário de Vendas", preco:"confira o preço", kw:"DATAS",
+ {id:"cal", tipo:"meu", em:"🗓️", nome:"Calendário de Vendas", preco:"[preço]", kw:"DATAS",
   dv:"lembra das datas que vendem faltando 3 dias", r:"saber o que vender em cada mês",
   cta:"Comenta DATAS que eu te mando o calendário",
   heads:["Meu ano de vendas inteiro planejado 🗓️","Nunca mais perdi uma data que vende 📅"],
@@ -558,6 +587,40 @@ function relDe(p){
   return {h:r.h,b:`${r.b} Vou liberar aqui de ${de} por ${p.preco}, só por 24h.`,c:`Diga "${p.kw}" pra ter acesso agora`};
 }
 
+/* stories livres (fora de lançamento), modelo story único da Stella */
+const AULA="https://www.alinemelocursos.com.br/aulacompleta";
+const LIVRES = [
+ {tema:"Venda",img:"Print de comentários \"lindo\" e \"amei\" num post seu, ou você com cara de \"sério?\".",h:"Que lindo, mas ninguém compra 😅",b:"Se o teu post só ganha \"lindo\" e \"amei\", o problema não é o teu produto. É que você mostra e não chama pra comprar. Elogio não paga boleto, Pix paga. Tem um jeito simples de fazer a cliente sair do \"amei\" e ir pro \"quanto é?\", e eu mostro numa aula curtinha.",c:"Comenta AULA que eu te mando o link",k:"AULA"},
+ {tema:"Bordão",img:"Você sorrindo com o celular na mão, tela do banco desfocada.",h:"Motivação de empreendedora adulta é vendas e Pix 💸",b:"Curtida não paga as contas da casa. Seguidor não paga a escola dos filhos. O que paga é cliente chamando no direct e Pix caindo. E isso não vem de postar todo dia, vem de ter uma estrutura de venda que roda toda semana. Te mostro a minha numa aula gratuita.",c:"Pra ver como funciona, comenta AULA",k:"AULA"},
+ {tema:"Erro comum",img:"Você no computador, cara de quem vai contar uma verdade.",h:"Postar todo dia não é o que faz vender 😳",b:"Eu sei, todo mundo fala que tem que postar todo dia. Mas tem gente postando todo dia e não vendendo nada. O que faz vender é ter uma campanha: um produto por semana, com começo, meio e o dia de abrir a venda. Com isso, até perfil pequeno vende.",c:"Comenta CAMPANHA que eu te mostro como montar a tua",k:"CAMPANHA"},
+ {tema:"Grupo",img:"Print da lista dos seus grupos de WhatsApp (nomes das clientes escondidos).",h:"Teu grupo de WhatsApp tá morto? 💀",b:"Grupo morto não é falta de gente, é falta de motivo pra ficar. Se você só entra lá pra mandar promoção, a cliente silencia e esquece. Nos meus 29 grupos, com mais de 8 mil pessoas, cada dia tem um papel. E é por isso que eles vendem.",c:"Pra acordar o teu grupo, comenta GRUPO",k:"GRUPO"},
+ {tema:"Atendimento",img:"Você digitando no celular, foco na mão.",h:"A cliente pediu o preço e sumiu? 👻",b:"Isso acontece porque você respondeu rápido demais. Preço solto, sem conversa, assusta. Antes de mandar o valor, eu faço duas perguntas. Parece bobo, mas a cliente se sente atendida e entende o valor. E a conversa termina em Pix, não em \"vou pensar\".",c:"Comenta DIRECT que eu te mando as duas perguntas",k:"DIRECT"},
+ {tema:"Bordão",img:"Você com cara séria, braços cruzados, meio rindo.",h:"Desconto sem plano não é estratégia, é desespero 😬",b:"Quando a venda não vem, a primeira coisa que a gente pensa é baixar o preço. Só que desconto sem planejamento só come o teu lucro. Quem vende bem planeja a oferta antes: o produto, o prazo e o motivo. Aí o desconto vira estratégia, e não socorro.",c:"Pra planejar tua próxima oferta, comenta OFERTA",k:"OFERTA"},
+ {tema:"Bordão",img:"Você no seu cantinho de trabalho, olhando pra câmera.",h:"Vender não é postar, é ser estratégica 🎯",b:"Tem empreendedora que posta todo dia e não vende. E tem aluna minha com 500 seguidores que fez R$ 10 mil em vendas. A diferença não é sorte. É saber o que postar, em que ordem e onde fechar a venda. É exatamente isso que eu mostro na minha aula.",c:"Comenta AULA que eu te mando o link",k:"AULA"},
+ {tema:"Bordão",img:"Você num lugar bonito, relaxada, celular na mão.",h:"Eu não quero trabalhar até ficar velha 🙅‍♀️",b:"E você também não, né? Por isso parei de depender de vender uma por uma no privado. Hoje eu tenho grupo, oferta toda semana e cliente que compra sem eu correr atrás. Liberdade pra mim é isso: o negócio vendendo mesmo quando eu não estou no celular.",c:"Se você também quer isso, comenta EU QUERO",k:"EU QUERO"},
+ {tema:"Perfil",img:"Print do topo de um perfil (pode ser o seu), com a bio aparecendo.",h:"Teu perfil está espantando cliente 😬",b:"A pessoa entra, olha 3 segundos e sai. Não é porque teu produto é ruim. É porque ela não entendeu o que você vende nem como compra. Nome, bio, link e destaques resolvem isso numa tarde.",c:"Comenta PERFIL que eu te mostro o que arrumar primeiro",k:"PERFIL"},
+ {tema:"Prova",img:"Print de resultado da Bia (autorizado).",h:"500 seguidores e R$ 10 mil em vendas 🤯",b:"Foi isso que a Bia, minha aluna, fez vendendo semijoias. Ela não esperou ter muito seguidor pra começar a vender. Ela organizou o perfil, montou o grupo e fez campanha toda semana. Perfil pequeno vende, sim.",c:"Pra ver como ela fez, comenta AULA",k:"AULA"},
+ {tema:"Prova",img:"Print de resultado da Rita (autorizado).",h:"De R$ 176 pra R$ 1.813 😳",b:"Esse foi o resultado da Rita, que vende pano de prato. Mesmo produto, mesmas clientes. O que mudou foi a forma de mostrar e de oferecer no grupo. Quando a cliente sabe o que tem, quanto custa e até quando vale, ela compra.",c:"Comenta GRUPO que eu te mostro o passo a passo",k:"GRUPO"},
+ {tema:"Conteúdo",img:"Você olhando pro celular com cara de \"e agora?\".",h:"\"Não sei o que postar\" 😩",b:"Se essa frase sai da tua boca toda semana, presta atenção. Quem não sabe o que postar é porque ainda não sabe o que vai vender. Primeiro você escolhe o produto da semana. Aí o conteúdo aparece sozinho: o problema, o desejo, a prova e a oferta.",c:"Pra nunca mais travar, comenta POSTAR",k:"POSTAR"},
+ {tema:"Stories",img:"Tela do celular com os stories abertos.",h:"Story que vende tem ordem 👀",b:"Não adianta postar a foto do produto e ficar esperando. A cliente precisa primeiro se ver no problema, depois desejar a solução, depois ver a prova. Só aí vem o preço. Nessa ordem, o direct começa a mexer.",c:"Comenta STORIES que eu te mando as sequências prontas",k:"STORIES"},
+ {tema:"Bordão",img:"Foto sua antiga, do tempo dos negócios físicos.",h:"Fazer até dar certo 💪",b:"Essa é a frase que eu repito pra mim todo dia. Antes do digital, eu tive três negócios físicos. Errei preço, errei estoque, errei divulgação. Mas cada erro me ensinou um pedaço do que eu ensino hoje pra mais de 29 mil alunas.",c:"Se você também não desiste, comenta EU",k:"EU"},
+ {tema:"Venda",img:"Print de muitas curtidas num post, com o número aparecendo.",h:"Muito like e pouco Pix? 😅",b:"Like é carinho, Pix é cliente. Se você tem engajamento e não tem venda, falta o caminho entre o post e a compra: o grupo, o catálogo, a conversa no direct. Sem esse caminho, a cliente gosta e vai embora.",c:"Pra montar esse caminho, comenta AULA",k:"AULA"},
+ {tema:"Erro comum",img:"Tela de impulsionar post, ou você com cara de dúvida.",h:"Impulsionar não vai salvar tuas vendas 💸",b:"Antes de colocar dinheiro em anúncio, olha pra onde a pessoa vai chegar. Se o perfil não explica o que você vende e não tem um lugar pra comprar, você paga pra gente entrar e sair. Primeiro a estrutura, depois o impulsionamento.",c:"Comenta ESTRUTURA que eu te mostro por onde começar",k:"ESTRUTURA"},
+ {tema:"Grupo",img:"Print de um grupo com o ícone de silenciado.",h:"O erro que faz a cliente silenciar teu grupo 🔇",b:"Mandar só promoção. A cliente entra, vê dez ofertas por dia e silencia. Grupo que vende tem conversa: enquete, bastidor, novidade e só depois a oferta. Quando ela sente falta do grupo, ela compra.",c:"Comenta GRUPO que eu te mando o roteiro da semana",k:"GRUPO"},
+ {tema:"Venda",img:"Você segurando um produto de aluna ou um pacote pronto pra envio.",h:"Tua cliente não compra porque não sabe como 🤷‍♀️",b:"Parece óbvio, mas não é. Ela gosta, quer, mas não acha o preço, não sabe se tem pronta entrega e não sabe com quem falar. Cada dúvida dessa é uma venda perdida. Deixa o caminho de compra claro em todo post.",c:"Comenta CAMINHO que eu te mostro como deixar claro",k:"CAMINHO"},
+ {tema:"Grupo",img:"Você animada, celular na mão, clima de sexta.",h:"A sexta que vende mais que a semana toda 🎉",b:"Um dia fixo de oferta relâmpago no grupo. Um produto, preço especial e prazo de poucas horas. A cliente aprende que sexta tem coisa boa e entra no grupo pra não perder. Simples assim.",c:"Comenta SEXTA que eu te ensino a fazer",k:"SEXTA"},
+ {tema:"Preço",img:"Calculadora e caderno em cima da mesa.",h:"Preço certo não é o do concorrente 🧮",b:"Copiar o preço da outra loja é o jeito mais rápido de trabalhar de graça. Ela pode ter outro custo, outra margem, outro volume. Coloca na conta embalagem, taxa da maquininha, frete e o teu tempo. Aí sim você sabe se está ganhando.",c:"Comenta PREÇO que eu te mando a conta",k:"PREÇO"},
+ {tema:"Stories",img:"Exatamente um story assim: foto sua e texto em caixinha branca.",h:"Medo de aparecer nos stories? 🙈",b:"Você não precisa gravar vídeo pra vender nos stories. Esse story aqui, por exemplo, é só uma foto e um texto. Uma frase que faz parar, um texto curto e uma palavra pra comentar. Dá pra fazer em 10 minutos, sem aparecer falando.",c:"Comenta STORY que eu te mostro exatamente como eu faço",k:"STORY"},
+ {tema:"Bordão",img:"Você sorrindo olhando pro celular.",h:"Abrir o app do banco e sorrir 😍",b:"Esse é o meu objetivo toda semana. E não vem de sorte. Vem de ter um produto pra vender, uma campanha com começo e fim e um grupo de clientes esperando a oferta. Quando isso roda, o saldo aparece.",c:"Pra montar a tua campanha, comenta CAMPANHA",k:"CAMPANHA"},
+ {tema:"Recompra",img:"Pacote embalado com bilhetinho escrito à mão.",h:"Cliente que já comprou é ouro 💛",b:"A gente gasta energia correndo atrás de cliente nova e esquece de quem já comprou. Quem já comprou confia em você. Uma mensagem de cuidado, outra pedindo opinião, outra com novidade. E ela volta.",c:"Comenta VOLTA que eu te mando as 3 mensagens",k:"VOLTA"},
+ {tema:"Venda",img:"Você com cara de \"vou te contar uma coisa\".",h:"Tem gente vendendo com menos seguidores que você 👀",b:"E não é porque o produto dela é melhor. É porque ela sabe levar a cliente até a compra. Do story pro grupo, do grupo pro direct, do direct pro Pix. Quando você entende esse caminho, seguidor deixa de ser desculpa.",c:"Comenta AULA que eu te mostro o caminho completo",k:"AULA"}
+];
+function dmLivre(k){
+  if(k==="AULA")return `Oi! Que bom que você comentou 💛\nAqui está o link da aula: ${AULA}\nAssiste até o final, que é lá que eu mostro o passo a passo.`;
+  if(k==="GRUPO")return `Oi! Que bom que você comentou 💛\nEntra no meu grupo de WhatsApp por aqui: [COLE O LINK DO GRUPO]\nLá eu mostro isso na prática toda semana.`;
+  return `Oi! Que bom que você comentou 💛\nAqui está o que eu te prometi: [COLE O LINK]\nQualquer dúvida, me responde aqui.`;
+}
+
 /* ============ UTIL ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
@@ -577,7 +640,7 @@ const wKey=d=>dKey(segundaDe(d));
 const PP=()=>PRODUTOS.map(p=>Object.assign({},p,DB.precos[p.id]||{}));
 const todos=()=>PP().concat(DB.custom.map(p=>Object.assign({},p,DB.precos[p.id]||{})));
 const prodById=id=>todos().find(p=>p.id===id);
-function produtoSemana(d){const k=wKey(d);if(DB.semanas[k]&&prodById(DB.semanas[k]))return prodById(DB.semanas[k]);return PP()[Math.floor(dayNum(segundaDe(d))/7)%PRODUTOS.length]}
+function produtoSemana(d){const k=wKey(d);if(DB.semanas[k]&&prodById(DB.semanas[k]))return prodById(DB.semanas[k]);if(typeof WEEKS!=="undefined"&&WEEKS[k]&&prodById(WEEKS[k].produto))return prodById(WEEKS[k].produto);return PP()[Math.floor(dayNum(segundaDe(d))/7)%PRODUTOS.length]}
 function ideiaDoDia(d,skip){const L=PP();let i=(dayNum(d)*7+3)%L.length;if(L[i].id===skip)i=(i+1)%L.length;return L[i]}
 const pick=(a,n)=>a[((n%a.length)+a.length)%a.length];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -588,7 +651,7 @@ function headsDe(p){return (p.heads&&p.heads.length?p.heads:[`${cap(p.r)} com 1 
 /* ============ PLANO ============ */
 const ETAPA={aq:{n:"Aquecimento",c:"var(--c-aq)"},of:{n:"Oferta",c:"var(--c-of)"},cx:{n:"Conexão",c:"var(--c-cx)"}};
 function faseDe(w){return w>=1&&w<=3?"aq":(w===4||w===5)?"of":"cx"}
-function planoDia(d,p,v){
+function planoBase(d,p,v){
   const w=d.getDay(), n=dayNum(d)+v, f=faseDe(w);
   if(f==="aq"){
     const t=pick(AQUECE[w-1],n)(p);
@@ -615,14 +678,32 @@ function planoDia(d,p,v){
     img:x[0]+".", h:x[1], b:"", c:pick(FIGURINHAS,n), k:"", fig:true, dm:""};
 }
 
+/* semana escrita (arquivo semanas/AAAA-MM-DD.json, atualizado toda semana) */
+const WEEKS={};
+async function carregaSemana(d){const k=wKey(d);if(k in WEEKS)return;WEEKS[k]=null;try{const r=await fetch("semanas/"+k+".json",{cache:"no-store"});if(r.ok)WEEKS[k]=await r.json()}catch(e){}}
+function semanaEscrita(d){return WEEKS[wKey(d)]||null}
+const paragrafo=t=>String(t||"").replace(/\s*\n+\s*/g," ").trim();
+function planoDia(d,p,v){
+  const base=planoBase(d,p,v), W=semanaEscrita(d), w=d.getDay();
+  if(v===0&&W&&W.produto===p.id&&W.dias&&W.dias[w]){
+    const o=W.dias[w]; Object.assign(base,{img:o.img||base.img,h:o.h||base.h,c:o.c||base.c});
+    if(base.fig){base.b=""}else{base.b=o.b||base.b; base.k=o.k||base.k}
+    if(o.etapa)base.etapa=o.etapa; base.escrita=true;
+  }
+  const de=p.de||(REL[p.id]||{}).de||"[preço cheio]";
+  ["h","b","c"].forEach(x=>{base[x]=String(base[x]||"").replace(/\{preco\}/g,p.preco).replace(/\{de\}/g,de)});
+  base.b=paragrafo(base.b);
+  return base;
+}
+
 /* ============ NAVEGAÇÃO ============ */
-const TITULOS={home:"Stories Lucrativos",hoje:"Story de hoje",semana:"Plano da semana",ideias:"Produtos",metodo:"Método",salvos:"Salvos"};
+const TITULOS={home:"Stories Lucrativos",hoje:"Story de hoje",semana:"Plano da semana",ideias:"Produtos",metodo:"Método",salvos:"Salvos",livres:"Stories livres"};
 function go(v,push=true){
   if(!TITULOS[v])v="home";
   $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.body.classList.toggle("inner",v!=="home");
   $("#hT").textContent=TITULOS[v];
-  if(v==="home")montaHome(); if(v==="hoje")montaHoje(); if(v==="semana")montaSemana(); if(v==="ideias")montaIdeias(); if(v==="salvos")montaSalvos();
+  if(v==="home")montaHome(); if(v==="hoje")montaHoje(); if(v==="semana")montaSemana(); if(v==="ideias")montaIdeias(); if(v==="salvos")montaSalvos(); if(v==="livres")montaLivres();
   if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
   window.scrollTo(0,0); cabecalho();
 }
@@ -643,6 +724,7 @@ function montaHome(){
   $("#hmWeek").innerHTML=h;
   const id=ideiaDoDia(d,p.id); $("#hmIdeia").textContent=id.nome+" · "+id.preco;
   const n=DB.salvos.length, c=DB.salvos.filter(x=>x.campeao).length;
+  $("#hmLivre").textContent=livreDoDia().h;
   $("#hmSalvos").textContent=n?`${n} salvo${n>1?"s":""}${c?` · ${c} campeão${c>1?"ões":""}`:""}`:"Nenhum story salvo ainda";
 }
 
@@ -684,6 +766,7 @@ function montaSemana(){
     const body=pl.fig?`<span class="im">Imagem: ${esc(pl.img)}</span><span class="h">${esc(pl.h)}</span>Figurinha: ${esc(pl.c)}`:`<span class="im">Imagem: ${esc(pl.img)}</span><span class="h">${esc(pl.h)}</span>${esc(pl.b)}\n\n${kwSpan(esc(pl.c),esc(pl.k))} 👇`;
     h+=`<details class="day ${t?"t":""}" ${t?"open":""}><summary><div class="dd"><small>${DC[dd.getDay()]}</small><b>${dd.getDate()}</b></div><div class="ds"><div class="st" style="color:${ETAPA[pl.f].c}">${esc(pl.etapa)}</div><div class="h">${esc(pl.h)}</div></div><svg class="i chev"><use href="#i-chev"/></svg></summary><div class="body"><p class="mut" style="font-size:13.5px;margin:12px 0 0">${esc(pl.obj)}</p><div class="txt">${body}</div><button class="btn sm" data-cday="${i}"><svg class="i"><use href="#i-copy"/></svg>Copiar</button></div></details>`;
   }
+  const W=semanaEscrita(d); if(W&&W.produto===p.id&&W.nota)h=`<p class="note" style="margin-top:4px">✍️ Semana escrita especialmente: ${esc(W.nota)}</p>`+h;
   $("#dias").innerHTML=h; $("#dias")._p=p; $("#dias")._seg=seg;
 }
 $("#selProd").onchange=e=>{DB.semanas[wKey(hoje())]=e.target.value;save();montaSemana();toast("Produto da semana trocado")};
@@ -708,6 +791,35 @@ $("#cSalvar").onclick=()=>{
   toast("Salvo e colocado nesta semana"); montaIdeias();
 };
 
+/* ============ STORIES LIVRES ============ */
+function livresTodos(){const W=semanaEscrita(hoje());return ((W&&W.livres)||[]).concat(LIVRES)}
+function livreDoDia(){const L=livresTodos();const v=DB.var["livre_"+dKey(hoje())]||0;return L[(dayNum(hoje())*5+v)%L.length]}
+function txtLivre(s){return [s.h,paragrafo(s.b),s.c+" 👇"].join("\n\n")}
+function cardLivre(s,i,big,src){src=src||"l";
+  return `<div class="card ${big?"gb":""}"><div class="row" style="justify-content:space-between"><span class="tag">${esc(s.tema||"Story")}</span><span class="mut" style="font-size:12.5px">palavra <span class="kw">${esc(s.k)}</span></span></div>
+  <div class="txt"><span class="im">Imagem: ${esc(s.img||"Uma foto sua que combine com o texto.")}</span><span class="h">${esc(s.h)}</span>${esc(paragrafo(s.b))}\n\n${kwSpan(esc(s.c),esc(s.k))} 👇</div>
+  <div class="row"><button class="btn sm p" data-lcopy="${src}:${i}"><svg class="i"><use href="#i-copy"/></svg>Copiar story</button><button class="btn sm" data-ldm="${src}:${i}"><svg class="i"><use href="#i-msg"/></svg>Copiar msg do direct</button><button class="btn sm" data-lsave="${src}:${i}"><svg class="i"><use href="#i-save"/></svg>Salvar</button>${big?`<button class="btn sm" id="lOutra"><svg class="i"><use href="#i-ref"/></svg>Outra</button>`:""}</div></div>`;
+}
+let LIV_ATUAL=[], LIV_GEN=[];
+function livItem(v){const [a,b]=v.split(":");return (a==="g"?LIV_GEN:LIV_ATUAL)[+b]}
+function montaLivres(){
+  const L=livresTodos(), s=livreDoDia(); LIV_ATUAL=L;
+  const idx=L.indexOf(s);
+  $("#livHoje").innerHTML=cardLivre(s,idx,true)+`<p class="note">Destino do direct: ${s.k==="AULA"?"link da aula gratuita (já preenchido).":s.k==="GRUPO"?"link do teu grupo de WhatsApp.":"o material ou produto que você prometer."}</p>`;
+  $("#livTodos").innerHTML=L.map((x,i)=>cardLivre(x,i,false)).join("");
+}
+$$("#livSeg button").forEach(b=>b.onclick=()=>{$$("#livSeg button").forEach(x=>x.classList.toggle("on",x===b));["hoje","todos","criar"].forEach(k=>$("#liv"+cap(k)).style.display=b.dataset.l===k?"":"none")});
+$("#lGerar").onclick=()=>{
+  const g=s=>$(s).value.trim().replace(/\.$/,""); const prob=g("#lProb"),vir=g("#lVir").replace(/^eu\s+/i,""),res=g("#lRes"),ben=g("#lBen").replace(/^(pra|para)\s+/i,""),k=(g("#lKw")||"QUERO").toUpperCase();
+  if(!prob||!vir||!res){toast("Preencha problema, o que você faz e o que acontece");return}
+  const V=[
+    {tema:"Versão 1",h:`${cap(prob)}? 😬`,b:`Isso tem solução, e é mais simples do que parece. Eu ${vir}. Parece bobo, mas faz toda a diferença: ${res}. Sem complicação e sem gastar com anúncio.`,c:ben?`Pra ${ben}, comenta ${k}`:`Comenta ${k} que eu te mostro exatamente como eu faço`,k},
+    {tema:"Versão 2",h:`${cap(res)} 😳`,b:`Se na tua loja ${prob}, presta atenção. O que mudou tudo aqui foi uma coisa só: eu ${vir}. E o resultado? ${cap(res)}. Leva poucos minutos e dá pra começar hoje.`,c:`Comenta ${k} que eu te mostro exatamente como eu faço`,k},
+    {tema:"Versão 3",h:ben?`O jeito mais simples de ${ben} 👇`:`Ninguém te conta isso 👀`,b:`Não é postar mais. Não é ter mais seguidor. É uma coisa que quase ninguém faz: eu ${vir}. E quando faço isso, ${res}. Motivação de empreendedora adulta é vendas e Pix, né?`,c:ben?`Pra ${ben}, comenta ${k}`:`Comenta ${k} que eu te mostro`,k}
+  ];
+  LIV_GEN=V; $("#lOut").innerHTML=V.map((x,i)=>cardLivre(x,i,false,"g")).join("");
+};
+
 /* ============ SALVOS ============ */
 function montaSalvos(){
   const l=DB.salvos;
@@ -721,6 +833,10 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button"); if(!t)return;
   if(t.dataset.go)go(t.dataset.go);
   if(t.dataset.sem){DB.semanas[wKey(hoje())]=t.dataset.sem;save();toast("Produto da semana trocado");if($("#v-home").classList.contains("on"))montaHome();else montaIdeias()}
+  if(t.id==="lOutra"){const k="livre_"+dKey(hoje());DB.var[k]=(DB.var[k]||0)+1;save();montaLivres();toast("Outra sugestão")}
+  if(t.dataset.lcopy!==undefined)copy(txtLivre(livItem(t.dataset.lcopy)));
+  if(t.dataset.ldm!==undefined)copy(dmLivre(livItem(t.dataset.ldm).k));
+  if(t.dataset.lsave!==undefined){const x=livItem(t.dataset.lsave);DB.salvos.unshift({data:new Date().toLocaleDateString("pt-BR"),prod:"Story livre",h:x.h,b:paragrafo(x.b),c:x.c,k:x.k});save();toast("Salvo")}
   if(t.dataset.edit){const p=prodById(t.dataset.edit);const pr=prompt("Preço de venda (ex.: R$ 27)",p.preco);if(pr===null)return;const de=prompt("Preço cheio pra oferta relâmpago (ex.: R$ 97)",p.de||(REL[p.id]||{}).de||"");DB.precos[p.id]={preco:pr.trim()||p.preco,de:(de||"").trim()||undefined};save();montaIdeias();toast("Preço atualizado")}
   if(t.dataset.del){DB.custom=DB.custom.filter(p=>p.id!==t.dataset.del);save();montaIdeias()}
   if(t.dataset.cday!==undefined){const i=+t.dataset.cday,dd=new Date($("#dias")._seg);dd.setDate(dd.getDate()+i);const tt=dKey(dd)===dKey(hoje());copy(textoDe(planoDia(dd,$("#dias")._p,tt?(DB.var[dKey(hoje())]||0):0)))}
@@ -735,6 +851,7 @@ function cabecalho(){const d=hoje();$("#hS").textContent=`${DIAS[d.getDay()]}, $
 $("#modelosHead")&&($("#modelosHead").innerHTML=MODELOS_HEAD.map(m=>`<li>${esc(m)}</li>`).join(""));
 let ultimo=dKey(hoje());
 go(location.hash.slice(1)||"home",false);
+Promise.all([carregaSemana(hoje()),carregaSemana(new Date(hoje().getTime()+7*864e5))]).then(()=>go(location.hash.slice(1)||"home",false));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dKey(hoje())!==ultimo){ultimo=dKey(hoje());go(location.hash.slice(1)||"home",false)}});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
