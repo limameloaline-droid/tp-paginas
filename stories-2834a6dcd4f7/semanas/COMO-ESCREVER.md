@@ -20,20 +20,24 @@ A ferramenta (index.html) lê esse arquivo sozinha. Se ele não existir, ela usa
 ```
 Chaves dos dias: 1 = segunda ... 6 = sábado, 0 = domingo. `{preco}` e `{de}` são trocados pelo preço e o preço cheio do produto.
 
-## Plano da semana (definido pela Aline)
-- **Segunda a quarta (aquecimento):** falar do problema (seg), do resultado (ter) e avisar que amanhã abre (qua), SEM dizer o nome nem o que é o produto. Palavras: EU (seg), QUERO (ter), AVISA (qua).
-- **Quinta (oferta, abertura):** o produto aparece. CTA "Pra [benefício], comenta PALAVRA" ou "Comenta PALAVRA que eu te mostro exatamente como eu faço".
-- **Sexta (oferta relâmpago):** formato do story "Comprei seguidor 😬" da Stella: headline de choque ou confissão, prova com números reais, o que ela criou, "Vou liberar aqui de {de} por {preco}, só por 24h." e CTA `Diga "PALAVRA" pra ter acesso agora`.
-- **Sábado e domingo (conexão):** sem venda. Ideia de foto dela + uma frase em que a audiência se reconheça + figurinha (enquete/caixinha).
-- **Livres:** 2 a 3 stories novos pra usar fora de lançamento (destino AULA, GRUPO ou um material).
+## Plano da semana (estrutura dos stories da Stella Soragi, PDF "Conteúdos do lançamento")
+- **Segunda (aquecimento, problema):** headline com o medo da cliente entre aspas, nas palavras dela (ex.: "e se ela virar seletiva?" 😱), ou resultado inusitado. Sem dizer o produto. CTA: Me responde "EU".
+- **Terça (aquecimento, resultado):** headline curtíssima com resultado real, sem dizer que é aluna (ex.: "R$ 1.813 com pano de prato 😳", "500 seguidores, R$ 10 mil 🤯"). Sem dizer o produto. CTA: Me responde "QUERO".
+- **Quarta (pré-lançamento):** "Abre amanhã 🔴" ou o medo entre aspas + "agora finalmente criei forma. Eu abro AMANHÃ. Quem está na lista entra primeiro, no preço de estreia". CTA: Me responde "AVISA" aqui que eu te coloco na lista.
+- **Quinta (lançamento):** "Finalmente chegou!!! 🎉" / "No ar!!! 🔥". "O [produto] tá no ar." + promessa concreta com as palavras da audiência + "preço de estreia: de {de} por {preco}". CTA: Comenta "PALAVRA" que eu te mando o link agora.
+- **Sexta (fechamento):** "Essa é a última vez 💔". "Sou muito grata por cada uma que entrou nesses dias. De verdade. Mas ... encerra HOJE, e quando encerrar, {preco} vira {de}." CTA: Comenta "PALAVRA" pra entrar antes de fechar.
+- **Sábado e domingo (conexão):** sem venda. Ideia de foto dela + uma frase em que a audiência se reconheça + figurinha.
+- **Livres:** 2 a 3 stories novos fora de lançamento (destino AULA, GRUPO ou um material).
+- Palavra-chave sempre entre aspas e em MAIÚSCULA na chamada. Mensagem do direct no estilo: "Aqui está o link do [produto] com o preço de estreia (de X por Y) 👇 [link] ✅".
 
-## Modelo da Stella Soragi (seguir sem tirar nem pôr)
-- 1 story só: foto + headline + texto curto + palavra-chave.
-- Headline de 1 linha (no máximo 2), com 1 emoji no fim: desejo, problema bem específico ou frase de impacto.
-- A Aline achou algumas headlines sem graça e sem impacto emocional. Toda headline precisa mexer com a pessoa: culpa, alívio, medo de perder, vergonha boa, desejo, choque ou confissão. Fala do sentimento que ela tem no dia a dia ("ninguém compra", "o Pix não cai", "cansei de postar pra nada"), não só da informação. Exemplos que funcionam: "Comprei seguidor 😬", "Você não é ruim de venda 🫂", "Pare de se culpar por não vender 💔", "Que lindo, é o que todo mundo comenta mas ninguém compra? 😅". Evite headline que só descreve o assunto (ex.: "Dicas de precificação").
-- Texto em bloco único (sem quebras de linha), 3 a 5 frases curtas. A primeira frase existe pra pessoa ler a segunda, a segunda pra ler a terceira ("opa, como assim?").
-- Números e coisas concretas; tirar o peso ("sem lançamento, sem gravar vídeo").
-- CTA com contexto e a palavra em MAIÚSCULA. Palavra curta, fácil de digitar, ligada ao produto ou de compromisso (EU QUERO).
+## Ganchos (a Aline reprovou ganchos fracos)
+Toda headline curta (2 a 7 palavras de preferência) e de um destes tipos:
+1. **Medo/fala da cliente entre aspas:** "vendo tanto e não sobra nada?" 😱
+2. **Contraintuitivo:** "Pare de postar todo dia 😬", "Não mande o preço de primeira 🤐", "Comprei seguidor 😬".
+3. **Resultado real sem dizer que é aluna:** "R$ 3.500 em 7 dias 🐴", "R$ 29 mil em setembro vendendo pra cavalo 🐴", "De R$ 300 pra R$ 770 por semana 👗", "CLT e dois perfis vendendo toda semana 😳".
+4. **Coisa inusitada da Aline:** "Eu vendia moto antes de ensinar Instagram 🏍️", "Baixei de R$ 67 pra R$ 27 😬", "Vendi 10 vagas de R$ 697 em outubro 💸".
+5. **Anúncio seco de lançamento:** "Abre amanhã 🔴", "Finalmente chegou!!! 🎉", "Essa é a última vez 💔".
+Nunca headline que só descreve o assunto.
 
 ## Linguagem
 - Palavras simples, do dia a dia de mulheres de 25 a 55 anos com loja ou serviço (moda, semijoia, cosmético, crochê, confeitaria, emagrecimento): Pix, pedido, cliente que some, "vou pensar", "tá caro", "lindo/amei", contas da casa, grupo, direct, postar, curtida, seguidor.

@@ -1,17 +1,70 @@
 {
- "produto":"preco",
- "nota":"Semana da virada do ano: dezembro vendeu, janeiro chega cheio de conta, e a Planilha do Preço Certo mostra se o preço dá lucro antes de 2027 começar.",
- "dias":{
-  "1":{"img":"Você sentada com o celular na mão, olhando o app do banco com cara de dúvida.","h":"Dezembro vendeu e cadê o dinheiro? 😶","b":"Você passou o mês respondendo direct, embalando pedido e pagando fornecedor. Aí abre o app do banco e o saldo não bate com o tanto que você trabalhou. Não é que você gastou demais. Tem coisa ficando de fora do teu preço e comendo teu lucro calada. Essa semana eu te mostro o que é.","c":"Se isso acontece com você, comenta EU","k":"EU"},
-  "2":{"img":"Você na mesa de trabalho com caderno e calculadora, sorrindo.","h":"Em 2027 eu quero lucro, não só venda 💸","b":"Vender muito e sobrar pouco é trabalhar de graça. Eu parei de colocar preço no olho. Hoje tudo o que sai do meu bolso entra na conta antes de eu dizer quanto custa. E no fim do mês o saldo finalmente faz sentido. Quinta eu te mostro como eu faço.","c":"Comenta QUERO que eu te aviso primeiro","k":"QUERO"},
-  "3":{"img":"Você fazendo \"shhh\" com o dedo, clima de segredo.","h":"Amanhã, antes da virada, eu abro 🤫","b":"É uma coisa simples que eu uso com as minhas alunas. Leva 2 minutos e te mostra se o teu preço dá lucro ou só dá trabalho. Custa menos que a uva da ceia. Quem comentar aqui recebe antes de todo mundo sair pra festa.","c":"Comenta AVISA que eu te mando amanhã cedo","k":"AVISA"},
-  "4":{"img":"Você de roupa clara, taça na mão ou enfeite de Ano Novo ao fundo.","h":"Tem gente que pula onda. Eu fechei a conta 🥂","b":"Antes de 2027 começar, eu quis saber quanto sobra de verdade em cada venda. Coloquei numa planilha simples tudo que sai do bolso: embalagem, taxa da maquininha, frete e o meu tempo. Em 2 minutos ela mostra se o preço está certo. É a mesma que eu uso com as minhas alunas, e agora pode ser tua.","c":"Pra começar 2027 sabendo quanto você lucra, comenta PREÇO","k":"PREÇO"},
-  "5":{"img":"Você no primeiro dia do ano, roupa confortável, café na mão, sorrindo.","h":"Vendia todo dia e o Pix não sobrava 😬","b":"Já ensinei mais de 29 mil alunas a vender, e eu sempre falo: venda boa com conta no zero não é lucro, é cansaço. Embalagem, maquininha, frete e o próprio tempo ficavam fora do preço. Montei a Planilha do Preço Certo pra resolver isso em 2 minutos. Pra começar o ano no lucro, vou liberar aqui de {de} por {preco}, só por 24h.","c":"Diga \"PREÇO\" pra ter acesso agora","k":"PREÇO","etapa":"Oferta · relâmpago 24h"},
-  "6":{"img":"Você com boletos e a lista de material escolar na mesa, rindo de nervoso.","h":"Janeiro chegou com IPVA, material e boleto 😅","c":"Enquete: \"Teu preço já cobre as contas de janeiro?\" Sim / Nem sei"},
-  "0":{"img":"Você ao ar livre, roupa leve, olhando pro céu com cara tranquila.","h":"Eu não quero trabalhar até ficar velha. E você? 💛","c":"Caixinha: \"O que você quer que o teu negócio te dê em 2027?\""}
+ "produto": "preco",
+ "nota": "Semana da virada do ano: dezembro vendeu, janeiro chega cheio de conta, e a Planilha do Preço Certo mostra se o preço dá lucro antes de 2027 começar.",
+ "dias": {
+  "1": {
+   "img": "Você sentada com o celular na mão, olhando o app do banco com cara de dúvida.",
+   "h": "\"Vendo tanto e não sobra nada?\" 😱",
+   "b": "Você passou o mês respondendo direct, embalando pedido e pagando fornecedor. Aí abre o app do banco e o saldo não bate com o tanto que você trabalhou. Não é que você gastou demais. Tem coisa ficando de fora do teu preço e comendo teu lucro calada. Essa semana eu te mostro o que é.",
+   "c": "Se isso já passou pela tua cabeça, me responde \"EU\"",
+   "k": "EU"
+  },
+  "2": {
+   "img": "Você na mesa de trabalho com caderno e calculadora, sorrindo.",
+   "h": "Vender mais pode te deixar mais pobre 😬",
+   "b": "Vender muito e sobrar pouco é trabalhar de graça. Eu parei de colocar preço no olho. Hoje tudo o que sai do meu bolso entra na conta antes de eu dizer quanto custa. E no fim do mês o saldo finalmente faz sentido. Quinta eu te mostro como eu faço.",
+   "c": "Quer ver primeiro? Me responde \"QUERO\"",
+   "k": "QUERO"
+  },
+  "3": {
+   "img": "Você fazendo \"shhh\" com o dedo, clima de segredo.",
+   "h": "Abre amanhã 🔴",
+   "b": "AMANHÃ, véspera de Ano Novo, eu abro uma coisa simples que mostra em 2 minutos se o teu preço dá lucro ou só dá trabalho. O link sai primeiro pra quem está na lista, no preço de estreia. Custa menos que a uva da ceia.",
+   "c": "Me responde \"AVISA\" que eu te coloco na lista",
+   "k": "AVISA"
+  },
+  "4": {
+   "img": "Você de roupa clara, taça na mão ou enfeite de Ano Novo ao fundo.",
+   "h": "Finalmente chegou!!! 🥂",
+   "b": "A Planilha do Preço Certo tá no ar. Você coloca embalagem, maquininha, frete e o teu tempo, e em 2 minutos ela mostra o preço certo. Pra começar 2027 sabendo quanto você lucra. Hoje e amanhã no preço de estreia: de {de} por {preco}.",
+   "c": "Comenta \"PREÇO\" que eu te mando o link agora",
+   "k": "PREÇO"
+  },
+  "5": {
+   "img": "Você no primeiro dia do ano, roupa confortável, café na mão, sorrindo.",
+   "h": "Essa é a última vez 💔",
+   "b": "Feliz Ano Novo! Sou muito grata por cada uma que entrou nesses dias. De verdade. Mas a condição de estreia da Planilha do Preço Certo encerra HOJE, e quando encerrar, {preco} vira {de}.",
+   "c": "Comenta \"PREÇO\" pra entrar antes de fechar",
+   "k": "PREÇO",
+   "etapa": "Oferta · último dia"
+  },
+  "6": {
+   "img": "Você com boletos e a lista de material escolar na mesa, rindo de nervoso.",
+   "h": "Janeiro chegou com IPVA, material e boleto 😅",
+   "c": "Enquete: \"Teu preço já cobre as contas de janeiro?\" Sim / Nem sei"
+  },
+  "0": {
+   "img": "Você ao ar livre, roupa leve, olhando pro céu com cara tranquila.",
+   "h": "Eu não quero trabalhar até ficar velha. E você? 💛",
+   "c": "Caixinha: \"O que você quer que o teu negócio te dê em 2027?\""
+  }
  },
- "livres":[
-  {"tema":"Começo de ano","img":"Você mostrando o celular com um post cheio de curtidas.","h":"Muita curtida e pouco Pix? Tem motivo 👀","b":"Curtida não paga boleto. Se o teu post recebe \"lindo, amei\" e o direct fica quieto, está faltando o caminho entre o post e a compra. Eu mostro esse caminho inteiro numa aula gratuita, do perfil até o grupo de WhatsApp. É a mesma ordem que eu ensino pras minhas alunas.","c":"Pra assistir a aula de graça, comenta AULA","k":"AULA"},
-  {"tema":"Volta às aulas","img":"Você segurando uma mochila ou lancheira, como se fosse de cliente.","h":"Volta às aulas vende pra quase todo nicho 🎒","b":"Mãe comprando uniforme, lancheira, roupa nova, presente pra professora e bolo do primeiro dia. Quem avisa o grupo antes vende, quem espera corre atrás. Começa simples: uma enquete no grupo perguntando o que ela ainda precisa comprar. A resposta já te diz o que oferecer.","c":"Pra saber o que mandar no grupo, comenta GRUPO","k":"GRUPO"}
+ "livres": [
+  {
+   "tema": "Começo de ano",
+   "img": "Você mostrando o celular com um post cheio de curtidas.",
+   "h": "Curtida não paga boleto 👀",
+   "b": "Curtida não paga boleto. Se o teu post recebe \"lindo, amei\" e o direct fica quieto, está faltando o caminho entre o post e a compra. Eu mostro esse caminho inteiro numa aula gratuita, do perfil até o grupo de WhatsApp. É a mesma ordem que eu ensino pras minhas alunas.",
+   "c": "Pra assistir a aula de graça, comenta \"AULA\"",
+   "k": "AULA"
+  },
+  {
+   "tema": "Volta às aulas",
+   "img": "Você segurando uma mochila ou lancheira, como se fosse de cliente.",
+   "h": "Até quem vende bolo vende na volta às aulas 🎒",
+   "b": "Mãe comprando uniforme, lancheira, roupa nova, presente pra professora e bolo do primeiro dia. Quem avisa o grupo antes vende, quem espera corre atrás. Começa simples: uma enquete no grupo perguntando o que ela ainda precisa comprar. A resposta já te diz o que oferecer.",
+   "c": "Pra saber o que mandar no grupo, comenta \"GRUPO\"",
+   "k": "GRUPO"
+  }
  ]
 }

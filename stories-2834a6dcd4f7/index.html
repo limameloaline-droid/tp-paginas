@@ -440,115 +440,131 @@ Pra [benefício no dia a dia], comenta <span class="kw">PALAVRA</span> 👇</div
 
 <script>
 const PRODUTOS = [
- {id:"pwv", tipo:"meu", em:"📲", nome:"Protocolo WhatsApp que Vende", preco:"R$ 67", kw:"GRUPO",
+ {id:"pwv", tipo:"meu", em:"📲", nome:"Protocolo WhatsApp que Vende", preco:"R$ 27", kw:"GRUPO",
   dv:"manda oferta no grupo e ninguém responde", r:"vender toda semana pelo grupo de WhatsApp",
-  cta:"Pra teu grupo vender ainda essa semana, comenta GRUPO",
-  heads:["Meu grupo de WhatsApp vende toda semana 📲","Grupo parado? Faz isso antes de desistir 👇","7 mensagens e o grupo vendeu sozinho 💸"],
-  corpos:["Se ninguém responde as ofertas no grupo, eu faço diferente.\nEu não mando oferta.\nMando 7 mensagens, uma por dia, cada uma com um papel.\nQuando a oferta chega, a cliente já está esperando por ela.\nSem correr atrás no privado, sem anúncio, sem lançamento.",
-          "A Rita saiu de R$ 176 pra R$ 1.813 em vendas.\nMesmo produto.\nMesmas clientes.\nSó mudou a ordem das mensagens no grupo.\nEnquete, spoiler, desejo e só depois a oferta."]},
+  cta:"Pra teu grupo vender ainda essa semana, comenta \"GRUPO\"",
+  medo:"e se eu mandar oferta no grupo e ninguém responder?", promessa:"7 dias de mensagens prontas pro teu grupo de WhatsApp vender toda semana, sem você ficar correndo atrás de cliente no privado",
+  heads:["Meu grupo vende sem eu mandar promoção todo dia 🤫", "Pano de prato: de R$ 176 pra R$ 1.813 😳"],
+  corpos:["Promoção todo dia faz a cliente silenciar o grupo. Eu faço o contrário. Cada dia tem um papel: um dia acorda, outro faz pergunta, outro mostra o produto em uso. A oferta só chega no quinto dia, e quando chega a cliente já está esperando.", "Mesmo produto. Mesmas clientes. Mesmo grupo de WhatsApp. A única coisa que mudou foi a ordem das mensagens: primeiro a enquete, depois o spoiler, depois o desejo e só no fim a oferta."]},
  {id:"sl", tipo:"meu", em:"🔥", nome:"Sequência Lucrativa (stories prontos)", preco:"R$ 27", kw:"STORIES",
   dv:"abre a câmera dos stories e trava", r:"postar stories que vendem em 15 minutos",
   cta:"Comenta STORIES que eu te mando as sequências",
-  heads:["Stories que vendem em 15 minutos 🔥","Nunca mais travei na câmera dos stories 🤯","+500 stories prontos que vendem 📲"],
-  corpos:["Eu não invento mais story do zero.\nEu copio.\nSão mais de 500 sequências prontas, já na ordem que vende:\npergunta, problema, solução, prova e convite.\nTroco pro meu produto e posto em 15 minutos, sem pensar no que falar.",
-          "Abrir a câmera e travar acabou pra mim.\nEu abro, escolho uma sequência e troco o produto.\nPronto.\nCada tela puxa a próxima e no final a pessoa já sabe como comprar."]},
+  medo:"eu abro a câmera e não sai nada", promessa:"mais de 500 sequências de stories prontas pra você trocar pro teu produto e postar em 15 minutos, sem travar e sem inventar nada do zero",
+  heads:["Eu não escrevo meus stories, eu copio 🤫", "500 stories prontos e nenhum é de \"bom dia\" ☕"],
+  corpos:["Travar na frente da câmera tem um motivo: você tenta inventar tudo do zero. Eu não invento. Tenho mais de 500 sequências que já venderam, troco pro produto da semana e posto em 15 minutos.", "Story de \"bom dia\" e foto do café não vende. Story que vende tem ordem: pergunta, problema, solução, prova e convite. Cada tela puxa a próxima, e no final a pessoa já sabe como comprar."]},
  {id:"pv", tipo:"meu", em:"🛍️", nome:"Perfil Vendedor", preco:"R$ 49,90", kw:"PERFIL",
   dv:"vê gente entrando no perfil e saindo sem comprar", r:"ter um perfil que vende sozinho",
   cta:"Comenta PERFIL que eu te mostro os 5 ajustes",
-  heads:["5 ajustes no perfil e o direct encheu 👀","Teu perfil pode estar espantando cliente 😬","O perfil que vende antes de você falar 🛍️"],
-  corpos:["A pessoa entra no teu perfil e decide em 3 segundos.\nSe ela não entende o que você vende, ela sai.\nEu mudei 5 coisas: nome, bio, link, destaques e fixados.\nUma tarde só.\nAgora quem entra já chega perguntando como compra."]},
+  medo:"o povo entra no meu perfil e sai sem comprar", promessa:"5 ajustes no teu perfil pra quem entrar entender na hora o que você vende e como compra, sem precisar de mais seguidor",
+  heads:["Teu perfil não precisa de mais post 🙅‍♀️", "R$ 10 mil em vendas com 500 seguidores 🤯"],
+  corpos:["Antes de postar mais, olha o que a cliente vê quando entra. Se o nome não diz o que você vende e a bio não diz como comprar, ela sai em 3 segundos. Nome, bio, link, destaques e fixados. Arrumando isso, até perfil pequeno começa a receber \"como compra?\".", "Ela vende semijoias e tem um perfil pequeno. Mas quem entra entende na hora o que ela vende, quanto custa e como comprar. Perfil pequeno e arrumado vende mais que perfil grande e bagunçado."]},
  {id:"seg", tipo:"meu", em:"📈", nome:"Desafio Seguidores Todo Dia", preco:"R$ 67", kw:"SEGUIR",
   dv:"acha que não vende porque tem poucos seguidores", r:"atrair seguidor que compra",
   cta:"Comenta SEGUIR que eu te mostro como",
-  heads:["R$ 10 mil em vendas com 500 seguidores 🤯","Poucos seguidores não é o teu problema 🤫"],
-  corpos:["A Bia vendeu R$ 10 mil com 500 seguidores.\nComo?\nEla não postava pra ganhar seguidor.\nPostava pra atrair quem compra.\nUm post por dia, do jeito certo, e cada seguidor novo já chega com cara de cliente."]},
+  medo:"com tão pouco seguidor, quem vai comprar?", promessa:"um jeito de postar que atrai seguidor que compra, em poucos minutos por dia, sem dancinha e sem ficar refém do algoritmo",
+  heads:["500 seguidores e R$ 10 mil em vendas 🤯", "Eu não quero mais seguidor, eu quero cliente 🙅‍♀️"],
+  corpos:["Ela não tinha audiência grande. Tinha a audiência certa. Cada post atraía quem compra semijoia, não quem só curte. Por isso pouco seguidor virou muita venda.", "Seguidor não paga boleto. Já vi muito perfil grande sem venda nenhuma. O que eu ensino é postar pra atrair quem compra, em poucos minutos por dia. Menos curioso, mais gente perguntando o preço."]},
  {id:"cal", tipo:"meu", em:"🗓️", nome:"Calendário de Vendas", preco:"[preço]", kw:"DATAS",
   dv:"lembra das datas que vendem faltando 3 dias", r:"saber o que vender em cada mês",
   cta:"Comenta DATAS que eu te mando o calendário",
-  heads:["Meu ano de vendas inteiro planejado 🗓️","Nunca mais perdi uma data que vende 📅"],
-  corpos:["Se a data chega e você não tem nada pronto, você vende a metade.\nEu me antecipo.\nCada data que vende no ano já tem produto e campanha definidos.\nEu abro o mês e já sei o que postar.\nSem correria, sem desconto de desespero."]},
+  medo:"a data chega e eu não preparei nada", promessa:"todas as datas que vendem no ano, com o produto e a campanha de cada uma, pra você nunca mais vender no susto",
+  heads:["Eu já sei o que vou vender em março de 2027 📅", "Desconto no dia da Black não é Black, é desespero 😬"],
+  corpos:["E em abril, em maio e no Natal. Cada data que vende já tem produto e campanha definidos. Quando o mês chega, eu não corro, eu só sigo o plano. Sem desconto de desespero.", "Quem lembra da data em cima da hora só tem uma saída: baixar o preço. Quem planeja antes vende pelo preço certo. Por isso o meu ano inteiro já tem data, produto e campanha marcados."]},
  {id:"preco", tipo:"novo", em:"🧮", nome:"Planilha do Preço Certo", preco:"R$ 19,90", kw:"PREÇO",
   dv:"vende bem e não sobra dinheiro no fim do mês", r:"ver lucro de verdade em cada venda",
-  cta:"Pra descobrir hoje se teu preço está certo, comenta PREÇO",
-  heads:["Eu vendia muito e não sobrava nada 😮‍💨","1 planilha e meu lucro apareceu 🧮","Teu preço pode estar te deixando no zero 💸"],
-  corpos:["Vender muito e não sobrar dinheiro tem um motivo.\nE não é gasto demais.\nÉ o que fica de fora do preço: embalagem, taxa da maquininha, frete, teu tempo.\nColoquei tudo numa planilha simples, ajustei o preço\ne pela primeira vez sobrou no fim do mês."]},
+  cta:"Comenta PREÇO que eu te mando a planilha",
+  medo:"vendo tanto e não sobra nada?", promessa:"uma planilha simples que mostra em 2 minutos o preço certo, com embalagem, maquininha, frete e o teu tempo na conta",
+  heads:["Vender todo dia e faltar dinheiro tem nome 😬", "Preço baixo demais espanta cliente 🤯"],
+  corpos:["Chama preço errado. Embalagem, taxa da maquininha, frete e o teu tempo ficam fora da conta, e o lucro some calado. Quando tudo entra no preço, a mesma venda passa a sobrar.", "Parece contraditório, mas é real. Preço baixo demais passa a ideia de produto fraco e ainda come o teu lucro. Quando o preço tem a conta certa por trás, você fala dele com segurança, e a cliente sente essa segurança."]},
  {id:"enq", tipo:"novo", em:"📊", nome:"50 Enquetes que Vendem", preco:"R$ 9,90", kw:"ENQUETE",
   dv:"faz enquete e ninguém compra", r:"abrir conversa de venda todo dia",
   cta:"Comenta ENQUETE que eu te mando as 50",
-  heads:["A enquete que enche meu direct 📊","Pare de perguntar \"qual cor você prefere\" 🙅‍♀️"],
-  corpos:["\"Qual cor vocês preferem?\" dá voto, mas não dá venda.\nA enquete que vende é outra.\nÉ a que faz a cliente se imaginar usando o produto.\nQuem vota eu chamo no direct, e a conversa já começa perto do Pix.\nSão 50 prontas, é só copiar."]},
+  medo:"faço enquete e ninguém compra", promessa:"50 enquetes prontas que fazem a cliente se imaginar usando o teu produto e abrem conversa no direct",
+  heads:["Pare de perguntar \"qual cor vocês preferem\" 🙅‍♀️", "Pra vender biquíni, eu não pergunto do biquíni 👙"],
+  corpos:["Essa enquete dá voto, mas não dá venda. A que vende é outra: é a pergunta que faz a cliente se imaginar usando o produto. Quem vota, eu chamo no direct, e a conversa já começa perto do Pix.", "Eu pergunto \"quem vai pra praia nas férias?\". Quem responde sim já está pensando no que vai usar. Aí eu chamo no direct, e o biquíni vende sozinho."]},
  {id:"caro", tipo:"novo", em:"💬", nome:"Respostas Prontas pro \"Tá Caro\"", preco:"R$ 14,90", kw:"CARO",
   dv:"dá desconto quando a cliente diz que tá caro", r:"fechar a venda sem baixar o preço",
   cta:"Comenta CARO que eu te mando as respostas",
-  heads:["Nunca mais dei desconto no \"tá caro\" 🙅‍♀️","O que eu respondo quando dizem \"tá caro\" 👀"],
-  corpos:["Quando a cliente diz \"tá caro\", eu não dou desconto.\nEu respondo diferente.\nPorque \"tá caro\" quase nunca é sobre dinheiro.\nTenho uma resposta pronta pra cada tipo de \"tá caro\"\ne fecho a venda sem tirar um real do preço."]},
+  medo:"e quando ela disser que tá caro?", promessa:"uma resposta pronta pra cada tipo de \"tá caro\", pra você fechar a venda sem tirar um real do preço",
+  heads:["Quando dizem \"tá caro\", eu não dou desconto 🤐", "\"Tá caro\" é a melhor coisa que a cliente pode te falar 😳"],
+  corpos:["Porque \"tá caro\" quase nunca é sobre dinheiro. É a cliente dizendo que ainda não entendeu o valor. Com a resposta certa, a conversa vira e a venda fecha sem tirar um real do preço.", "Sério. Quem não quer comprar some e não fala nada. Quem diz \"tá caro\" está interessada, só precisa de um motivo. E pra cada tipo de \"tá caro\" existe uma resposta que fecha."]},
  {id:"bio", tipo:"novo", em:"✍️", nome:"Bio que Vende (20 modelos)", preco:"R$ 9,90", kw:"BIO",
   dv:"tem uma bio bonita que não vende", r:"fazer as pessoas clicarem no link",
   cta:"Comenta BIO que eu te mando os 20 modelos",
-  heads:["3 linhas na bio e começaram a clicar 👆","Tua bio é vitrine, não cartão de visita ✍️"],
-  corpos:["Bio bonita não vende.\nBio clara vende.\nSão 3 linhas: o que você vende, pra quem e o que fazer agora.\nTroquei em 5 minutos e no mesmo dia o link começou a receber clique."]},
+  medo:"ninguém clica no meu link", promessa:"20 modelos de bio por nicho pra você trocar em 5 minutos e deixar claro o que vende, pra quem e como comprar",
+  heads:["Tira a frase bonita da tua bio 🙅‍♀️", "Nunca use \"link na bio\" como chamada 😬"],
+  corpos:["Frase motivacional na bio não vende. A cliente entra e não entende o que você vende. Troca por 3 linhas: o que você vende, pra quem e o que fazer agora. Em 5 minutos o link começa a receber clique.", "Ninguém sai do post pra procurar link. A cliente quer o caminho mais curto. Bio clara, link com destino certo e chamada pra comentar ou entrar no grupo. É assim que o clique vira pedido."]},
  {id:"camp", tipo:"novo", em:"🎯", nome:"Roteiro de Campanha de 7 Dias", preco:"R$ 27", kw:"CAMPANHA",
   dv:"posta oferta do nada e torce pra alguém comprar", r:"vender com plano toda semana",
   cta:"Comenta CAMPANHA que eu te mostro o roteiro",
-  heads:["A semana que vende sozinha 🎯","3 dias aquecendo, 2 vendendo 🗓️"],
-  corpos:["Oferta do nada não vende.\nOferta esperada vende.\n3 dias aquecendo, 2 dias vendendo, 2 dias de conexão.\nUm produto por semana, com o roteiro pronto do primeiro ao último story.\nSem lançamento e sem desespero no fim do mês."]},
+  medo:"eu posto todo dia e não vendo", promessa:"o roteiro de 7 dias, story por story, pra vender toda semana sem lançamento e sem desespero",
+  heads:["Pare de postar todo dia 😬", "Trabalhava CLT e vendia toda semana em dois perfis 🤯"],
+  corpos:["Postar todo dia sem plano cansa e não vende. O que vende é campanha: 3 dias aquecendo, 2 vendendo e 2 de conexão, com um produto por semana. A cliente já espera a oferta chegar.", "Sem tempo pra ficar no celular o dia inteiro. O que fez funcionar foi campanha: um produto por semana, roteiro pronto do primeiro ao último story e o grupo fazendo a venda."]},
  {id:"leg", tipo:"novo", em:"💸", nome:"30 Textos de Oferta pro Grupo", preco:"R$ 12,90", kw:"OFERTA",
   dv:"escreve \"promoção, chama no privado\" e ninguém chama", r:"fazer a mesma oferta vender mais",
   cta:"Comenta OFERTA que eu te mando os 30 textos",
-  heads:["Troquei o texto e a mesma oferta vendeu mais 💸","\"Promoção, chama no privado\" não vende 😬"],
-  corpos:["Mesmo produto, mesmo preço, mesmo grupo.\nSó mudei o texto.\nPra quem é, o que resolve e até quando vale.\nE o grupo que estava calado começou a pedir.\nTenho 30 textos assim, prontos pra copiar e colar."]},
+  medo:"mando promoção e ninguém chama no privado", promessa:"30 textos de oferta prontos pro teu grupo, que dizem pra quem é, o que resolve e até quando vale",
+  heads:["\"Promoção, chama no privado\" espanta cliente 😬", "Teu produto não está caro, teu texto está fraco 😬"],
+  corpos:["Ninguém chama no privado de uma oferta que não explica nada. A oferta que vende diz pra quem é, o que resolve e até quando vale. Mesmo produto, mesmo preço, e o grupo começa a pedir.", "Antes de baixar o preço, troca o texto. Pra quem é, o que resolve, por que agora e até quando. É isso que faz a cliente parar de só olhar e começar a pedir."]},
  {id:"foto", tipo:"novo", em:"📸", nome:"Checklist da Foto que Vende", preco:"R$ 9,90", kw:"FOTO",
   dv:"tem produto lindo que na foto parece de bazar", r:"fazer foto que vende só com o celular",
   cta:"Comenta FOTO que eu te mando o checklist",
-  heads:["Foto que vende só com o celular 📸","Não precisa de câmera cara pra vender 🙅‍♀️"],
-  corpos:["Produto lindo com foto feia parece coisa de bazar.\nE não é a câmera.\nÉ a luz, o fundo e o ângulo.\nLuz da janela, fundo limpo e celular na altura certa.\nSem estúdio e sem fotógrafo, a foto vende antes de você falar o preço."]},
+  medo:"meu produto é lindo, mas na foto fica feio", promessa:"um checklist pra fazer foto que vende só com o celular e a luz da janela",
+  heads:["Câmera cara não vende produto 📸", "Teu produto é lindo, tua foto não 😬"],
+  corpos:["Luz da janela, fundo limpo e o ângulo certo vendem. Com o celular que você já tem, o produto para de parecer de bazar e começa a vender antes de você falar o preço.", "E a cliente compra pela foto. Não precisa de estúdio nem de fotógrafo. Três ajustes no celular mudam tudo: luz, fundo e ângulo."]},
  {id:"volta", tipo:"novo", em:"🔁", nome:"Mensagens de Pós-venda que Fazem Recomprar", preco:"R$ 14,90", kw:"VOLTA",
   dv:"vende uma vez e nunca mais vê a cliente", r:"fazer a cliente comprar de novo",
   cta:"Comenta VOLTA que eu te mando as 3 mensagens",
-  heads:["3 mensagens e a cliente voltou a comprar 🔁","Quem já comprou é quem mais compra 💛"],
-  corpos:["Correr atrás de cliente nova toda semana cansa.\nEu faço diferente.\nVolto em quem já comprou.\n3 mensagens depois da venda: uma de cuidado, uma pedindo opinião, uma de novidade.\nE a cliente volta sem eu gastar um real com anúncio."]},
+  medo:"ela comprou uma vez e sumiu", promessa:"3 mensagens prontas de pós-venda que fazem a cliente voltar a comprar, sem gastar com anúncio",
+  heads:["Pare de correr atrás de cliente nova 🏃‍♀️", "A cliente mais fácil de vender já comprou de você 💛"],
+  corpos:["Quem mais compra de você é quem já comprou. Ela já confia. Três mensagens depois da venda, uma de cuidado, uma pedindo opinião e uma de novidade, e ela volta sem você gastar com anúncio.", "E quase ninguém volta nela. Uma mensagem de cuidado, outra pedindo opinião, outra com novidade. Simples assim, e a recompra acontece."]},
  {id:"loja", tipo:"novo", em:"🗂️", nome:"Catálogo do WhatsApp que Vende", preco:"R$ 14,90", kw:"LOJA",
   dv:"responde preço, tamanho e cor o dia inteiro", r:"ganhar horas no dia e vender mais",
   cta:"Comenta LOJA que eu te mostro como montar",
-  heads:["Meu WhatsApp virou uma lojinha 🗂️","Parei de responder \"qual o preço?\" 50 vezes 🙌"],
-  corpos:["Responder preço, tamanho e cor o dia inteiro faz você perder venda.\nEu parei.\nAgora eu mando um link só.\nO catálogo do WhatsApp Business montado do jeito certo,\ne a cliente já chega escolhendo."]},
+  medo:"passo o dia respondendo preço por preço", promessa:"o passo a passo pra montar o catálogo do WhatsApp Business e a cliente chegar escolhendo",
+  heads:["Não responda preço por preço no WhatsApp 🙅‍♀️", "Teu WhatsApp pode virar uma lojinha 🗂️"],
+  corpos:["Cada \"qual o preço?\" respondido um por um é tempo perdido e venda esfriando. Um catálogo bem montado responde por você: preço, tamanho, cor e pronta entrega. Você manda o link e a cliente chega escolhendo.", "Sem site e sem mensalidade. O catálogo do WhatsApp Business já faz isso, quando está montado do jeito certo. A cliente vê tudo, escolhe e só te chama pra pagar."]},
  {id:"um", tipo:"novo", em:"⚡", nome:"1 Story que Vende (modelos prontos)", preco:"R$ 17", kw:"STORY",
   dv:"faz 15 stories por dia e não vende", r:"vender com 1 story só",
   cta:"Comenta STORY que eu te mostro exatamente como eu faço",
-  heads:["1 story vendeu mais que 15 😳","Parei de fazer novelinha nos stories ⚡"],
-  corpos:["Um story só.\nUma foto, uma frase que faz parar e uma palavra pra comentar.\nMenos de 15 minutos pra postar, sem novelinha e sem gravar vídeo.\nE o direct enche de gente pedindo o link."]},
+  medo:"não tenho tempo nem coragem de gravar story", promessa:"modelos prontos de story único: uma foto, uma frase que faz parar e uma palavra pra comentar, em menos de 10 minutos",
+  heads:["1 story vende mais que 15 😳", "Esse story aqui não tem vídeo nenhum 👀"],
+  corpos:["Story de novelinha toma a tarde e cansa quem assiste. Um story só, com uma frase que faz parar, um texto curto e uma palavra pra comentar, leva 10 minutos e enche o direct.", "Só uma foto e um texto. E é assim que eu vendo nos stories: sem gravar, sem aparecer falando, sem novelinha. A pessoa lê, comenta a palavra e recebe o link no direct."]},
  {id:"d27", tipo:"novo", em:"📅", nome:"Datas que Vendem em 2027 (por nicho)", preco:"R$ 9,90", kw:"2027",
   dv:"vê a data comercial chegar sem nada pronto", r:"chegar em cada data com a campanha pronta",
   cta:"Comenta 2027 que eu te mando a lista",
-  heads:["Meu 2027 já tem campanha pra cada data 📅","Todas as datas que vendem em 2027 🗓️"],
-  corpos:["Todo ano a data chega e você corre.\nEm 2027 não.\nSeparei todas as datas que vendem no teu nicho,\ncom uma ideia de campanha pra cada uma.\nVocê abre o mês e já sabe o que vender."]},
+  medo:"vou começar 2027 sem saber o que vender", promessa:"todas as datas que vendem em 2027 no teu nicho, com uma ideia de campanha pra cada uma",
+  heads:["Tem data que vende em janeiro e você nem lembra 📅", "Eu já sei o que vender no Dia das Mães de 2027 🤫"],
+  corpos:["Volta às aulas, liquidação, cliente com dinheiro do 13º ainda na mão. Cada mês de 2027 tem datas assim pro teu nicho. Separei todas, com uma ideia de campanha pra cada.", "E no Dia da Mulher, na Páscoa e no Natal. Quando a data chega com plano, você vende pelo preço certo. Quando chega de surpresa, vira desconto de desespero."]},
  {id:"sexta", tipo:"novo", em:"🎉", nome:"Sexta da Oferta Relâmpago (modelo)", preco:"R$ 9,90", kw:"SEXTA",
   dv:"vê o grupo virar deserto na sexta", r:"vender num dia o que vendia na semana",
   cta:"Comenta SEXTA que eu te mostro como eu faço",
-  heads:["Minha sexta vende mais que a semana inteira 🎉","As clientes esperam a sexta chegar 💸"],
-  corpos:["Sexta-feira meu grupo era um deserto.\nAté eu criar um dia que ninguém quer perder.\nUm produto, um preço especial e prazo de poucas horas.\nAgora tem cliente que entra no grupo só por causa da sexta."]},
+  medo:"sexta meu grupo vira um deserto", promessa:"o modelo pronto de oferta relâmpago de sexta, pra cliente entrar no grupo só pra não perder",
+  heads:["Minhas clientes esperam a sexta chegar 🎉", "O dia da semana que faz a cliente entrar no grupo 🎉"],
+  corpos:["Toda sexta tem um produto com preço especial e prazo de poucas horas. A cliente aprende que sexta tem coisa boa e entra no grupo pra não perder. É venda marcada no calendário.", "Um dia fixo de oferta relâmpago. Um produto, preço especial e poucas horas. Quem perde uma vez não perde a próxima."]},
  {id:"dm", tipo:"novo", em:"✉️", nome:"Atendimento no Direct que Fecha", preco:"R$ 19,90", kw:"DIRECT",
   dv:"passa o preço no direct e a cliente some", r:"transformar conversa no direct em Pix",
   cta:"Comenta DIRECT que eu te mando o roteiro",
-  heads:["Ela pedia o preço e sumia. Mudei 1 coisa ✉️","2 perguntas antes do preço e ela compra 💸"],
-  corpos:["A cliente pede o preço, você responde e ela some.\nO erro não é o preço.\nÉ responder rápido demais.\nAgora eu faço 2 perguntas antes de passar o valor\ne a conversa termina em Pix, não em \"vou pensar\"."]}
+  medo:"ela pergunta o preço e some", promessa:"o roteiro de direct com 2 perguntas antes do preço, pra conversa terminar em Pix e não em \"vou pensar\"",
+  heads:["Não mande o preço de primeira 🤐", "A cliente sumiu porque você foi rápida demais 😬"],
+  corpos:["Preço solto no direct assusta e a cliente some. Antes do valor, duas perguntas: pra quem é e pra quando precisa. A cliente se sente atendida, entende o valor e a conversa termina em Pix.", "Respondeu o preço na hora e acabou a conversa. Quem vende no direct conduz: pergunta, escuta e só depois fala o valor. É assim que \"vou pensar\" vira Pix."]}
 ];
 
 const AQUECE = [
- [ // segunda: problema
-  p=>({h:`Você ${p.dv}? 😶`, b:`Não é falta de seguidor.\nNem de produto bom.\nÉ um detalhe que quase ninguém percebe\ne que trava a venda antes dela começar.\nEssa semana eu vou te mostrar qual é.`, c:"Se isso acontece com você, comenta EU", k:"EU"}),
-  p=>({h:"Quase toda empreendedora erra isso 😬", b:`Quem ${p.dv} acha que o problema é o produto.\nQuase nunca é.\nÉ o jeito de mostrar.\nE dá pra arrumar em minutos.\nAté quinta eu te conto como.`, c:"Comenta EU se você também passa por isso", k:"EU"}),
-  p=>({h:`Se você ${p.dv}, para tudo 🛑`, b:`Eu já passei por isso.\nPostava, insistia, baixava o preço.\nAté descobrir que faltava uma coisa só.\nUma.\nEssa semana eu te mostro.`, c:"Comenta EU que eu te aviso primeiro", k:"EU"})
+ [ // segunda: o medo / problema
+  p=>({h:`Você ${p.dv}? Não é culpa tua 🫂`, b:`Essa frase aparece no meu direct toda semana. E quase nunca o problema é o que parece. Não é falta de seguidor, nem de produto bom. Essa semana eu vou te mostrar o que está por trás.`, c:`Se isso já passou pela tua cabeça, me responde "EU"`, k:"EU"}),
+  p=>({h:`"${cap(p.medo)}" 😱`, b:`Se você já pensou isso, presta atenção. Eu passei anos ajudando empreendedora com exatamente essa dor, e a saída é mais simples do que parece. Até quinta eu te conto.`, c:`Me responde "EU" se isso é você`, k:"EU"}),
+  p=>({h:"Ninguém compra? Não é o teu produto 😶", b:`Quem ${p.dv} acha que o produto é o culpado. Quase nunca é. É o jeito de mostrar e a ordem em que as coisas aparecem. Dá pra arrumar em minutos, e essa semana eu te mostro como.`, c:`Comenta "EU" que eu te aviso primeiro`, k:"EU"})
  ],
  [ // terça: resultado
-  p=>({h:`O detalhe que me fez ${p.r} 🔑`, b:`Sem anúncio.\nSem lançamento.\nSem ficar o dia inteiro no celular.\nUma mudança só, que leva poucos minutos.\nQuinta eu abro pra você.`, c:"Comenta QUERO que eu te aviso primeiro", k:"QUERO"}),
-  p=>({h:`Como ${p.r} sem complicar 👀`, b:`Parece difícil.\nNão é.\nÉ um passo a passo curto que você aplica no mesmo dia\ncom o perfil e o produto que você já tem.\nQuinta eu te mostro inteiro.`, c:"Quer ver primeiro? Comenta QUERO", k:"QUERO"}),
-  p=>({h:"Achei que era impossível pra mim 😳", b:`Achava que precisava de mais seguidor, mais tempo, mais dinheiro.\nNão precisava.\nHoje eu consigo ${p.r}\ncom o mesmo perfil e o mesmo produto.\nQuinta eu conto o que eu fiz.`, c:"Comenta QUERO pra ver primeiro", k:"QUERO"})
+  p=>({h:"R$ 1.813 com pano de prato 😳", b:`Ela vendia R$ 176. Mesmo produto, mesmas clientes, mesmo celular. O que mudou foi um detalhe que quase ninguém faz, e é esse detalhe que eu abro pra você na quinta.`, c:`Quer ver primeiro? Me responde "QUERO"`, k:"QUERO"}),
+  p=>({h:"R$ 3.500 em 7 dias 🐴", b:`Vendendo pra quem tem cavalo. Nicho pequeno, público bem específico, e mesmo assim vendeu. Não foi sorte e não foi seguidor. Foi fazer a coisa certa na ordem certa. Quinta eu te mostro uma parte disso.`, c:`Me responde "QUERO" que eu te aviso`, k:"QUERO"}),
+  p=>({h:"500 seguidores, R$ 10 mil 🤯", b:`Perfil pequeno, sem anúncio caro e sem dancinha. O que fez a diferença foi um jeito simples de ${p.r}. Quinta eu abro como.`, c:`Comenta "QUERO" pra ver primeiro`, k:"QUERO"})
  ],
- [ // quarta: antecipação
-  p=>({h:"Amanhã eu abro, e é baratinho 🤫", b:`Tudo o que eu uso pra ${p.r},\npronto pra copiar e usar no mesmo dia.\nCusta menos que um lanche.\nE quem comentar aqui recebe antes de todo mundo.`, c:"Comenta AVISA que eu te mando amanhã cedo", k:"AVISA"}),
-  p=>({h:"Meu direct não parou essa semana 📩", b:`Todo mundo me perguntando como ${p.r}.\nNão dá pra explicar uma por uma.\nEntão eu juntei tudo num lugar só.\nAmanhã eu abro aqui.`, c:"Comenta AVISA pra receber antes de todo mundo", k:"AVISA"}),
-  p=>({h:"Última chance de entrar na lista 🔥", b:`Amanhã eu mostro o caminho pra ${p.r}.\nSimples, rápido e com preço de lanche.\nQuem está na lista recebe primeiro.`, c:"Comenta AVISA que eu te coloco na lista", k:"AVISA"})
+ [ // quarta: pré-lançamento (abre amanhã, lista)
+  p=>({h:"Abre amanhã 🔴", b:`AMANHÃ, quinta, eu abro uma coisa que eu passei anos sendo chamada pra ajudar: ${p.r}. E agora finalmente criei forma. O link sai primeiro pra quem está na lista, no preço de estreia, antes de qualquer outro lugar.`, c:`Quer entrar? Me responde "AVISA" aqui que eu te coloco na lista`, k:"AVISA"}),
+  p=>({h:`"${cap(p.medo)}" 😱`, b:`Esse medo apareceu demais no meu direct essa semana. Pois é exatamente isso que eu passei anos ajudando a resolver, e agora finalmente criei forma. Eu abro AMANHÃ. Quem está na lista entra primeiro, no preço de estreia.`, c:`Me responde "AVISA" que eu te coloco na lista`, k:"AVISA"}),
+  p=>({h:"Amanhã, 11h 🔴", b:`Amanhã às 11h eu abro o que eu uso pra ${p.r}. Barato de propósito, no preço de estreia. Quem estiver na lista recebe o link antes de todo mundo, e fora da lista não tem essa condição.`, c:`Me responde "AVISA" que eu te mando o link da lista`, k:"AVISA"})
  ]
 ];
 
@@ -578,65 +594,303 @@ const FIGURINHAS = ["Caixinha: \"E o teu fim de semana, como tá?\"","Enquete: \
 
 const MODELOS_HEAD = ["Se você tem [situação], leia isso 👇","Confissão: eu nunca me imaginei fazendo isso 🫣","7 dias fazendo [X] e [resultado surpreendente]","Como sobrevivi a [situação difícil]","[Benefício] que você tem direito e não sabia","Metas de [mês] pra [situação]","O maior pulo do gato pra [resultado]","Como dar conta de [X] sem [Y]","Zero culpa de [fazer algo]","[Algo] mais barato em 3 segundos","De 0 a 3k com 1 story 🤯"];
 
-const FORMULAS_HEAD = [
- p=>`O jeito mais simples de ${p.r} 👇`,
- p=>`Se você ${p.dv}, leia isso 👇`
-];
+const FORMULAS_HEAD = [];
 
 /* oferta relâmpago (formato "Comprei seguidor" da Stella) */
 const REL = {
- pwv:{de:"[preço cheio]",h:"Meu grupo vende mais que meu Instagram 😬",b:"Tenho 29 grupos de WhatsApp com mais de 8 mil pessoas, e é lá que a venda acontece toda semana. Uma aluna minha saiu de R$ 176 pra R$ 1.813 usando a mesma sequência de mensagens que eu uso. Coloquei tudo num protocolo: as mensagens prontas, a ordem certa e como lotar o grupo."},
- sl:{de:"[preço cheio]",h:"Eu não escrevo mais stories 🤫",b:"São mais de 29 mil alunas e todo dia alguma me pergunta o que postar nos stories. A resposta: eu não invento, eu copio. Juntei mais de 500 sequências que vendem. É só trocar pro teu produto e postar em 15 minutos."},
- pv:{de:"[preço cheio]",h:"Teu perfil está perdendo venda 😬",b:"Já analisei o perfil de muita aluna, e o erro é quase sempre o mesmo: a pessoa entra, não entende o que você vende e vai embora. Com 5 ajustes numa tarde, o direct começa a receber \"como compra?\". Montei o passo a passo com tudo que eu olho num perfil."},
- seg:{de:"[preço cheio]",h:"500 seguidores e R$ 10 mil em vendas 🤯",b:"Foi o que a Bia fez. Ela não tinha audiência grande, tinha a audiência certa. Eu ensino o jeito de postar que atrai seguidor que compra, não seguidor fantasma, em poucos minutos por dia."},
- cal:{de:"[preço cheio]",h:"Meu ano de vendas já está planejado 📅",b:"Cada data que vende no ano já tem produto e campanha definidos, do Dia da Mulher ao Natal. É o mesmo calendário que eu entrego pras minhas alunas. Você abre o mês e já sabe o que vender."},
- preco:{de:"R$ 57",h:"Muita aluna vendia no prejuízo e não sabia 😬",b:"Embalagem, taxa da maquininha, frete e o próprio tempo ficavam fora do preço. Vendiam muito e não sobrava nada. Montei a planilha que eu uso com as minhas alunas: calcula o preço certo em 2 minutos."},
- enq:{de:"R$ 27",h:"A enquete que enche o direct 📊",b:"Nos meus grupos, com mais de 8 mil pessoas, a enquete certa é o que abre a venda. Não é \"qual cor vocês preferem?\". É a pergunta que faz a cliente se ver usando o produto. Separei 50 prontas pra copiar."},
- caro:{de:"R$ 47",h:"Nunca mais dei desconto 🙅‍♀️",b:"Quando dizem \"tá caro\", a maioria baixa o preço. Eu não. Tenho uma resposta pronta pra cada tipo de \"tá caro\", e é assim que ensino minhas alunas a fechar a venda sem tirar um real. Juntei todas num arquivo pra copiar e colar."},
- bio:{de:"R$ 27",h:"Troquei 3 linhas e começaram a clicar 👆",b:"Bio bonita não vende. Bio clara vende: o que você vende, pra quem e o que fazer agora. Separei 20 modelos de bio por nicho, os mesmos que eu uso com as minhas alunas, pra você trocar em 5 minutos."},
- camp:{de:"R$ 67",h:"Vendo toda semana sem lançamento 🎯",b:"3 dias aquecendo, 2 vendendo e 2 de conexão. É o roteiro que eu e as minhas alunas usamos pra vender toda semana, sem desespero no fim do mês. Deixei pronto, story por story."},
- leg:{de:"R$ 37",h:"Mesma oferta, outro texto 💸",b:"\"Promoção, chama no privado\" não vende. Nos meus grupos eu escrevo pra quem é, o que resolve e até quando vale, e o grupo começa a pedir. Juntei 30 textos de oferta prontos pra copiar e colar."},
- foto:{de:"R$ 27",h:"Foto de celular que vende 📸",b:"Não é a câmera. É a luz, o fundo e o ângulo. Com o celular e a luz da janela, o produto para de parecer de bazar e vende antes de você falar o preço. Montei o checklist que eu passo pras minhas alunas."},
- volta:{de:"R$ 47",h:"Quem mais compra é quem já comprou 💛",b:"Correr atrás de cliente nova toda semana cansa e custa caro. Com 3 mensagens depois da venda, a cliente volta a comprar, sem gastar um real com anúncio. Deixei as 3 prontas pra copiar."},
- loja:{de:"R$ 47",h:"Meu WhatsApp virou loja 🗂️",b:"Parei de responder preço, tamanho e cor uma por uma. Mando um link e a cliente chega escolhendo. Gravei o passo a passo pra montar o catálogo do WhatsApp Business do jeito certo."},
- um:{de:"R$ 47",h:"1 story vendeu mais que 15 😳",b:"Parei de fazer novelinha. Uma foto, uma frase que faz parar e uma palavra pra comentar. Menos de 15 minutos pra postar, e o direct enche de gente pedindo o link. Juntei os modelos prontos que eu uso."},
- d27:{de:"R$ 27",h:"Meu 2027 inteiro já tem campanha 📅",b:"Separei todas as datas que vendem em 2027, por nicho, com uma ideia de campanha pra cada uma: moda, semijoia, cosmético, confeitaria e serviço. Você abre o mês e já sabe o que vender."},
- sexta:{de:"R$ 27",h:"Minha sexta vende mais que a semana 🎉",b:"Um dia fixo de oferta relâmpago no grupo: um produto, preço especial e prazo de horas. As clientes entram no grupo só pra não perder. Te passo o modelo pronto pra trocar pro teu produto."},
- dm:{de:"R$ 57",h:"Ela pediu o preço e comprou 💸",b:"O erro no direct é responder o preço rápido demais. Eu faço 2 perguntas antes, a cliente entende o valor e a conversa termina em Pix, não em \"vou pensar\". Deixei o roteiro pronto pra copiar."}
+ "pwv": {
+  "de": "[preço cheio]",
+  "h": "Eu baixei o preço de um produto de R$ 67 pra R$ 27 😬",
+  "b": "Parece loucura, eu sei. Mas eu quero que muito mais gente tenha um grupo que vende toda semana, do jeito que eu faço nos meus 29 grupos com mais de 8 mil pessoas. As mensagens prontas, a ordem certa e como lotar o grupo, tudo no Protocolo WhatsApp que Vende.",
+  "fim": "Ele saiu de R$ 67 e agora está por {preco}. E quem entra ainda ganha a aula ao vivo comigo."
+ },
+ "sl": {
+  "de": "[preço cheio]",
+  "h": "Eu nunca mais pensei no que postar nos stories 😮‍💨",
+  "b": "Todo dia alguém me pergunta o que postar nos stories. A minha resposta é sempre a mesma: eu não penso, eu copio. Juntei mais de 500 sequências que vendem, é só trocar pro teu produto."
+ },
+ "pv": {
+  "de": "[preço cheio]",
+  "h": "Perfil pequeno, R$ 10 mil em vendas 🤯",
+  "b": "Já vi perfil com 500 seguidores faturar R$ 10 mil e perfil grande não vender nada. A diferença está em 5 pontos: nome, bio, link, destaques e fixados. Montei o passo a passo com tudo que eu olho num perfil."
+ },
+ "seg": {
+  "de": "[preço cheio]",
+  "h": "88 mil seguidores e eu te digo: não corra atrás de seguidor 😬",
+  "b": "Parece contraditório, eu sei. Mas o que paga as contas não é número de seguidor, é seguidor que compra. Já vi perfil com 500 seguidores fazer R$ 10 mil em vendas. Eu ensino o jeito de postar que atrai quem compra, em poucos minutos por dia."
+ },
+ "cal": {
+  "de": "[preço cheio]",
+  "h": "Eu já sei o que vou vender no Dia das Mães de 2027 📅",
+  "b": "E no Dia da Mulher, na Páscoa e no Natal também. Cada data que vende tem produto e campanha definidos. É o mesmo calendário que eu entrego pras minhas alunas."
+ },
+ "preco": {
+  "de": "R$ 57",
+  "h": "Vender todo dia e faltar dinheiro tem nome 😬",
+  "b": "Chama preço errado. Montei a planilha que eu uso com as minhas alunas: você coloca embalagem, taxa, frete e o teu tempo, e ela mostra o preço certo em 2 minutos."
+ },
+ "enq": {
+  "de": "R$ 27",
+  "h": "Uma pergunta boba que enche o direct 📊",
+  "b": "Nos meus grupos, com mais de 8 mil pessoas, é a enquete certa que abre a venda. Não é \"qual cor vocês preferem?\", é a pergunta que faz a cliente se ver usando o produto. Separei 50 prontas pra copiar."
+ },
+ "caro": {
+  "de": "R$ 47",
+  "h": "\"Tá caro\" é a melhor coisa que a cliente pode te falar 😳",
+  "b": "Quem não quer comprar some e não fala nada. Quem diz \"tá caro\" está interessada. Juntei uma resposta pronta pra cada tipo de \"tá caro\", pra você fechar a venda sem tirar um real do preço."
+ },
+ "bio": {
+  "de": "R$ 27",
+  "h": "Tira a frase bonita da tua bio 🙅‍♀️",
+  "b": "Frase motivacional não diz o que você vende. Separei 20 modelos de bio por nicho, os mesmos que eu uso com as minhas alunas, pra você trocar em 5 minutos."
+ },
+ "camp": {
+  "de": "R$ 67",
+  "h": "Vendi 10 vagas de R$ 697 em outubro 💸",
+  "b": "Não foi sorte. Foi campanha: dias aquecendo, dias vendendo e dias de conexão, na ordem certa. É o mesmo roteiro que eu uso toda semana, e eu deixei ele pronto pra você copiar, story por story."
+ },
+ "leg": {
+  "de": "R$ 37",
+  "h": "Teu produto não está caro, teu texto está fraco 😬",
+  "b": "Antes de baixar o preço, troca o texto. Nos meus grupos eu escrevo pra quem é, o que resolve e até quando vale. Juntei 30 textos de oferta prontos pra copiar e colar."
+ },
+ "foto": {
+  "de": "R$ 27",
+  "h": "Teu produto é lindo, tua foto não 😬",
+  "b": "E a cliente compra pela foto. Montei o checklist que eu passo pras minhas alunas: luz, fundo e ângulo, tudo com o celular que você já tem."
+ },
+ "volta": {
+  "de": "R$ 47",
+  "h": "Pare de correr atrás de cliente nova 🏃‍♀️",
+  "b": "Quem mais compra é quem já comprou. Deixei prontas as 3 mensagens que fazem a cliente voltar, sem gastar um real com anúncio."
+ },
+ "loja": {
+  "de": "R$ 47",
+  "h": "Teu WhatsApp pode virar uma lojinha 🗂️",
+  "b": "Sem site e sem mensalidade. Gravei o passo a passo pra montar o catálogo do WhatsApp Business do jeito certo, e a cliente já chega escolhendo."
+ },
+ "um": {
+  "de": "R$ 47",
+  "h": "Esse story aqui não tem vídeo nenhum 👀",
+  "b": "Só uma foto e um texto, e é assim que eu vendo nos stories. Juntei os modelos prontos que eu uso: frase que faz parar, texto curto e palavra pra comentar."
+ },
+ "d27": {
+  "de": "R$ 27",
+  "h": "Tem data que vende em janeiro e você nem lembra 📅",
+  "b": "Separei todas as datas que vendem em 2027, por nicho, com uma ideia de campanha pra cada: moda, semijoia, cosmético, confeitaria e serviço."
+ },
+ "sexta": {
+  "de": "R$ 27",
+  "h": "Minhas clientes esperam a sexta chegar 🎉",
+  "b": "Na minha Sexta Maluca, um produto sai com preço especial por poucas horas, e as clientes entram no grupo só pra não perder. Te passo o modelo pronto pra trocar pro teu produto."
+ },
+ "dm": {
+  "de": "R$ 57",
+  "h": "Não mande o preço de primeira 🤐",
+  "b": "Preço solto assusta. Deixei pronto o roteiro de direct: duas perguntas antes do valor, e a conversa termina em Pix, não em \"vou pensar\"."
+ }
 };
 function relDe(p){
   const r=REL[p.id]||{h:`Se você ${p.dv}, leia isso 👇`,b:`Mais de 29 mil alunas já passaram por mim, e o que mais funciona pra ${p.r} é ${p.aj}. Deixei tudo pronto pra você usar hoje.`};
   const de=p.de||r.de||"[preço cheio]";
-  return {h:r.h,b:`${r.b} Vou liberar aqui de ${de} por ${p.preco}, só por 24h.`,c:`Diga "${p.kw}" pra ter acesso agora`};
+  return {h:r.h,b:`${r.b} ${r.fim?r.fim.replace("{preco}",p.preco):`Vou liberar aqui de ${de} por ${p.preco}, só por 24h.`}`,c:`Diga "${p.kw}" pra ter acesso agora`};
 }
 
 /* stories livres (fora de lançamento), modelo story único da Stella */
 const AULA="https://www.alinemelocursos.com.br/aulacompleta";
 const LIVRES = [
- {tema:"Venda",img:"Print de comentários \"lindo\" e \"amei\" num post seu, ou você com cara de \"sério?\".",h:"Que lindo, mas ninguém compra 😅",b:"Se o teu post só ganha \"lindo\" e \"amei\", o problema não é o teu produto. É que você mostra e não chama pra comprar. Elogio não paga boleto, Pix paga. Tem um jeito simples de fazer a cliente sair do \"amei\" e ir pro \"quanto é?\", e eu mostro numa aula curtinha.",c:"Comenta AULA que eu te mando o link",k:"AULA"},
- {tema:"Bordão",img:"Você sorrindo com o celular na mão, tela do banco desfocada.",h:"Motivação de empreendedora adulta é vendas e Pix 💸",b:"Curtida não paga as contas da casa. Seguidor não paga a escola dos filhos. O que paga é cliente chamando no direct e Pix caindo. E isso não vem de postar todo dia, vem de ter uma estrutura de venda que roda toda semana. Te mostro a minha numa aula gratuita.",c:"Pra ver como funciona, comenta AULA",k:"AULA"},
- {tema:"Erro comum",img:"Você no computador, cara de quem vai contar uma verdade.",h:"Postar todo dia não é o que faz vender 😳",b:"Eu sei, todo mundo fala que tem que postar todo dia. Mas tem gente postando todo dia e não vendendo nada. O que faz vender é ter uma campanha: um produto por semana, com começo, meio e o dia de abrir a venda. Com isso, até perfil pequeno vende.",c:"Comenta CAMPANHA que eu te mostro como montar a tua",k:"CAMPANHA"},
- {tema:"Grupo",img:"Print da lista dos seus grupos de WhatsApp (nomes das clientes escondidos).",h:"Teu grupo de WhatsApp tá morto? 💀",b:"Grupo morto não é falta de gente, é falta de motivo pra ficar. Se você só entra lá pra mandar promoção, a cliente silencia e esquece. Nos meus 29 grupos, com mais de 8 mil pessoas, cada dia tem um papel. E é por isso que eles vendem.",c:"Pra acordar o teu grupo, comenta GRUPO",k:"GRUPO"},
- {tema:"Atendimento",img:"Você digitando no celular, foco na mão.",h:"A cliente pediu o preço e sumiu? 👻",b:"Isso acontece porque você respondeu rápido demais. Preço solto, sem conversa, assusta. Antes de mandar o valor, eu faço duas perguntas. Parece bobo, mas a cliente se sente atendida e entende o valor. E a conversa termina em Pix, não em \"vou pensar\".",c:"Comenta DIRECT que eu te mando as duas perguntas",k:"DIRECT"},
- {tema:"Bordão",img:"Você com cara séria, braços cruzados, meio rindo.",h:"Desconto sem plano não é estratégia, é desespero 😬",b:"Quando a venda não vem, a primeira coisa que a gente pensa é baixar o preço. Só que desconto sem planejamento só come o teu lucro. Quem vende bem planeja a oferta antes: o produto, o prazo e o motivo. Aí o desconto vira estratégia, e não socorro.",c:"Pra planejar tua próxima oferta, comenta OFERTA",k:"OFERTA"},
- {tema:"Bordão",img:"Você no seu cantinho de trabalho, olhando pra câmera.",h:"Vender não é postar, é ser estratégica 🎯",b:"Tem empreendedora que posta todo dia e não vende. E tem aluna minha com 500 seguidores que fez R$ 10 mil em vendas. A diferença não é sorte. É saber o que postar, em que ordem e onde fechar a venda. É exatamente isso que eu mostro na minha aula.",c:"Comenta AULA que eu te mando o link",k:"AULA"},
- {tema:"Bordão",img:"Você num lugar bonito, relaxada, celular na mão.",h:"Eu não quero trabalhar até ficar velha 🙅‍♀️",b:"E você também não, né? Por isso parei de depender de vender uma por uma no privado. Hoje eu tenho grupo, oferta toda semana e cliente que compra sem eu correr atrás. Liberdade pra mim é isso: o negócio vendendo mesmo quando eu não estou no celular.",c:"Se você também quer isso, comenta EU QUERO",k:"EU QUERO"},
- {tema:"Perfil",img:"Print do topo de um perfil (pode ser o seu), com a bio aparecendo.",h:"Teu perfil está espantando cliente 😬",b:"A pessoa entra, olha 3 segundos e sai. Não é porque teu produto é ruim. É porque ela não entendeu o que você vende nem como compra. Nome, bio, link e destaques resolvem isso numa tarde.",c:"Comenta PERFIL que eu te mostro o que arrumar primeiro",k:"PERFIL"},
- {tema:"Prova",img:"Print de resultado da Bia (autorizado).",h:"500 seguidores e R$ 10 mil em vendas 🤯",b:"Foi isso que a Bia, minha aluna, fez vendendo semijoias. Ela não esperou ter muito seguidor pra começar a vender. Ela organizou o perfil, montou o grupo e fez campanha toda semana. Perfil pequeno vende, sim.",c:"Pra ver como ela fez, comenta AULA",k:"AULA"},
- {tema:"Prova",img:"Print de resultado da Rita (autorizado).",h:"De R$ 176 pra R$ 1.813 😳",b:"Esse foi o resultado da Rita, que vende pano de prato. Mesmo produto, mesmas clientes. O que mudou foi a forma de mostrar e de oferecer no grupo. Quando a cliente sabe o que tem, quanto custa e até quando vale, ela compra.",c:"Comenta GRUPO que eu te mostro o passo a passo",k:"GRUPO"},
- {tema:"Conteúdo",img:"Você olhando pro celular com cara de \"e agora?\".",h:"\"Não sei o que postar\" 😩",b:"Se essa frase sai da tua boca toda semana, presta atenção. Quem não sabe o que postar é porque ainda não sabe o que vai vender. Primeiro você escolhe o produto da semana. Aí o conteúdo aparece sozinho: o problema, o desejo, a prova e a oferta.",c:"Pra nunca mais travar, comenta POSTAR",k:"POSTAR"},
- {tema:"Stories",img:"Tela do celular com os stories abertos.",h:"Story que vende tem ordem 👀",b:"Não adianta postar a foto do produto e ficar esperando. A cliente precisa primeiro se ver no problema, depois desejar a solução, depois ver a prova. Só aí vem o preço. Nessa ordem, o direct começa a mexer.",c:"Comenta STORIES que eu te mando as sequências prontas",k:"STORIES"},
- {tema:"Bordão",img:"Foto sua antiga, do tempo dos negócios físicos.",h:"Fazer até dar certo 💪",b:"Essa é a frase que eu repito pra mim todo dia. Antes do digital, eu tive três negócios físicos. Errei preço, errei estoque, errei divulgação. Mas cada erro me ensinou um pedaço do que eu ensino hoje pra mais de 29 mil alunas.",c:"Se você também não desiste, comenta EU",k:"EU"},
- {tema:"Venda",img:"Print de muitas curtidas num post, com o número aparecendo.",h:"Muito like e pouco Pix? 😅",b:"Like é carinho, Pix é cliente. Se você tem engajamento e não tem venda, falta o caminho entre o post e a compra: o grupo, o catálogo, a conversa no direct. Sem esse caminho, a cliente gosta e vai embora.",c:"Pra montar esse caminho, comenta AULA",k:"AULA"},
- {tema:"Erro comum",img:"Tela de impulsionar post, ou você com cara de dúvida.",h:"Impulsionar não vai salvar tuas vendas 💸",b:"Antes de colocar dinheiro em anúncio, olha pra onde a pessoa vai chegar. Se o perfil não explica o que você vende e não tem um lugar pra comprar, você paga pra gente entrar e sair. Primeiro a estrutura, depois o impulsionamento.",c:"Comenta ESTRUTURA que eu te mostro por onde começar",k:"ESTRUTURA"},
- {tema:"Grupo",img:"Print de um grupo com o ícone de silenciado.",h:"O erro que faz a cliente silenciar teu grupo 🔇",b:"Mandar só promoção. A cliente entra, vê dez ofertas por dia e silencia. Grupo que vende tem conversa: enquete, bastidor, novidade e só depois a oferta. Quando ela sente falta do grupo, ela compra.",c:"Comenta GRUPO que eu te mando o roteiro da semana",k:"GRUPO"},
- {tema:"Venda",img:"Você segurando um produto de aluna ou um pacote pronto pra envio.",h:"Tua cliente não compra porque não sabe como 🤷‍♀️",b:"Parece óbvio, mas não é. Ela gosta, quer, mas não acha o preço, não sabe se tem pronta entrega e não sabe com quem falar. Cada dúvida dessa é uma venda perdida. Deixa o caminho de compra claro em todo post.",c:"Comenta CAMINHO que eu te mostro como deixar claro",k:"CAMINHO"},
- {tema:"Grupo",img:"Você animada, celular na mão, clima de sexta.",h:"A sexta que vende mais que a semana toda 🎉",b:"Um dia fixo de oferta relâmpago no grupo. Um produto, preço especial e prazo de poucas horas. A cliente aprende que sexta tem coisa boa e entra no grupo pra não perder. Simples assim.",c:"Comenta SEXTA que eu te ensino a fazer",k:"SEXTA"},
- {tema:"Preço",img:"Calculadora e caderno em cima da mesa.",h:"Preço certo não é o do concorrente 🧮",b:"Copiar o preço da outra loja é o jeito mais rápido de trabalhar de graça. Ela pode ter outro custo, outra margem, outro volume. Coloca na conta embalagem, taxa da maquininha, frete e o teu tempo. Aí sim você sabe se está ganhando.",c:"Comenta PREÇO que eu te mando a conta",k:"PREÇO"},
- {tema:"Stories",img:"Exatamente um story assim: foto sua e texto em caixinha branca.",h:"Medo de aparecer nos stories? 🙈",b:"Você não precisa gravar vídeo pra vender nos stories. Esse story aqui, por exemplo, é só uma foto e um texto. Uma frase que faz parar, um texto curto e uma palavra pra comentar. Dá pra fazer em 10 minutos, sem aparecer falando.",c:"Comenta STORY que eu te mostro exatamente como eu faço",k:"STORY"},
- {tema:"Bordão",img:"Você sorrindo olhando pro celular.",h:"Abrir o app do banco e sorrir 😍",b:"Esse é o meu objetivo toda semana. E não vem de sorte. Vem de ter um produto pra vender, uma campanha com começo e fim e um grupo de clientes esperando a oferta. Quando isso roda, o saldo aparece.",c:"Pra montar a tua campanha, comenta CAMPANHA",k:"CAMPANHA"},
- {tema:"Recompra",img:"Pacote embalado com bilhetinho escrito à mão.",h:"Cliente que já comprou é ouro 💛",b:"A gente gasta energia correndo atrás de cliente nova e esquece de quem já comprou. Quem já comprou confia em você. Uma mensagem de cuidado, outra pedindo opinião, outra com novidade. E ela volta.",c:"Comenta VOLTA que eu te mando as 3 mensagens",k:"VOLTA"},
- {tema:"Venda",img:"Você com cara de \"vou te contar uma coisa\".",h:"Tem gente vendendo com menos seguidores que você 👀",b:"E não é porque o produto dela é melhor. É porque ela sabe levar a cliente até a compra. Do story pro grupo, do grupo pro direct, do direct pro Pix. Quando você entende esse caminho, seguidor deixa de ser desculpa.",c:"Comenta AULA que eu te mostro o caminho completo",k:"AULA"}
+ {
+  "tema": "Inusitado",
+  "img": "Foto antiga sua, ou uma moto, ou você de capacete.",
+  "h": "Eu vendia moto antes de ensinar Instagram 🏍️",
+  "b": "E foi vendendo moto que eu aprendi a coisa mais importante sobre venda: ninguém compra o produto, compra o que ele resolve. Moto era liberdade, era trabalho, era sair do ônibus. Teu produto também resolve alguma coisa, e é isso que tem que aparecer no post.",
+  "c": "Pra descobrir o que o teu produto resolve, comenta \"AULA\"",
+  "k": "AULA"
+ },
+ {
+  "tema": "Resultado",
+  "img": "Print de resultado autorizado, valores à mostra.",
+  "h": "R$ 3.500 em 7 dias vendendo pra quem tem cavalo 🐴",
+  "b": "Nicho pequeno, público bem específico. Mesmo assim, em uma semana, R$ 3.500 em vendas. Porque nicho pequeno não é problema quando você sabe exatamente com quem está falando e onde fechar a venda.",
+  "c": "Comenta \"AULA\" que eu te mostro o caminho",
+  "k": "AULA"
+ },
+ {
+  "tema": "Resultado",
+  "img": "Print do resultado de setembro, autorizado.",
+  "h": "R$ 29 mil em setembro vendendo pra cavalo 🐴",
+  "b": "Num nicho que quase ninguém conhece. Ninguém acreditaria que dá pra vender tanto num público tão pequeno. Mas quando o perfil explica o que você vende, o grupo conversa e a oferta tem dia certo, o tamanho do nicho deixa de importar.",
+  "c": "Comenta \"AULA\" que eu te mostro como",
+  "k": "AULA"
+ },
+ {
+  "tema": "Resultado",
+  "img": "Foto de crachá ou de uma mesa de escritório, com o celular do lado.",
+  "h": "CLT e dois perfis vendendo toda semana 😳",
+  "b": "Sem tempo pra ficar no celular. O que fez funcionar foi ter campanha pronta: um produto por semana, stories já planejados e o grupo fazendo a venda. Falta de tempo não é o problema, falta de plano é.",
+  "c": "Comenta \"CAMPANHA\" que eu te mostro como montar a tua",
+  "k": "CAMPANHA"
+ },
+ {
+  "tema": "Resultado",
+  "img": "Foto de roupas iguais de mãe e filha (sem rosto de criança).",
+  "h": "De R$ 300 pra R$ 770 por semana 👗",
+  "b": "Vendendo roupa de mãe e filha. Mesmo estoque, mesmo perfil. O que mudou foi parar de postar foto solta e começar a fazer campanha da semana, com começo, meio e o dia de abrir a venda.",
+  "c": "Comenta \"CAMPANHA\" que eu te mostro o roteiro",
+  "k": "CAMPANHA"
+ },
+ {
+  "tema": "Resultado",
+  "img": "Print de resultado autorizado.",
+  "h": "Pano de prato: de R$ 176 pra R$ 1.813 😳",
+  "b": "Mesmo produto, mesmas clientes. O que mudou foi a forma de mostrar e de oferecer no grupo. Quando a cliente sabe o que tem, quanto custa e até quando vale, ela compra.",
+  "c": "Comenta \"GRUPO\" que eu te mostro o passo a passo",
+  "k": "GRUPO"
+ },
+ {
+  "tema": "Resultado",
+  "img": "Foto de semijoias bem arrumadas.",
+  "h": "R$ 10 mil em vendas com 500 seguidores 🤯",
+  "b": "Ela vende semijoias e não esperou ter muito seguidor pra começar a vender. Organizou o perfil, montou o grupo e fez campanha toda semana. Perfil pequeno vende, sim.",
+  "c": "Pra ver como ela fez, comenta \"AULA\"",
+  "k": "AULA"
+ },
+ {
+  "tema": "Meu resultado",
+  "img": "Você no computador, tela de vendas desfocada.",
+  "h": "Vendi 10 vagas de R$ 697 em outubro 💸",
+  "b": "Não foi sorte. Foi aquecer a audiência por dias, abrir a venda no dia certo e conversar com quem levantou a mão. É o mesmo caminho que eu ensino pra quem vende produto físico e serviço.",
+  "c": "Comenta \"AULA\" que eu te mostro o caminho",
+  "k": "AULA"
+ },
+ {
+  "tema": "Inusitado",
+  "img": "Você com cara de \"eu sei, parece loucura\".",
+  "h": "Baixei de R$ 67 pra R$ 27 😬",
+  "b": "Parece loucura, eu sei. Mas eu prefiro que muito mais gente entre, aplique e tenha resultado. Preço baixo com estratégia é porta de entrada. Desespero é baixar preço sem plano.",
+  "c": "Pra ver o que tem dentro, comenta \"WHATS\"",
+  "k": "WHATS"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Você no seu cantinho de trabalho, celular virado pra baixo.",
+  "h": "Pare de postar todo dia 😬",
+  "b": "Postar todo dia sem plano cansa e não vende. O que vende é campanha: um produto por semana, com começo, meio e o dia de abrir a venda. Com isso, até perfil pequeno vende.",
+  "c": "Comenta \"CAMPANHA\" que eu te mostro como montar a tua",
+  "k": "CAMPANHA"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Print de um grupo com muitas mensagens não lidas.",
+  "h": "Pare de mandar promoção no grupo 🤐",
+  "b": "Promoção todo dia faz a cliente silenciar. Nos meus 29 grupos, com mais de 8 mil pessoas, cada dia tem um papel: acordar, perguntar, mostrar e só depois vender. Quando a oferta chega, a cliente já está esperando.",
+  "c": "Pra acordar o teu grupo, comenta \"GRUPO\"",
+  "k": "GRUPO"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Você digitando no celular, foco na mão.",
+  "h": "Não mande o preço de primeira 🤐",
+  "b": "Preço solto no direct assusta, e a cliente some. Antes do valor, eu faço duas perguntas. Parece bobo, mas a cliente se sente atendida e entende o valor. E a conversa termina em Pix, não em \"vou pensar\".",
+  "c": "Comenta \"DIRECT\" que eu te mando as duas perguntas",
+  "k": "DIRECT"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Você rindo, segurando o celular.",
+  "h": "\"Tá caro\" é ótimo sinal 😳",
+  "b": "Quem não quer comprar some e não fala nada. Quem diz \"tá caro\" está interessada, só precisa de um motivo. Desconto não é esse motivo. A resposta certa é.",
+  "c": "Comenta \"CARO\" que eu te mando as respostas",
+  "k": "CARO"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Print do topo do teu perfil.",
+  "h": "Tira a frase bonita da tua bio 🙅‍♀️",
+  "b": "Frase motivacional não diz o que você vende. A cliente entra, não entende e vai embora. Três linhas resolvem: o que você vende, pra quem e o que fazer agora.",
+  "c": "Comenta \"PERFIL\" que eu te mostro o que arrumar primeiro",
+  "k": "PERFIL"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Exatamente um story assim: foto sua e texto em caixinha branca.",
+  "h": "Esse story aqui não tem vídeo nenhum 👀",
+  "b": "Só uma foto e um texto. E é assim que eu vendo nos stories: sem gravar, sem aparecer falando, sem novelinha. Uma frase que faz parar, um texto curto e uma palavra pra comentar.",
+  "c": "Comenta \"STORY\" que eu te mostro exatamente como eu faço",
+  "k": "STORY"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Você com cara de quem vai contar uma verdade.",
+  "h": "Ninguém compra emagrecimento 🤯",
+  "b": "Ninguém acorda querendo comprar um produto. A pessoa quer entrar na calça, quer ir no casamento, quer se sentir bem na foto. Quando o teu post fala da necessidade e não do produto, a cliente se reconhece e pergunta o preço.",
+  "c": "Comenta \"AULA\" que eu te mostro como fazer isso no teu nicho",
+  "k": "AULA"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Tela de impulsionar post, ou você com cara de dúvida.",
+  "h": "Impulsionar agora é jogar dinheiro fora 💸",
+  "b": "Se o teu perfil ainda não explica o que você vende nem como compra, você paga pra gente entrar e sair em 3 segundos. Primeiro a estrutura, depois o impulsionamento.",
+  "c": "Comenta \"ESTRUTURA\" que eu te mostro por onde começar",
+  "k": "ESTRUTURA"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Você com 88 mil na tela do perfil, ou só o celular.",
+  "h": "88 mil seguidores e eu te digo: não é isso 😬",
+  "b": "Seguidor não paga boleto. O que paga as contas é seguidor que compra. Já vi perfil com 500 seguidores fazer R$ 10 mil em vendas e perfil grande não vender nada. A diferença é o caminho entre o post e o Pix.",
+  "c": "Comenta \"AULA\" que eu te mostro esse caminho",
+  "k": "AULA"
+ },
+ {
+  "tema": "Bordão",
+  "img": "Print de comentários \"lindo\" e \"amei\" num post.",
+  "h": "\"Que lindo!\" e ninguém compra? 😅",
+  "b": "Se o teu post só ganha \"lindo\" e \"amei\", o problema não é o teu produto. É que você mostra e não chama pra comprar. Elogio não paga boleto, Pix paga.",
+  "c": "Comenta \"AULA\" que eu te mostro como virar isso",
+  "k": "AULA"
+ },
+ {
+  "tema": "Bordão",
+  "img": "Você sorrindo com o celular, tela do banco desfocada.",
+  "h": "Motivação de empreendedora adulta é vendas e Pix 💸",
+  "b": "Curtida não paga as contas da casa. Seguidor não paga a escola dos filhos. O que paga é cliente chamando no direct e Pix caindo, toda semana, com uma estrutura que roda.",
+  "c": "Pra ver como funciona, comenta \"AULA\"",
+  "k": "AULA"
+ },
+ {
+  "tema": "Bordão",
+  "img": "Você num lugar bonito, relaxada.",
+  "h": "Eu não quero trabalhar até ficar velha 🙅‍♀️",
+  "b": "E você também não, né? Por isso parei de depender de vender uma por uma no privado. Hoje tem grupo, oferta toda semana e cliente que compra sem eu correr atrás.",
+  "c": "Se você também quer isso, comenta \"EU QUERO\"",
+  "k": "EU QUERO"
+ },
+ {
+  "tema": "Inusitado",
+  "img": "Foto antiga sua, do tempo das lojas.",
+  "h": "Antes do digital eu tive 3 negócios físicos 🏪",
+  "b": "Errei preço, errei estoque, errei divulgação. Cada erro me ensinou um pedaço do que eu ensino hoje pra mais de 29 mil alunas. Fazer até dar certo não é frase bonita, é o que me trouxe até aqui.",
+  "c": "Se você também não desiste, comenta \"EU\"",
+  "k": "EU"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Calculadora e caderno em cima da mesa.",
+  "h": "Copiar preço é trabalhar de graça 🧮",
+  "b": "Ela pode ter outro custo, outra margem, outro volume. Coloca na conta embalagem, taxa da maquininha, frete e o teu tempo. Aí sim você sabe se está ganhando.",
+  "c": "Comenta \"PREÇO\" que eu te mando a conta",
+  "k": "PREÇO"
+ },
+ {
+  "tema": "Contraintuitivo",
+  "img": "Pacote embalado com bilhetinho escrito à mão.",
+  "h": "Pare de correr atrás de cliente nova 🏃‍♀️",
+  "b": "Quem mais compra de você é quem já comprou. Uma mensagem de cuidado, outra pedindo opinião, outra com novidade. E ela volta, sem você gastar com anúncio.",
+  "c": "Comenta \"VOLTA\" que eu te mando as 3 mensagens",
+  "k": "VOLTA"
+ }
 ];
 function dmLivre(k){
   if(k==="AULA")return `Oi! Que bom que você comentou 💛\nAqui está o link da aula: ${AULA}\nAssiste até o final, que é lá que eu mostro o passo a passo.`;
@@ -669,7 +923,7 @@ const pick=(a,n)=>a[((n%a.length)+a.length)%a.length];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 function kwSpan(t,k){const i=k?t.lastIndexOf(k):-1;return i<0?t:t.slice(0,i)+`<span class="kw">${k}</span>`+t.slice(i+k.length)}
 function corposDe(p){return p.corpos&&p.corpos.length?p.corpos:[`Se você ${p.dv}, eu faço diferente.\nEu uso ${p.aj}.\nSimples, rápido e direto ao ponto.\nSem lançamento, sem gravar vídeo, sem passar horas no celular.`]}
-function headsDe(p){return (p.heads&&p.heads.length?p.heads:[`${cap(p.r)} com 1 coisa simples 🤯`,`Se você ${p.dv}, leia isso 👇`]).concat(FORMULAS_HEAD.map(f=>f(p)))}
+function headsDe(p){return (p.heads&&p.heads.length?p.heads:[`Se você ${p.dv}, não é culpa tua 🫂`]).concat(FORMULAS_HEAD.map(f=>f(p)))}
 
 /* ============ PLANO ============ */
 const ETAPA={aq:{n:"Aquecimento",c:"var(--c-aq)"},of:{n:"Oferta",c:"var(--c-of)"},cx:{n:"Conexão",c:"var(--c-cx)"}};
@@ -682,18 +936,21 @@ function planoBase(d,p,v){
       obj:["","Fale do problema que o produto resolve, sem dizer o que é.","Mostre o resultado, sem dizer o que é.","Avise que amanhã abre, ainda sem dizer o que é."][w]+` Quem comentar ${t.k} entra na lista da quinta.`,
       img:["","Você com cara de quem vai contar um segredo, ou no dia a dia do negócio.","Você trabalhando, celular na mão, ou um print de resultado.","Você sorrindo pra câmera, clima de novidade chegando."][w],
       h:t.h,b:t.b,c:t.c,k:t.k,
-      dm:`Oi! Que bom que você comentou 💛\nAnotei teu nome. Quinta eu te mando em primeira mão, antes de todo mundo.\nMe conta: hoje, o que mais te trava nas vendas?`};
+      dm:`Oi! Que bom que você respondeu 💛\nQuinta eu abro, no preço de estreia, e quem está na lista recebe o link primeiro. Entra aqui pra não perder 👇\n[COLE O LINK DA LISTA OU DO GRUPO] ✅`};
   }
   if(f==="of"){
-    const hs=headsDe(p), cs=corposDe(p); let h=pick(hs,n), b=pick(cs,n), c=p.cta;
-    const relampago = w===5 ? (v%2===0) : (v%2===1);
-    if(w===5&&!relampago){h=hs.length>1?pick(hs,n+1):h; b=cs.length>1?pick(cs,n+1):b; c="Só até hoje às 23h59. "+p.cta;}
-    if(relampago){const r=relDe(p); h=r.h; b=r.b; c=r.c;}
-    return {f,etapa:relampago?"Oferta · relâmpago 24h":w===4?"Oferta · abertura":"Oferta · último dia",
-      obj:relampago?`Oferta relâmpago: ${p.nome} com preço especial só por 24h. Prova com números reais, preço "de/por" e prazo curto.${String(p.de||(REL[p.id]||{}).de||"").includes("[")?" Coloque o preço cheio em Produtos > Editar preço.":""}`:w===4?`Hoje o produto aparece: ${p.nome} (${p.preco}). Mande o link também pra quem comentou de segunda a quarta.`:`Mesmo formato de ontem, agora com prazo. Fecha hoje às 23h59.`,
-      img:"Foto que mostra o resultado: você trabalhando, o celular com pedidos, o produto em uso.",
+    const relampago = v%2===1;
+    const de=p.de||(REL[p.id]||{}).de||"[preço cheio]";
+    const prom=p.promessa?cap(p.promessa)+".":(p.aj?cap(p.aj)+".":"");
+    let h,b,c,etapa;
+    if(relampago){const r=relDe(p); h=r.h; b=r.b; c=r.c; etapa="Oferta · relâmpago 24h";}
+    else if(w===4){h=pick(["Finalmente chegou!!! 🎉","No ar!!! 🔥","Abriu!!! 🎉"],n); b=`O ${p.nome} tá no ar. ${prom} Hoje e amanhã ele sai no preço de estreia: de ${de} por ${p.preco}.`; c=`Comenta "${p.kw}" que eu te mando o link agora`; etapa="Oferta · abertura";}
+    else {h=pick(["Essa é a última vez 💔","Hoje é o último dia 💔"],n); b=`Sou muito grata por cada uma que entrou nesses dias. De verdade. Mas a condição de estreia do ${p.nome} encerra HOJE, e quando encerrar, ${p.preco} vira ${de}.`; c=`Comenta "${p.kw}" pra entrar antes de fechar`; etapa="Oferta · último dia";}
+    return {f,etapa,
+      obj:relampago?`Formato "Comprei seguidor": choque, prova real, preço de/por e prazo de 24h.`:w===4?`Hoje o produto aparece. Mande o link também pra quem respondeu de segunda a quarta (a lista).${String(de).includes("[")?" Coloque o preço cheio em Produtos > Editar preço.":""}`:`Fechamento: gratidão, prazo de hoje e o preço que sobe depois.`,
+      img:w===5&&!relampago?"Você com cara de despedida, segurando o produto ou o celular.":"Você feliz, mostrando o produto, o celular ou o computador.",
       h,b,c,k:p.kw,
-      dm:`Oi! Que bom que você comentou 💛\nAqui está o ${p.nome} por ${p.preco}:\n[COLE O LINK DO CHECKOUT]\n${relampago?"Esse valor vale só por 24h.\n":w===5?"A condição vai até hoje às 23h59.\n":""}Qualquer dúvida, me responde aqui.`};
+      dm:w===5&&!relampago?`🔥 A condição de estreia do ${p.nome} acaba nas próximas horas 👇\n[COLE O LINK DO CHECKOUT] ✅`:`Aqui está o link do ${p.nome} com o preço de estreia (de ${de} por ${p.preco}) 👇\n[COLE O LINK DO CHECKOUT] ✅`};
   }
   const x=pick(CONEXAO,n+(w===0?7:0));
   return {f,etapa:"Conexão · "+(w===6?"sábado":"domingo"),
@@ -859,7 +1116,7 @@ $("#lGerar").onclick=()=>{
 };
 
 /* ============ EDITAR ============ */
-const EMO_HEADS=["Você não é ruim de venda 🫂","Pare de se culpar por não vender 💔","Isso me tirava o sono 😮‍💨","Ninguém compra? Lê isso antes de desistir 🙏","A verdade que ninguém te conta sobre vender 😶","O dia em que eu parei de implorar por venda 😮‍💨","Que lindo, é o que todo mundo comenta mas ninguém compra? 😅","Motivação de empreendedora adulta é vendas e Pix 💸","Eu não quero trabalhar até ficar velha 🙅‍♀️","Vender não é postar, é ser estratégica 🎯","Fazer até dar certo 💪","Desconto sem plano não é estratégia, é desespero 😬"];
+const EMO_HEADS=["Pare de postar todo dia 😬", "Não mande o preço de primeira 🤐", "Pare de mandar promoção no grupo 🤐", "\"Tá caro\" é a melhor coisa que a cliente pode te falar 😳", "Eu vendia moto seminova antes de ensinar Instagram 🏍️", "Eu baixei o preço de um produto de R$ 67 pra R$ 27 😬", "Pano de prato: de R$ 176 pra R$ 1.813 😳", "R$ 3.500 em 7 dias vendendo pra quem tem cavalo 🐴", "R$ 10 mil em vendas com 500 seguidores 🤯", "Trabalhava CLT e vendia toda semana em dois perfis 😳", "Vendi 10 vagas de R$ 697 em outubro 💸", "Ninguém compra emagrecimento 🤯", "Que lindo, é o que todo mundo comenta mas ninguém compra? 😅", "Motivação de empreendedora adulta é vendas e Pix 💸"];
 function sugestoes(p,atual,f,w){let L=[];if(p&&f==="aq"&&w>=1&&w<=3){L=AQUECE[w-1].map(fn=>fn(p).h)}else if(p&&f!=="cx"){L=headsDe(p).concat(RELH(p))}L=L.concat(EMO_HEADS);return [...new Set(L)].filter(x=>x&&x!==atual).slice(0,12)}
 function RELH(p){return REL[p.id]?[REL[p.id].h]:[]}
 function formEdit(o,key,p){
