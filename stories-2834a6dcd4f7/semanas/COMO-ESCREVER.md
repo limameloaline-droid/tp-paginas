@@ -30,6 +30,7 @@ Chaves dos dias: 1 = segunda ... 6 = sábado, 0 = domingo. `{preco}` e `{de}` s�
 ## Modelo da Stella Soragi (seguir sem tirar nem pôr)
 - 1 story só: foto + headline + texto curto + palavra-chave.
 - Headline de 1 linha (no máximo 2), com 1 emoji no fim: desejo, problema bem específico ou frase de impacto.
+- A Aline achou algumas headlines sem graça e sem impacto emocional. Toda headline precisa mexer com a pessoa: culpa, alívio, medo de perder, vergonha boa, desejo, choque ou confissão. Fala do sentimento que ela tem no dia a dia ("ninguém compra", "o Pix não cai", "cansei de postar pra nada"), não só da informação. Exemplos que funcionam: "Comprei seguidor 😬", "Você não é ruim de venda 🫂", "Pare de se culpar por não vender 💔", "Que lindo, é o que todo mundo comenta mas ninguém compra? 😅". Evite headline que só descreve o assunto (ex.: "Dicas de precificação").
 - Texto em bloco único (sem quebras de linha), 3 a 5 frases curtas. A primeira frase existe pra pessoa ler a segunda, a segunda pra ler a terceira ("opa, como assim?").
 - Números e coisas concretas; tirar o peso ("sem lançamento, sem gravar vídeo").
 - CTA com contexto e a palavra em MAIÚSCULA. Palavra curta, fácil de digitar, ligada ao produto ou de compromisso (EU QUERO).
