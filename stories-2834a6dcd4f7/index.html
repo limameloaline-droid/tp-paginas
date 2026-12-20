@@ -84,6 +84,12 @@ h3{font-size:16px;font-weight:800;margin:0 0 8px}
 .board .bpl{font-size:11.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
 .board .week{margin:2px 0 0}
 .board .wd.t b{box-shadow:0 0 0 3px var(--soft),0 0 0 5px var(--tx)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 2px}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:13px;color:var(--tx);cursor:pointer;text-align:left;line-height:1.35}
+.edf textarea,.edf input{width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-family:inherit;font-size:15.5px;font-weight:600;color:var(--tx);resize:none;line-height:1.5}
+.edf textarea.big{font-weight:900;font-size:17px}
+.edf textarea:focus,.edf input:focus{outline:none;border-color:#c9c9d1}
+.tag.ed{background:#fff1e6;color:#d9620a}
 /* buttons */
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit;color:var(--tx);background:var(--soft);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
@@ -238,6 +244,8 @@ ol.steps li::marker{color:var(--pink);font-weight:900}
     <textarea id="eCta" rows="1"></textarea>
     <div class="kwline" id="kwLine"></div></div>
 
+  <div class="row" id="hojeEd" style="display:none;margin:4px 0"><span class="tag ed">editado por você</span><button class="btn sm" id="hojeReset">Voltar ao original</button></div>
+  <div class="blk"><div class="bh"><span class="lab"><svg class="i"><use href="#i-spark"/></svg>Headlines com mais emoção</span></div><div class="chips" id="hojeChips" style="padding:8px 16px 14px"></div></div>
   <div class="actions">
     <button class="btn p" id="copiaTudo"><svg class="i"><use href="#i-copy"/></svg>Copiar tudo</button>
     <button class="btn" id="outra"><svg class="i"><use href="#i-ref"/></svg>Outra versão</button>
@@ -643,7 +651,7 @@ const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"], D
 const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const LS="sqv_v1";
 let DB; try{DB=JSON.parse(localStorage.getItem(LS))||{}}catch(e){DB={}}
-DB.custom=DB.custom||[]; DB.precos=DB.precos||{}; DB.semanas=DB.semanas||{}; DB.var=DB.var||{}; DB.salvos=DB.salvos||[];
+DB.custom=DB.custom||[]; DB.precos=DB.precos||{}; DB.edits=DB.edits||{}; DB.semanas=DB.semanas||{}; DB.var=DB.var||{}; DB.salvos=DB.salvos||[];
 function save(){try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}}
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1700)}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copiado")}
@@ -708,8 +716,11 @@ function planoDia(d,p,v){
   const de=p.de||(REL[p.id]||{}).de||"[preço cheio]";
   ["h","b","c"].forEach(x=>{base[x]=String(base[x]||"").replace(/\{preco\}/g,p.preco).replace(/\{de\}/g,de)});
   base.b=paragrafo(base.b);
+  const ed=DB.edits["d:"+dKey(d)];
+  if(ed&&ed.prod===p.id){["img","h","b","c"].forEach(x=>{if(ed[x]!==undefined)base[x]=ed[x]}); if(ed.k!==undefined)base.k=ed.k; base.editado=true;}
   return base;
 }
+function planoOriginal(d,p){const k="d:"+dKey(d),e=DB.edits[k];delete DB.edits[k];const o=planoDia(d,p,0);if(e)DB.edits[k]=e;return o}
 
 /* ============ NAVEGAÇÃO ============ */
 const TITULOS={home:"Stories Lucrativos",hoje:"Story de hoje",semana:"Plano da semana",ideias:"Produtos",metodo:"Método",salvos:"Salvos",livres:"Stories livres",prox:"Próxima semana"};
@@ -755,9 +766,12 @@ function montaHoje(){
   $("#ctaLab").lastChild.textContent=CUR.fig?"Figurinha sugerida":"Chamada final";
   $("#kwLine").innerHTML=CUR.k?`Palavra-chave: <span class="kw">${esc(CUR.k)}</span>, pinte de outra cor`:"";
   $("#dmCard").style.display=CUR.dm?"":"none"; $("#dmTxt").textContent=CUR.dm;
+  $("#hojeEd").style.display=CUR.editado?"":"none";
+  $("#hojeChips").innerHTML=sugestoes(CUR.f==="cx"?null:CUR.prod,CUR.h,CUR.f,hoje().getDay()).map(h=>`<button class="chip" data-hchip="${esc(h)}">${esc(h)}</button>`).join("");
   headIdx=0; requestAnimationFrame(()=>$$("#v-hoje textarea").forEach(autosize));
 }
-$$("#v-hoje textarea").forEach(t=>t.addEventListener("input",()=>autosize(t)));
+$$("#v-hoje textarea").forEach(t=>t.addEventListener("input",()=>{autosize(t);clearTimeout(t._s);t._s=setTimeout(salvaHoje,500)}));
+function salvaHoje(){const d=hoje();DB.edits["d:"+dKey(d)]={prod:produtoSemana(d).id,img:$("#eImg").value.trim(),h:$("#eHead").value.trim(),b:$("#eBody").value.trim(),c:$("#eCta").value.trim(),k:CUR.k};save();$("#hojeEd").style.display=""}
 function textoAtual(){const h=$("#eHead").value.trim(),b=$("#eBody").value.trim(),c=$("#eCta").value.trim();return CUR&&CUR.fig?[h,"Figurinha: "+c].join("\n\n"):[h,b,c+(CUR&&CUR.k?" 👇":"")].filter(Boolean).join("\n\n")}
 $("#trocaHead").onclick=()=>{
   let hs=CUR.f==="cx"?CONEXAO.map(c=>c[1]):CUR.f==="aq"?AQUECE[hoje().getDay()-1].map(f=>f(CUR.prod).h):headsDe(CUR.prod);
@@ -767,7 +781,7 @@ $("#trocaHead").onclick=()=>{
 $$("[data-copy]").forEach(b=>b.onclick=()=>copy($("#"+b.dataset.copy).value));
 $("#copiaTudo").onclick=()=>copy(textoAtual());
 $("#copiaDm").onclick=()=>copy($("#dmTxt").textContent);
-$("#outra").onclick=()=>{const k=dKey(hoje());DB.var[k]=(DB.var[k]||0)+1;save();montaHoje();toast("Nova versão")};
+$("#outra").onclick=()=>{const k=dKey(hoje());delete DB.edits["d:"+k];DB.var[k]=(DB.var[k]||0)+1;save();montaHoje();toast("Nova versão")};
 $("#copiaIA").onclick=()=>copy(`Ajusta esse story pra converter 20x mais.\nRegras:\n- Headline de 1 linha com emoji: desejo, problema específico ou frase de impacto, que faça a pessoa parar.\n- Texto curto em que a primeira frase existe pra pessoa ler a segunda, a segunda pra ler a terceira (a pessoa tem que pensar "opa, como assim?" a cada linha).\n- Use números e coisas concretas e tire o peso ("sem lançamento, sem gravar vídeo").\n- Linguagem simples, de quem conversa com uma empreendedora de negócio pequeno. Sem as palavras "transformar", "jornada" e "publicar".\n- Terminar com "Pra [benefício], comenta ${CUR.k||"[PALAVRA]"}" ou "Comenta ${CUR.k||"[PALAVRA]"} que eu te mostro exatamente como eu faço".\nMe dê 3 versões.\n\nStory:\n${textoAtual()}`);
 $("#salvar").onclick=()=>{DB.salvos.unshift({data:new Date().toLocaleDateString("pt-BR"),prod:CUR.f==="cx"?"Conexão":CUR.prod.nome,h:$("#eHead").value.trim(),b:$("#eBody").value.trim(),c:$("#eCta").value.trim(),k:CUR.k,fig:!!CUR.fig});save();toast("Salvo")};
 
@@ -778,7 +792,7 @@ function semanaHTML(base){
     const dd=new Date(seg);dd.setDate(seg.getDate()+i);const t=dKey(dd)===dKey(d);
     const pl=planoDia(dd,p,t?(DB.var[dKey(d)]||0):0);
     const body=pl.fig?`<span class="im">Imagem: ${esc(pl.img)}</span><span class="h">${esc(pl.h)}</span>Figurinha: ${esc(pl.c)}`:`<span class="im">Imagem: ${esc(pl.img)}</span><span class="h">${esc(pl.h)}</span>${esc(pl.b)}\n\n${kwSpan(esc(pl.c),esc(pl.k))} 👇`;
-    h+=`<details class="day ${t?"t":""}" ${t?"open":""}><summary><div class="dd"><small>${DC[dd.getDay()]}</small><b>${dd.getDate()}</b></div><div class="ds"><div class="st" style="color:${ETAPA[pl.f].c}">${esc(pl.etapa)}</div><div class="h">${esc(pl.h)}</div></div><svg class="i chev"><use href="#i-chev"/></svg></summary><div class="body"><p class="mut" style="font-size:13.5px;margin:12px 0 0">${esc(pl.obj)}</p><div class="txt">${body}</div><button class="btn sm" data-cday="${dKey(dd)}"><svg class="i"><use href="#i-copy"/></svg>Copiar</button></div></details>`;
+    h+=`<details class="day ${t?"t":""}" ${t?"open":""}><summary><div class="dd"><small>${DC[dd.getDay()]}</small><b>${dd.getDate()}</b></div><div class="ds"><div class="st" style="color:${ETAPA[pl.f].c}">${esc(pl.etapa)}</div><div class="h">${esc(pl.h)}</div></div><svg class="i chev"><use href="#i-chev"/></svg></summary><div class="body"><p class="mut" style="font-size:13.5px;margin:12px 0 0">${esc(pl.obj)}</p><div class="txt">${body}</div><div class="row"><button class="btn sm" data-cday="${dKey(dd)}"><svg class="i"><use href="#i-copy"/></svg>Copiar</button><button class="btn sm" data-edday="${dKey(dd)}"><svg class="i"><use href="#i-type"/></svg>Editar</button>${pl.editado?'<span class="tag ed">editado</span>':""}</div></div></details>`;
   }
   const W=semanaEscrita(base); if(W&&W.produto===p.id&&W.nota)h=`<p class="note" style="margin-top:4px">✍️ Semana escrita especialmente: ${esc(W.nota)}</p>`+h;
   return h;
@@ -815,19 +829,20 @@ $("#cSalvar").onclick=()=>{
 };
 
 /* ============ STORIES LIVRES ============ */
-function livresTodos(){const W=semanaEscrita(hoje());return ((W&&W.livres)||[]).concat(LIVRES)}
-function livreDoDia(){const L=livresTodos();const v=DB.var["livre_"+dKey(hoje())]||0;return L[(dayNum(hoje())*5+v)%L.length]}
+function livresTodos(){const W=semanaEscrita(hoje());return ((W&&W.livres)||[]).concat(LIVRES).map(x=>{const e=DB.edits["l:"+x.h];return e?Object.assign({},x,e,{orig:x.h,editado:true}):Object.assign({},x,{orig:x.h})})}
+function livreIdx(L){const v=DB.var["livre_"+dKey(hoje())]||0;return (dayNum(hoje())*5+v)%L.length}
+function livreDoDia(){const L=livresTodos();return L[livreIdx(L)]}
 function txtLivre(s){return [s.h,paragrafo(s.b),s.c+" 👇"].join("\n\n")}
 function cardLivre(s,i,big,src){src=src||"l";
-  return `<div class="card ${big?"gb":""}"><div class="row" style="justify-content:space-between"><span class="tag">${esc(s.tema||"Story")}</span><span class="mut" style="font-size:12.5px">palavra <span class="kw">${esc(s.k)}</span></span></div>
+  return `<div class="card ${big?"gb":""}" data-lcard="1"><div class="row" style="justify-content:space-between"><span class="tag">${esc(s.tema||"Story")}</span><span class="mut" style="font-size:12.5px">palavra <span class="kw">${esc(s.k)}</span></span></div>
   <div class="txt"><span class="im">Imagem: ${esc(s.img||"Uma foto sua que combine com o texto.")}</span><span class="h">${esc(s.h)}</span>${esc(paragrafo(s.b))}\n\n${kwSpan(esc(s.c),esc(s.k))} 👇</div>
-  <div class="row"><button class="btn sm p" data-lcopy="${src}:${i}"><svg class="i"><use href="#i-copy"/></svg>Copiar story</button><button class="btn sm" data-ldm="${src}:${i}"><svg class="i"><use href="#i-msg"/></svg>Copiar msg do direct</button><button class="btn sm" data-lsave="${src}:${i}"><svg class="i"><use href="#i-save"/></svg>Salvar</button>${big?`<button class="btn sm" id="lOutra"><svg class="i"><use href="#i-ref"/></svg>Outra</button>`:""}</div></div>`;
+  <div class="row"><button class="btn sm p" data-lcopy="${src}:${i}"><svg class="i"><use href="#i-copy"/></svg>Copiar story</button><button class="btn sm" data-ldm="${src}:${i}"><svg class="i"><use href="#i-msg"/></svg>Copiar msg do direct</button><button class="btn sm" data-lsave="${src}:${i}"><svg class="i"><use href="#i-save"/></svg>Salvar</button><button class="btn sm" data-edliv="${src}:${i}"><svg class="i"><use href="#i-type"/></svg>Editar</button>${big?`<button class="btn sm" id="lOutra"><svg class="i"><use href="#i-ref"/></svg>Outra</button>`:""}${s.editado?'<span class="tag ed">editado</span>':""}</div></div>`;
 }
 let LIV_ATUAL=[], LIV_GEN=[];
 function livItem(v){const [a,b]=v.split(":");return (a==="g"?LIV_GEN:LIV_ATUAL)[+b]}
 function montaLivres(){
-  const L=livresTodos(), s=livreDoDia(); LIV_ATUAL=L;
-  const idx=L.indexOf(s);
+  const L=livresTodos(); LIV_ATUAL=L;
+  const idx=livreIdx(L), s=L[idx];
   $("#livHoje").innerHTML=cardLivre(s,idx,true)+`<p class="note">Destino do direct: ${s.k==="AULA"?"link da aula gratuita (já preenchido).":s.k==="GRUPO"?"link do teu grupo de WhatsApp.":"o material ou produto que você prometer."}</p>`;
   $("#livTodos").innerHTML=L.map((x,i)=>cardLivre(x,i,false)).join("");
 }
@@ -843,6 +858,23 @@ $("#lGerar").onclick=()=>{
   LIV_GEN=V; $("#lOut").innerHTML=V.map((x,i)=>cardLivre(x,i,false,"g")).join("");
 };
 
+/* ============ EDITAR ============ */
+const EMO_HEADS=["Você não é ruim de venda 🫂","Pare de se culpar por não vender 💔","Isso me tirava o sono 😮‍💨","Ninguém compra? Lê isso antes de desistir 🙏","A verdade que ninguém te conta sobre vender 😶","O dia em que eu parei de implorar por venda 😮‍💨","Que lindo, é o que todo mundo comenta mas ninguém compra? 😅","Motivação de empreendedora adulta é vendas e Pix 💸","Eu não quero trabalhar até ficar velha 🙅‍♀️","Vender não é postar, é ser estratégica 🎯","Fazer até dar certo 💪","Desconto sem plano não é estratégia, é desespero 😬"];
+function sugestoes(p,atual,f,w){let L=[];if(p&&f==="aq"&&w>=1&&w<=3){L=AQUECE[w-1].map(fn=>fn(p).h)}else if(p&&f!=="cx"){L=headsDe(p).concat(RELH(p))}L=L.concat(EMO_HEADS);return [...new Set(L)].filter(x=>x&&x!==atual).slice(0,12)}
+function RELH(p){return REL[p.id]?[REL[p.id].h]:[]}
+function formEdit(o,key,p){
+  return `<div class="edf" data-key="${esc(key)}">
+  <label class="f">Ideia de imagem</label><textarea class="ein" data-f="img" rows="2">${esc(o.img||"")}</textarea>
+  <label class="f">Headline</label><textarea class="ein big" data-f="h" rows="2">${esc(o.h||"")}</textarea>
+  <div class="chips">${sugestoes(p,o.h,o.f,o.w).map(h=>`<button class="chip" data-chip="${esc(h)}">${esc(h)}</button>`).join("")}</div>
+  ${o.fig?"":`<label class="f">Texto</label><textarea class="ein" data-f="b" rows="5">${esc(o.b||"")}</textarea>`}
+  <label class="f">${o.fig?"Figurinha":"Chamada final"}</label><textarea class="ein" data-f="c" rows="2">${esc(o.c||"")}</textarea>
+  ${o.fig?"":`<label class="f">Palavra-chave</label><input type="text" class="ein" data-f="k" value="${esc(o.k||"")}" maxlength="20">`}
+  <div class="row" style="margin-top:14px"><button class="btn sm p" data-edsave="1">Salvar edição</button><button class="btn sm" data-edcancel="1">Cancelar</button><button class="btn sm" data-edreset="1">Voltar ao original</button></div></div>`;
+}
+function abrirEdicao(container,o,key,p){container._html=container.innerHTML;container.innerHTML=formEdit(o,key,p);container.querySelectorAll("textarea").forEach(t=>{autosize(t);t.addEventListener("input",()=>autosize(t))})}
+function lerForm(f){const o={};f.querySelectorAll(".ein").forEach(e=>o[e.dataset.f]=e.dataset.f==="k"?e.value.trim().toUpperCase():e.value.trim());return o}
+
 /* ============ SALVOS ============ */
 function montaSalvos(){
   const l=DB.salvos;
@@ -856,6 +888,17 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button"); if(!t)return;
   if(t.dataset.go)go(t.dataset.go);
   if(t.dataset.sem){DB.semanas[wKey(hoje())]=t.dataset.sem;save();toast("Produto da semana trocado");if($("#v-home").classList.contains("on"))montaHome();else montaIdeias()}
+  if(t.dataset.hchip){$("#eHead").value=t.dataset.hchip;autosize($("#eHead"));salvaHoje()}
+  if(t.id==="hojeReset"){delete DB.edits["d:"+dKey(hoje())];save();montaHoje();toast("Voltou ao original")}
+  if(t.dataset.chip){const f=t.closest(".edf");const h=f.querySelector('[data-f="h"]');h.value=t.dataset.chip;autosize(h)}
+  if(t.dataset.edday){const k=t.dataset.edday,dd=new Date(k+"T12:00:00"),p=produtoNaData(k),o=planoDia(dd,p,k===dKey(hoje())?(DB.var[k]||0):0);o.w=dd.getDay();abrirEdicao(t.closest(".body"),o,"d:"+k,p)}
+  if(t.dataset.edliv){const x=livItem(t.dataset.edliv);abrirEdicao(t.closest(".card"),Object.assign({},x,{b:paragrafo(x.b)}),"l:"+(x.orig||x.h),null)}
+  if(t.dataset.edcancel){const c=t.closest(".edf").parentElement;c.innerHTML=c._html}
+  if(t.dataset.edsave||t.dataset.edreset){const f=t.closest(".edf"),key=f.dataset.key;
+    if(t.dataset.edreset){delete DB.edits[key]}
+    else{const o=lerForm(f);if(key.startsWith("d:"))o.prod=produtoNaData(key.slice(2)).id;DB.edits[key]=o}
+    save();toast(t.dataset.edreset?"Voltou ao original":"Edição salva");
+    const v=document.querySelector(".view.on").id.slice(2);go(v,false);if(key==="d:"+dKey(hoje()))montaHoje()}
   if(t.id==="lOutra"){const k="livre_"+dKey(hoje());DB.var[k]=(DB.var[k]||0)+1;save();montaLivres();toast("Outra sugestão")}
   if(t.dataset.lcopy!==undefined)copy(txtLivre(livItem(t.dataset.lcopy)));
   if(t.dataset.ldm!==undefined)copy(dmLivre(livItem(t.dataset.ldm).k));
