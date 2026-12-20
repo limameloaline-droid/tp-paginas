@@ -66,6 +66,24 @@ h3{font-size:16px;font-weight:800;margin:0 0 8px}
 .app .sq svg.i{width:30px;height:30px;stroke-width:1.9}
 .app:active .sq{transform:scale(.93)}
 .sec-t{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;margin:22px 0 4px}
+.boards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px}
+@media(min-width:640px){.boards{grid-template-columns:1fr 1fr}.board.wide{grid-column:1/-1}}
+.board{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:16px;transition:transform .12s,box-shadow .12s}
+.board:active{transform:scale(.985)}
+@media(hover:hover){.board:hover{box-shadow:0 2px 4px rgba(16,16,24,.05),0 10px 28px rgba(16,16,24,.08)}}
+.board .bt{display:flex;align-items:center;gap:12px}
+.board .bt b{display:block;font-size:17px;font-weight:900;color:var(--tx)}
+.board .bt small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.board .bt>div{flex:1;min-width:0}
+.board .bi{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.board .go{color:var(--mut)}
+.board .bp{margin-top:14px;padding:14px;border-radius:16px;background:var(--soft)}
+.board .bph{font-size:17px;font-weight:900;line-height:1.35;color:var(--tx)}
+.board .bph.sm{font-size:15px}
+.board .bpo{font-size:13.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+.board .bpl{font-size:11.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
+.board .week{margin:2px 0 0}
+.board .wd.t b{box-shadow:0 0 0 3px var(--soft),0 0 0 5px var(--tx)}
 /* buttons */
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit;color:var(--tx);background:var(--soft);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
@@ -167,38 +185,29 @@ ol.steps li::marker{color:var(--pink);font-weight:900}
 <!-- INÍCIO -->
 <section class="view on" id="v-home">
   <h2 id="ola"></h2>
-  <p class="lead">Seu story de hoje já está pronto.</p>
-
-  <div class="card today">
-    <div class="eyebrow" id="hmStage"></div>
-    <div class="hl" id="hmHead"></div>
-    <p class="obj" id="hmObj"></p>
-    <div class="row" style="position:relative;z-index:1">
-      <button class="btn g" data-go="hoje">Abrir story de hoje</button>
-      <button class="btn lt" id="hmCopy"><svg class="i"><use href="#i-copy"/></svg>Copiar</button>
-    </div>
+  <p class="lead">Escolha um quadro pra abrir.</p>
+  <div class="boards">
+    <button class="board wide" data-go="hoje">
+      <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#f9a03f,#e8336d)"><svg class="i"><use href="#i-story"/></svg></span><div><b>Story de hoje</b><small id="hmStage"></small></div><svg class="i go"><use href="#i-chev"/></svg></div>
+      <div class="bp"><div class="bph" id="hmHead"></div><div class="bpo" id="hmObj"></div></div>
+    </button>
+    <button class="board" data-go="semana">
+      <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#e8336d,#a8359e)"><svg class="i"><use href="#i-cal"/></svg></span><div><b>Semana</b><small>Plano de segunda a domingo</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
+      <div class="bp"><div class="week" id="hmWeek"></div><div class="legend"><span style="--c:var(--c-aq)">Aquecimento</span><span style="--c:var(--c-of)">Oferta</span><span style="--c:var(--c-cx)">Conexão</span></div></div>
+    </button>
+    <button class="board" data-go="ideias">
+      <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#a8359e,#6d48d8)"><svg class="i"><use href="#i-bulb"/></svg></span><div><b>Produtos</b><small>O que vender no direct</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
+      <div class="bp"><div class="bpl">Produto da semana</div><div class="bph sm" id="hmProd"></div><div class="bpl" style="margin-top:10px">Ideia pra hoje</div><div class="bpo" id="hmIdeia"></div></div>
+    </button>
+    <button class="board" data-go="metodo">
+      <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#5a5ae0,#3d8bf0)"><svg class="i"><use href="#i-book"/></svg></span><div><b>Método</b><small>Como a Stella faz o story único</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
+      <div class="bp"><div class="bpo">Headline de 1 linha · copy em que cada frase puxa a próxima · palavra-chave com contexto · funil no direct</div></div>
+    </button>
+    <button class="board" data-go="salvos">
+      <div class="bt"><span class="bi" style="background:linear-gradient(135deg,#2b2b33,#55556a)"><svg class="i"><use href="#i-save"/></svg></span><div><b>Salvos</b><small>Seus stories campeões</small></div><svg class="i go"><use href="#i-chev"/></svg></div>
+      <div class="bp"><div class="bph sm" id="hmSalvos"></div><div class="bpo">Story campeão se reposta.</div></div>
+    </button>
   </div>
-
-  <div class="apps">
-    <button class="app" data-go="hoje"><span class="sq" style="background:linear-gradient(135deg,#f9a03f,#e8336d)"><svg class="i"><use href="#i-story"/></svg></span>Story de hoje</button>
-    <button class="app" data-go="semana"><span class="sq" style="background:linear-gradient(135deg,#e8336d,#a8359e)"><svg class="i"><use href="#i-cal"/></svg></span>Semana</button>
-    <button class="app" data-go="ideias"><span class="sq" style="background:linear-gradient(135deg,#a8359e,#6d48d8)"><svg class="i"><use href="#i-bulb"/></svg></span>Produtos</button>
-    <button class="app" data-go="metodo"><span class="sq" style="background:linear-gradient(135deg,#5a5ae0,#3d8bf0)"><svg class="i"><use href="#i-book"/></svg></span>Método</button>
-    <button class="app" data-go="salvos"><span class="sq" style="background:linear-gradient(135deg,#2b2b33,#55556a)"><svg class="i"><use href="#i-save"/></svg></span>Salvos</button>
-  </div>
-
-  <div class="sec-t">Sua semana</div>
-  <div class="card">
-    <div class="row" style="justify-content:space-between">
-      <div><div class="mut" style="font-size:13px;font-weight:800">Produto da semana</div><div style="font-weight:900;font-size:16px" id="hmProd"></div></div>
-      <button class="btn sm" data-go="semana">Ver plano</button>
-    </div>
-    <div class="week" id="hmWeek"></div>
-    <div class="legend"><span style="--c:var(--c-aq)">Aquecimento</span><span style="--c:var(--c-of)">Oferta</span><span style="--c:var(--c-cx)">Conexão</span></div>
-  </div>
-
-  <div class="sec-t">Ideia de produto pra hoje</div>
-  <div class="card" id="hmIdeia" style="padding-top:4px;padding-bottom:4px"></div>
 </section>
 
 <!-- STORY DE HOJE -->
@@ -584,14 +593,14 @@ function montaHome(){
   const d=hoje(), hr=d.getHours(), p=produtoSemana(d), pl=hojePlano();
   $("#ola").textContent=(hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite")+", Aline";
   $("#hmStage").textContent=pl.etapa; $("#hmHead").textContent=pl.h; $("#hmObj").textContent=pl.obj.split(". ")[0].replace(/\.$/,"")+".";
-  $("#hmProd").textContent=p.nome;
+  $("#hmProd").textContent=p.nome+" · "+p.preco;
   const seg=segundaDe(d); let h="";
   for(let i=0;i<7;i++){const dd=new Date(seg);dd.setDate(seg.getDate()+i);const f=faseDe(dd.getDay());h+=`<div class="wd ${dKey(dd)===dKey(d)?"t":""}">${DC[dd.getDay()]}<b style="background:${ETAPA[f].c}">${dd.getDate()}</b></div>`}
   $("#hmWeek").innerHTML=h;
-  const id=ideiaDoDia(d,p.id);
-  $("#hmIdeia").innerHTML=`<div class="item"><div class="em">${id.em}</div><div style="flex:1"><h4>${esc(id.nome)}</h4><p>${esc(id.preco)} · palavra <span class="kw">${esc(id.kw)}</span><br>Pra quem ${esc(id.dv)}.</p><button class="btn sm" data-sem="${id.id}">Usar como produto da semana</button></div></div>`;
+  const id=ideiaDoDia(d,p.id); $("#hmIdeia").textContent=id.nome+" · "+id.preco;
+  const n=DB.salvos.length, c=DB.salvos.filter(x=>x.campeao).length;
+  $("#hmSalvos").textContent=n?`${n} salvo${n>1?"s":""}${c?` · ${c} campeão${c>1?"ões":""}`:""}`:"Nenhum story salvo ainda";
 }
-$("#hmCopy").onclick=()=>copy(textoDe(hojePlano()));
 
 /* ============ HOJE ============ */
 let CUR=null, headIdx=0;
