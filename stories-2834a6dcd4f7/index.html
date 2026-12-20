@@ -245,7 +245,7 @@ ol.steps li::marker{color:var(--pink);font-weight:900}
     <div class="kwline" id="kwLine"></div></div>
 
   <div class="row" id="hojeEd" style="display:none;margin:4px 0"><span class="tag ed">editado por você</span><button class="btn sm" id="hojeReset">Voltar ao original</button></div>
-  <div class="blk"><div class="bh"><span class="lab"><svg class="i"><use href="#i-spark"/></svg>Headlines com mais emoção</span></div><div class="chips" id="hojeChips" style="padding:8px 16px 14px"></div></div>
+  <div class="blk"><div class="bh"><span class="lab"><svg class="i"><use href="#i-spark"/></svg>Outros ganchos (o texto muda junto)</span></div><div class="chips" id="hojeChips" style="padding:8px 16px 6px"></div><p class="hint" style="padding:0 16px 14px;margin:0">Escreveu um gancho seu do zero? Toque em "Ajustar na IA" pra reescrever o texto combinando com ele.</p></div>
   <div class="actions">
     <button class="btn p" id="copiaTudo"><svg class="i"><use href="#i-copy"/></svg>Copiar tudo</button>
     <button class="btn" id="outra"><svg class="i"><use href="#i-ref"/></svg>Outra versão</button>
@@ -448,103 +448,103 @@ const PRODUTOS = [
   corpos:["Promoção todo dia faz a cliente silenciar o grupo. Eu faço o contrário. Cada dia tem um papel: um dia acorda, outro faz pergunta, outro mostra o produto em uso. A oferta só chega no quinto dia, e quando chega a cliente já está esperando.", "Mesmo produto. Mesmas clientes. Mesmo grupo de WhatsApp. A única coisa que mudou foi a ordem das mensagens: primeiro a enquete, depois o spoiler, depois o desejo e só no fim a oferta."]},
  {id:"sl", tipo:"meu", em:"🔥", nome:"Sequência Lucrativa (stories prontos)", preco:"R$ 27", kw:"STORIES",
   dv:"abre a câmera dos stories e trava", r:"postar stories que vendem em 15 minutos",
-  cta:"Comenta STORIES que eu te mando as sequências",
+  cta:"Comenta \"STORIES\" que eu te mando as sequências",
   medo:"eu abro a câmera e não sai nada", promessa:"mais de 500 sequências de stories prontas pra você trocar pro teu produto e postar em 15 minutos, sem travar e sem inventar nada do zero",
   heads:["Eu não escrevo meus stories, eu copio 🤫", "500 stories prontos e nenhum é de \"bom dia\" ☕"],
   corpos:["Travar na frente da câmera tem um motivo: você tenta inventar tudo do zero. Eu não invento. Tenho mais de 500 sequências que já venderam, troco pro produto da semana e posto em 15 minutos.", "Story de \"bom dia\" e foto do café não vende. Story que vende tem ordem: pergunta, problema, solução, prova e convite. Cada tela puxa a próxima, e no final a pessoa já sabe como comprar."]},
  {id:"pv", tipo:"meu", em:"🛍️", nome:"Perfil Vendedor", preco:"R$ 49,90", kw:"PERFIL",
   dv:"vê gente entrando no perfil e saindo sem comprar", r:"ter um perfil que vende sozinho",
-  cta:"Comenta PERFIL que eu te mostro os 5 ajustes",
+  cta:"Comenta \"PERFIL\" que eu te mostro os 5 ajustes",
   medo:"o povo entra no meu perfil e sai sem comprar", promessa:"5 ajustes no teu perfil pra quem entrar entender na hora o que você vende e como compra, sem precisar de mais seguidor",
   heads:["Teu perfil não precisa de mais post 🙅‍♀️", "R$ 10 mil em vendas com 500 seguidores 🤯"],
   corpos:["Antes de postar mais, olha o que a cliente vê quando entra. Se o nome não diz o que você vende e a bio não diz como comprar, ela sai em 3 segundos. Nome, bio, link, destaques e fixados. Arrumando isso, até perfil pequeno começa a receber \"como compra?\".", "Ela vende semijoias e tem um perfil pequeno. Mas quem entra entende na hora o que ela vende, quanto custa e como comprar. Perfil pequeno e arrumado vende mais que perfil grande e bagunçado."]},
  {id:"seg", tipo:"meu", em:"📈", nome:"Desafio Seguidores Todo Dia", preco:"R$ 67", kw:"SEGUIR",
   dv:"acha que não vende porque tem poucos seguidores", r:"atrair seguidor que compra",
-  cta:"Comenta SEGUIR que eu te mostro como",
+  cta:"Comenta \"SEGUIR\" que eu te mostro como",
   medo:"com tão pouco seguidor, quem vai comprar?", promessa:"um jeito de postar que atrai seguidor que compra, em poucos minutos por dia, sem dancinha e sem ficar refém do algoritmo",
   heads:["500 seguidores e R$ 10 mil em vendas 🤯", "Eu não quero mais seguidor, eu quero cliente 🙅‍♀️"],
   corpos:["Ela não tinha audiência grande. Tinha a audiência certa. Cada post atraía quem compra semijoia, não quem só curte. Por isso pouco seguidor virou muita venda.", "Seguidor não paga boleto. Já vi muito perfil grande sem venda nenhuma. O que eu ensino é postar pra atrair quem compra, em poucos minutos por dia. Menos curioso, mais gente perguntando o preço."]},
  {id:"cal", tipo:"meu", em:"🗓️", nome:"Calendário de Vendas", preco:"[preço]", kw:"DATAS",
-  dv:"lembra das datas que vendem faltando 3 dias", r:"saber o que vender em cada mês",
-  cta:"Comenta DATAS que eu te mando o calendário",
+  dv:"lembra das datas que vendem em cima da hora", r:"saber o que vender em cada mês",
+  cta:"Comenta \"DATAS\" que eu te mando o calendário",
   medo:"a data chega e eu não preparei nada", promessa:"todas as datas que vendem no ano, com o produto e a campanha de cada uma, pra você nunca mais vender no susto",
   heads:["Eu já sei o que vou vender em março de 2027 📅", "Desconto no dia da Black não é Black, é desespero 😬"],
   corpos:["E em abril, em maio e no Natal. Cada data que vende já tem produto e campanha definidos. Quando o mês chega, eu não corro, eu só sigo o plano. Sem desconto de desespero.", "Quem lembra da data em cima da hora só tem uma saída: baixar o preço. Quem planeja antes vende pelo preço certo. Por isso o meu ano inteiro já tem data, produto e campanha marcados."]},
  {id:"preco", tipo:"novo", em:"🧮", nome:"Planilha do Preço Certo", preco:"R$ 19,90", kw:"PREÇO",
   dv:"vende bem e não sobra dinheiro no fim do mês", r:"ver lucro de verdade em cada venda",
-  cta:"Comenta PREÇO que eu te mando a planilha",
+  cta:"Comenta \"PREÇO\" que eu te mando a planilha",
   medo:"vendo tanto e não sobra nada?", promessa:"uma planilha simples que mostra em 2 minutos o preço certo, com embalagem, maquininha, frete e o teu tempo na conta",
   heads:["Vender todo dia e faltar dinheiro tem nome 😬", "Preço baixo demais espanta cliente 🤯"],
   corpos:["Chama preço errado. Embalagem, taxa da maquininha, frete e o teu tempo ficam fora da conta, e o lucro some calado. Quando tudo entra no preço, a mesma venda passa a sobrar.", "Parece contraditório, mas é real. Preço baixo demais passa a ideia de produto fraco e ainda come o teu lucro. Quando o preço tem a conta certa por trás, você fala dele com segurança, e a cliente sente essa segurança."]},
  {id:"enq", tipo:"novo", em:"📊", nome:"50 Enquetes que Vendem", preco:"R$ 9,90", kw:"ENQUETE",
   dv:"faz enquete e ninguém compra", r:"abrir conversa de venda todo dia",
-  cta:"Comenta ENQUETE que eu te mando as 50",
+  cta:"Comenta \"ENQUETE\" que eu te mando as 50",
   medo:"faço enquete e ninguém compra", promessa:"50 enquetes prontas que fazem a cliente se imaginar usando o teu produto e abrem conversa no direct",
   heads:["Pare de perguntar \"qual cor vocês preferem\" 🙅‍♀️", "Pra vender biquíni, eu não pergunto do biquíni 👙"],
   corpos:["Essa enquete dá voto, mas não dá venda. A que vende é outra: é a pergunta que faz a cliente se imaginar usando o produto. Quem vota, eu chamo no direct, e a conversa já começa perto do Pix.", "Eu pergunto \"quem vai pra praia nas férias?\". Quem responde sim já está pensando no que vai usar. Aí eu chamo no direct, e o biquíni vende sozinho."]},
  {id:"caro", tipo:"novo", em:"💬", nome:"Respostas Prontas pro \"Tá Caro\"", preco:"R$ 14,90", kw:"CARO",
   dv:"dá desconto quando a cliente diz que tá caro", r:"fechar a venda sem baixar o preço",
-  cta:"Comenta CARO que eu te mando as respostas",
+  cta:"Comenta \"CARO\" que eu te mando as respostas",
   medo:"e quando ela disser que tá caro?", promessa:"uma resposta pronta pra cada tipo de \"tá caro\", pra você fechar a venda sem tirar um real do preço",
   heads:["Quando dizem \"tá caro\", eu não dou desconto 🤐", "\"Tá caro\" é a melhor coisa que a cliente pode te falar 😳"],
   corpos:["Porque \"tá caro\" quase nunca é sobre dinheiro. É a cliente dizendo que ainda não entendeu o valor. Com a resposta certa, a conversa vira e a venda fecha sem tirar um real do preço.", "Sério. Quem não quer comprar some e não fala nada. Quem diz \"tá caro\" está interessada, só precisa de um motivo. E pra cada tipo de \"tá caro\" existe uma resposta que fecha."]},
  {id:"bio", tipo:"novo", em:"✍️", nome:"Bio que Vende (20 modelos)", preco:"R$ 9,90", kw:"BIO",
   dv:"tem uma bio bonita que não vende", r:"fazer as pessoas clicarem no link",
-  cta:"Comenta BIO que eu te mando os 20 modelos",
+  cta:"Comenta \"BIO\" que eu te mando os 20 modelos",
   medo:"ninguém clica no meu link", promessa:"20 modelos de bio por nicho pra você trocar em 5 minutos e deixar claro o que vende, pra quem e como comprar",
   heads:["Tira a frase bonita da tua bio 🙅‍♀️", "Nunca use \"link na bio\" como chamada 😬"],
   corpos:["Frase motivacional na bio não vende. A cliente entra e não entende o que você vende. Troca por 3 linhas: o que você vende, pra quem e o que fazer agora. Em 5 minutos o link começa a receber clique.", "Ninguém sai do post pra procurar link. A cliente quer o caminho mais curto. Bio clara, link com destino certo e chamada pra comentar ou entrar no grupo. É assim que o clique vira pedido."]},
  {id:"camp", tipo:"novo", em:"🎯", nome:"Roteiro de Campanha de 7 Dias", preco:"R$ 27", kw:"CAMPANHA",
   dv:"posta oferta do nada e torce pra alguém comprar", r:"vender com plano toda semana",
-  cta:"Comenta CAMPANHA que eu te mostro o roteiro",
+  cta:"Comenta \"CAMPANHA\" que eu te mostro o roteiro",
   medo:"eu posto todo dia e não vendo", promessa:"o roteiro de 7 dias, story por story, pra vender toda semana sem lançamento e sem desespero",
   heads:["Pare de postar todo dia 😬", "Trabalhava CLT e vendia toda semana em dois perfis 🤯"],
   corpos:["Postar todo dia sem plano cansa e não vende. O que vende é campanha: 3 dias aquecendo, 2 vendendo e 2 de conexão, com um produto por semana. A cliente já espera a oferta chegar.", "Sem tempo pra ficar no celular o dia inteiro. O que fez funcionar foi campanha: um produto por semana, roteiro pronto do primeiro ao último story e o grupo fazendo a venda."]},
  {id:"leg", tipo:"novo", em:"💸", nome:"30 Textos de Oferta pro Grupo", preco:"R$ 12,90", kw:"OFERTA",
   dv:"escreve \"promoção, chama no privado\" e ninguém chama", r:"fazer a mesma oferta vender mais",
-  cta:"Comenta OFERTA que eu te mando os 30 textos",
+  cta:"Comenta \"OFERTA\" que eu te mando os 30 textos",
   medo:"mando promoção e ninguém chama no privado", promessa:"30 textos de oferta prontos pro teu grupo, que dizem pra quem é, o que resolve e até quando vale",
   heads:["\"Promoção, chama no privado\" espanta cliente 😬", "Teu produto não está caro, teu texto está fraco 😬"],
   corpos:["Ninguém chama no privado de uma oferta que não explica nada. A oferta que vende diz pra quem é, o que resolve e até quando vale. Mesmo produto, mesmo preço, e o grupo começa a pedir.", "Antes de baixar o preço, troca o texto. Pra quem é, o que resolve, por que agora e até quando. É isso que faz a cliente parar de só olhar e começar a pedir."]},
  {id:"foto", tipo:"novo", em:"📸", nome:"Checklist da Foto que Vende", preco:"R$ 9,90", kw:"FOTO",
   dv:"tem produto lindo que na foto parece de bazar", r:"fazer foto que vende só com o celular",
-  cta:"Comenta FOTO que eu te mando o checklist",
+  cta:"Comenta \"FOTO\" que eu te mando o checklist",
   medo:"meu produto é lindo, mas na foto fica feio", promessa:"um checklist pra fazer foto que vende só com o celular e a luz da janela",
   heads:["Câmera cara não vende produto 📸", "Teu produto é lindo, tua foto não 😬"],
   corpos:["Luz da janela, fundo limpo e o ângulo certo vendem. Com o celular que você já tem, o produto para de parecer de bazar e começa a vender antes de você falar o preço.", "E a cliente compra pela foto. Não precisa de estúdio nem de fotógrafo. Três ajustes no celular mudam tudo: luz, fundo e ângulo."]},
  {id:"volta", tipo:"novo", em:"🔁", nome:"Mensagens de Pós-venda que Fazem Recomprar", preco:"R$ 14,90", kw:"VOLTA",
   dv:"vende uma vez e nunca mais vê a cliente", r:"fazer a cliente comprar de novo",
-  cta:"Comenta VOLTA que eu te mando as 3 mensagens",
+  cta:"Comenta \"VOLTA\" que eu te mando as 3 mensagens",
   medo:"ela comprou uma vez e sumiu", promessa:"3 mensagens prontas de pós-venda que fazem a cliente voltar a comprar, sem gastar com anúncio",
   heads:["Pare de correr atrás de cliente nova 🏃‍♀️", "A cliente mais fácil de vender já comprou de você 💛"],
   corpos:["Quem mais compra de você é quem já comprou. Ela já confia. Três mensagens depois da venda, uma de cuidado, uma pedindo opinião e uma de novidade, e ela volta sem você gastar com anúncio.", "E quase ninguém volta nela. Uma mensagem de cuidado, outra pedindo opinião, outra com novidade. Simples assim, e a recompra acontece."]},
  {id:"loja", tipo:"novo", em:"🗂️", nome:"Catálogo do WhatsApp que Vende", preco:"R$ 14,90", kw:"LOJA",
   dv:"responde preço, tamanho e cor o dia inteiro", r:"ganhar horas no dia e vender mais",
-  cta:"Comenta LOJA que eu te mostro como montar",
+  cta:"Comenta \"LOJA\" que eu te mostro como montar",
   medo:"passo o dia respondendo preço por preço", promessa:"o passo a passo pra montar o catálogo do WhatsApp Business e a cliente chegar escolhendo",
   heads:["Não responda preço por preço no WhatsApp 🙅‍♀️", "Teu WhatsApp pode virar uma lojinha 🗂️"],
   corpos:["Cada \"qual o preço?\" respondido um por um é tempo perdido e venda esfriando. Um catálogo bem montado responde por você: preço, tamanho, cor e pronta entrega. Você manda o link e a cliente chega escolhendo.", "Sem site e sem mensalidade. O catálogo do WhatsApp Business já faz isso, quando está montado do jeito certo. A cliente vê tudo, escolhe e só te chama pra pagar."]},
  {id:"um", tipo:"novo", em:"⚡", nome:"1 Story que Vende (modelos prontos)", preco:"R$ 17", kw:"STORY",
   dv:"faz 15 stories por dia e não vende", r:"vender com 1 story só",
-  cta:"Comenta STORY que eu te mostro exatamente como eu faço",
+  cta:"Comenta \"STORY\" que eu te mostro exatamente como eu faço",
   medo:"não tenho tempo nem coragem de gravar story", promessa:"modelos prontos de story único: uma foto, uma frase que faz parar e uma palavra pra comentar, em menos de 10 minutos",
   heads:["1 story vende mais que 15 😳", "Esse story aqui não tem vídeo nenhum 👀"],
   corpos:["Story de novelinha toma a tarde e cansa quem assiste. Um story só, com uma frase que faz parar, um texto curto e uma palavra pra comentar, leva 10 minutos e enche o direct.", "Só uma foto e um texto. E é assim que eu vendo nos stories: sem gravar, sem aparecer falando, sem novelinha. A pessoa lê, comenta a palavra e recebe o link no direct."]},
  {id:"d27", tipo:"novo", em:"📅", nome:"Datas que Vendem em 2027 (por nicho)", preco:"R$ 9,90", kw:"2027",
   dv:"vê a data comercial chegar sem nada pronto", r:"chegar em cada data com a campanha pronta",
-  cta:"Comenta 2027 que eu te mando a lista",
+  cta:"Comenta \"2027\" que eu te mando a lista",
   medo:"vou começar 2027 sem saber o que vender", promessa:"todas as datas que vendem em 2027 no teu nicho, com uma ideia de campanha pra cada uma",
   heads:["Tem data que vende em janeiro e você nem lembra 📅", "Eu já sei o que vender no Dia das Mães de 2027 🤫"],
   corpos:["Volta às aulas, liquidação, cliente com dinheiro do 13º ainda na mão. Cada mês de 2027 tem datas assim pro teu nicho. Separei todas, com uma ideia de campanha pra cada.", "E no Dia da Mulher, na Páscoa e no Natal. Quando a data chega com plano, você vende pelo preço certo. Quando chega de surpresa, vira desconto de desespero."]},
  {id:"sexta", tipo:"novo", em:"🎉", nome:"Sexta da Oferta Relâmpago (modelo)", preco:"R$ 9,90", kw:"SEXTA",
   dv:"vê o grupo virar deserto na sexta", r:"vender num dia o que vendia na semana",
-  cta:"Comenta SEXTA que eu te mostro como eu faço",
+  cta:"Comenta \"SEXTA\" que eu te mostro como eu faço",
   medo:"sexta meu grupo vira um deserto", promessa:"o modelo pronto de oferta relâmpago de sexta, pra cliente entrar no grupo só pra não perder",
   heads:["Minhas clientes esperam a sexta chegar 🎉", "O dia da semana que faz a cliente entrar no grupo 🎉"],
   corpos:["Toda sexta tem um produto com preço especial e prazo de poucas horas. A cliente aprende que sexta tem coisa boa e entra no grupo pra não perder. É venda marcada no calendário.", "Um dia fixo de oferta relâmpago. Um produto, preço especial e poucas horas. Quem perde uma vez não perde a próxima."]},
  {id:"dm", tipo:"novo", em:"✉️", nome:"Atendimento no Direct que Fecha", preco:"R$ 19,90", kw:"DIRECT",
   dv:"passa o preço no direct e a cliente some", r:"transformar conversa no direct em Pix",
-  cta:"Comenta DIRECT que eu te mando o roteiro",
+  cta:"Comenta \"DIRECT\" que eu te mando o roteiro",
   medo:"ela pergunta o preço e some", promessa:"o roteiro de direct com 2 perguntas antes do preço, pra conversa terminar em Pix e não em \"vou pensar\"",
   heads:["Não mande o preço de primeira 🤐", "A cliente sumiu porque você foi rápida demais 😬"],
   corpos:["Preço solto no direct assusta e a cliente some. Antes do valor, duas perguntas: pra quem é e pra quando precisa. A cliente se sente atendida, entende o valor e a conversa termina em Pix.", "Respondeu o preço na hora e acabou a conversa. Quem vende no direct conduz: pergunta, escuta e só depois fala o valor. É assim que \"vou pensar\" vira Pix."]}
@@ -1024,22 +1024,28 @@ function montaHoje(){
   $("#kwLine").innerHTML=CUR.k?`Palavra-chave: <span class="kw">${esc(CUR.k)}</span>, pinte de outra cor`:"";
   $("#dmCard").style.display=CUR.dm?"":"none"; $("#dmTxt").textContent=CUR.dm;
   $("#hojeEd").style.display=CUR.editado?"":"none";
-  $("#hojeChips").innerHTML=sugestoes(CUR.f==="cx"?null:CUR.prod,CUR.h,CUR.f,hoje().getDay()).map(h=>`<button class="chip" data-hchip="${esc(h)}">${esc(h)}</button>`).join("");
+  $("#hojeChips").innerHTML=chipsHTML("hoje",paresDe({d:hoje(),p:CUR.prod,f:CUR.f}),CUR.h);
   headIdx=0; requestAnimationFrame(()=>$$("#v-hoje textarea").forEach(autosize));
 }
 $$("#v-hoje textarea").forEach(t=>t.addEventListener("input",()=>{autosize(t);clearTimeout(t._s);t._s=setTimeout(salvaHoje,500)}));
 function salvaHoje(){const d=hoje();DB.edits["d:"+dKey(d)]={prod:produtoSemana(d).id,img:$("#eImg").value.trim(),h:$("#eHead").value.trim(),b:$("#eBody").value.trim(),c:$("#eCta").value.trim(),k:CUR.k};save();$("#hojeEd").style.display=""}
 function textoAtual(){const h=$("#eHead").value.trim(),b=$("#eBody").value.trim(),c=$("#eCta").value.trim();return CUR&&CUR.fig?[h,"Figurinha: "+c].join("\n\n"):[h,b,c+(CUR&&CUR.k?" 👇":"")].filter(Boolean).join("\n\n")}
 $("#trocaHead").onclick=()=>{
-  let hs=CUR.f==="cx"?CONEXAO.map(c=>c[1]):CUR.f==="aq"?AQUECE[hoje().getDay()-1].map(f=>f(CUR.prod).h):headsDe(CUR.prod);
-  headIdx=(headIdx+1)%hs.length; if(hs[headIdx]===$("#eHead").value)headIdx=(headIdx+1)%hs.length;
-  $("#eHead").value=hs[headIdx]; autosize($("#eHead"));
+  const L=PARES.hoje||paresDe({d:hoje(),p:CUR.prod,f:CUR.f}); if(!L.length)return;
+  headIdx=(headIdx+1)%L.length; if(L[headIdx].h===$("#eHead").value)headIdx=(headIdx+1)%L.length;
+  aplicaHoje(L[headIdx]);
 };
+function aplicaHoje(x){
+  $("#eHead").value=x.h; if(x.b!==undefined&&!CUR.fig)$("#eBody").value=x.b; if(x.c)$("#eCta").value=x.c; if(x.img)$("#eImg").value=x.img;
+  if(x.k){CUR.k=x.k;$("#kwLine").innerHTML=`Palavra-chave: <span class="kw">${esc(x.k)}</span>, pinte de outra cor`}
+  $$("#v-hoje textarea").forEach(autosize); salvaHoje();
+  $("#hojeChips").innerHTML=chipsHTML("hoje",PARES.hoje,x.h); toast("Gancho e texto trocados");
+}
 $$("[data-copy]").forEach(b=>b.onclick=()=>copy($("#"+b.dataset.copy).value));
 $("#copiaTudo").onclick=()=>copy(textoAtual());
 $("#copiaDm").onclick=()=>copy($("#dmTxt").textContent);
 $("#outra").onclick=()=>{const k=dKey(hoje());delete DB.edits["d:"+k];DB.var[k]=(DB.var[k]||0)+1;save();montaHoje();toast("Nova versão")};
-$("#copiaIA").onclick=()=>copy(`Ajusta esse story pra converter 20x mais.\nRegras:\n- Headline de 1 linha com emoji: desejo, problema específico ou frase de impacto, que faça a pessoa parar.\n- Texto curto em que a primeira frase existe pra pessoa ler a segunda, a segunda pra ler a terceira (a pessoa tem que pensar "opa, como assim?" a cada linha).\n- Use números e coisas concretas e tire o peso ("sem lançamento, sem gravar vídeo").\n- Linguagem simples, de quem conversa com uma empreendedora de negócio pequeno. Sem as palavras "transformar", "jornada" e "publicar".\n- Terminar com "Pra [benefício], comenta ${CUR.k||"[PALAVRA]"}" ou "Comenta ${CUR.k||"[PALAVRA]"} que eu te mostro exatamente como eu faço".\nMe dê 3 versões.\n\nStory:\n${textoAtual()}`);
+$("#copiaIA").onclick=()=>copy(`Ajusta esse story pra converter 20x mais. Mantém o gancho (headline) e reescreve o texto pra combinar com ele.\nRegras:\n- Headline de 1 linha com emoji: desejo, problema específico ou frase de impacto, que faça a pessoa parar.\n- Texto curto em que a primeira frase existe pra pessoa ler a segunda, a segunda pra ler a terceira (a pessoa tem que pensar "opa, como assim?" a cada linha).\n- Use números e coisas concretas e tire o peso ("sem lançamento, sem gravar vídeo").\n- Linguagem simples, de quem conversa com uma empreendedora de negócio pequeno. Sem as palavras "transformar", "jornada" e "publicar".\n- Terminar com "Pra [benefício], comenta ${CUR.k||"[PALAVRA]"}" ou "Comenta ${CUR.k||"[PALAVRA]"} que eu te mostro exatamente como eu faço".\nMe dê 3 versões.\n\nStory:\n${textoAtual()}`);
 $("#salvar").onclick=()=>{DB.salvos.unshift({data:new Date().toLocaleDateString("pt-BR"),prod:CUR.f==="cx"?"Conexão":CUR.prod.nome,h:$("#eHead").value.trim(),b:$("#eBody").value.trim(),c:$("#eCta").value.trim(),k:CUR.k,fig:!!CUR.fig});save();toast("Salvo")};
 
 /* ============ SEMANA ============ */
@@ -1117,13 +1123,27 @@ $("#lGerar").onclick=()=>{
 
 /* ============ EDITAR ============ */
 const EMO_HEADS=["Pare de postar todo dia 😬", "Não mande o preço de primeira 🤐", "Pare de mandar promoção no grupo 🤐", "\"Tá caro\" é a melhor coisa que a cliente pode te falar 😳", "Eu vendia moto seminova antes de ensinar Instagram 🏍️", "Eu baixei o preço de um produto de R$ 67 pra R$ 27 😬", "Pano de prato: de R$ 176 pra R$ 1.813 😳", "R$ 3.500 em 7 dias vendendo pra quem tem cavalo 🐴", "R$ 10 mil em vendas com 500 seguidores 🤯", "Trabalhava CLT e vendia toda semana em dois perfis 😳", "Vendi 10 vagas de R$ 697 em outubro 💸", "Ninguém compra emagrecimento 🤯", "Que lindo, é o que todo mundo comenta mas ninguém compra? 😅", "Motivação de empreendedora adulta é vendas e Pix 💸"];
-function sugestoes(p,atual,f,w){let L=[];if(p&&f==="aq"&&w>=1&&w<=3){L=AQUECE[w-1].map(fn=>fn(p).h)}else if(p&&f!=="cx"){L=headsDe(p).concat(RELH(p))}L=L.concat(EMO_HEADS);return [...new Set(L)].filter(x=>x&&x!==atual).slice(0,12)}
+function paresDe(o){ // o: {d,p,f,livre}
+  let L=[];
+  if(o.livre){L=livresTodos().map(x=>({h:x.h,b:paragrafo(x.b),c:x.c,k:x.k,img:x.img}))}
+  else if(o.f==="cx"){L=CONEXAO.map(x=>({h:x[1],img:x[0]+"."}))}
+  else if(o.f==="aq"){const w=o.d.getDay();const og=planoOriginal(o.d,o.p);L=[{h:og.h,b:og.b,c:og.c,k:og.k,img:og.img}].concat(AQUECE[w-1].map(fn=>{const r=fn(o.p);return {h:r.h,b:paragrafo(r.b),c:r.c,k:r.k}}))}
+  else if(o.f==="of"){const og=planoOriginal(o.d,o.p),r=relDe(o.p),p=o.p;
+    L=[{h:og.h,b:og.b,c:og.c,k:og.k,img:og.img},{h:r.h,b:paragrafo(r.b),c:r.c,k:p.kw}];
+    const cs=corposDe(p),hs=p.heads&&p.heads.length?p.heads:[];
+    hs.forEach((h,i)=>{if(cs[i])L.push({h,b:paragrafo(cs[i]),c:p.cta,k:p.kw})});
+    ["No ar!!! 🔥","Abriu!!! 🎉"].forEach(h=>{if(o.d.getDay()===4)L.push({h,b:og.b,c:og.c,k:og.k})});
+  }
+  const seen=new Set();return L.filter(x=>x.h&&!seen.has(x.h)&&seen.add(x.h));
+}
+const PARES={};
+function chipsHTML(id,pares,atual){PARES[id]=pares;return pares.map((x,i)=>x.h===atual?"":`<button class="chip" data-par="${id}:${i}">${esc(x.h)}</button>`).join("")}
 function RELH(p){return REL[p.id]?[REL[p.id].h]:[]}
 function formEdit(o,key,p){
   return `<div class="edf" data-key="${esc(key)}">
   <label class="f">Ideia de imagem</label><textarea class="ein" data-f="img" rows="2">${esc(o.img||"")}</textarea>
   <label class="f">Headline</label><textarea class="ein big" data-f="h" rows="2">${esc(o.h||"")}</textarea>
-  <div class="chips">${sugestoes(p,o.h,o.f,o.w).map(h=>`<button class="chip" data-chip="${esc(h)}">${esc(h)}</button>`).join("")}</div>
+  <p class="hint" style="margin:8px 0 0">Toque num gancho: o texto e a chamada mudam junto.</p><div class="chips">${chipsHTML("ed",o.livre?paresDe({livre:true}):paresDe({d:o.d,p,f:o.f}),o.h)}</div>
   ${o.fig?"":`<label class="f">Texto</label><textarea class="ein" data-f="b" rows="5">${esc(o.b||"")}</textarea>`}
   <label class="f">${o.fig?"Figurinha":"Chamada final"}</label><textarea class="ein" data-f="c" rows="2">${esc(o.c||"")}</textarea>
   ${o.fig?"":`<label class="f">Palavra-chave</label><input type="text" class="ein" data-f="k" value="${esc(o.k||"")}" maxlength="20">`}
@@ -1145,11 +1165,14 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button"); if(!t)return;
   if(t.dataset.go)go(t.dataset.go);
   if(t.dataset.sem){DB.semanas[wKey(hoje())]=t.dataset.sem;save();toast("Produto da semana trocado");if($("#v-home").classList.contains("on"))montaHome();else montaIdeias()}
-  if(t.dataset.hchip){$("#eHead").value=t.dataset.hchip;autosize($("#eHead"));salvaHoje()}
+  if(t.dataset.par){const [g,i]=t.dataset.par.split(":"),x=PARES[g][+i];
+    if(g==="hoje")aplicaHoje(x);
+    else{const f=t.closest(".edf");const set=(k,v)=>{const e=f.querySelector(`[data-f="${k}"]`);if(e&&v!==undefined){e.value=v;if(e.tagName==="TEXTAREA")autosize(e)}};
+      set("h",x.h);set("b",x.b);set("c",x.c);set("k",x.k);set("img",x.img);
+      f.querySelector(".chips").innerHTML=chipsHTML("ed",PARES.ed,x.h);toast("Gancho e texto trocados")}}
   if(t.id==="hojeReset"){delete DB.edits["d:"+dKey(hoje())];save();montaHoje();toast("Voltou ao original")}
-  if(t.dataset.chip){const f=t.closest(".edf");const h=f.querySelector('[data-f="h"]');h.value=t.dataset.chip;autosize(h)}
-  if(t.dataset.edday){const k=t.dataset.edday,dd=new Date(k+"T12:00:00"),p=produtoNaData(k),o=planoDia(dd,p,k===dKey(hoje())?(DB.var[k]||0):0);o.w=dd.getDay();abrirEdicao(t.closest(".body"),o,"d:"+k,p)}
-  if(t.dataset.edliv){const x=livItem(t.dataset.edliv);abrirEdicao(t.closest(".card"),Object.assign({},x,{b:paragrafo(x.b)}),"l:"+(x.orig||x.h),null)}
+  if(t.dataset.edday){const k=t.dataset.edday,dd=new Date(k+"T12:00:00"),p=produtoNaData(k),o=planoDia(dd,p,k===dKey(hoje())?(DB.var[k]||0):0);o.w=dd.getDay();o.d=dd;abrirEdicao(t.closest(".body"),o,"d:"+k,p)}
+  if(t.dataset.edliv){const x=livItem(t.dataset.edliv);abrirEdicao(t.closest(".card"),Object.assign({},x,{b:paragrafo(x.b),livre:true}),"l:"+(x.orig||x.h),null)}
   if(t.dataset.edcancel){const c=t.closest(".edf").parentElement;c.innerHTML=c._html}
   if(t.dataset.edsave||t.dataset.edreset){const f=t.closest(".edf"),key=f.dataset.key;
     if(t.dataset.edreset){delete DB.edits[key]}
