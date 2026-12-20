@@ -4,219 +4,265 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Stories que Vendem</title>
-<meta name="theme-color" content="#fbf9fb">
+<title>Stories Lucrativos</title>
+<meta name="theme-color" content="#f6f6f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Stories">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-title" content="Stories Lucrativos">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
 :root{
-  --g:linear-gradient(45deg,#feda75 0%,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5 100%);
-  --gs:linear-gradient(135deg,#fff4ec 0%,#fdeef5 45%,#f3efff 100%);
-  --pink:#d62976; --orange:#fa7e1e; --purple:#962fbf; --blue:#4f5bd5;
-  --bg:#fbf9fb; --card:#ffffff; --card2:#f4f1f6; --line:#efe9f1; --tx:#2b2233; --mut:#8b8193;
-  --sh:0 6px 24px rgba(150,47,191,.08),0 1px 3px rgba(0,0,0,.04);
+  --g:linear-gradient(135deg,#f9a03f 0%,#e8336d 50%,#8a3ab9 100%);
+  --pink:#e8336d; --orange:#f08a24; --purple:#8a3ab9;
+  --bg:#f6f6f8; --card:#fff; --line:#ebebef; --tx:#1d1d1f; --mut:#6e6e73; --soft:#f2f2f5;
+  --sh:0 1px 2px rgba(16,16,24,.04),0 4px 16px rgba(16,16,24,.05);
+  --c-aq:#f08a24; --c-of:#e8336d; --c-cx:#7b5cd6;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;font-weight:500}
-body{padding-bottom:calc(92px + env(safe-area-inset-bottom));background:radial-gradient(900px 420px at 100% -10%,#fde9f2 0%,rgba(253,233,242,0) 60%),radial-gradient(700px 380px at -10% 0%,#fff1e4 0%,rgba(255,241,228,0) 60%),var(--bg);background-attachment:fixed}
-.wrap{max-width:980px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:20;background:rgba(251,249,251,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:env(safe-area-inset-top)}
-.hd{display:flex;align-items:center;gap:12px;padding:14px 0 12px}
-.ring{width:46px;height:46px;border-radius:50%;background:var(--g);padding:3px;flex:none}
-.ring>div{width:100%;height:100%;border-radius:50%;background:#fff;padding:3px;display:flex;align-items:center;justify-content:center;font-size:18px}
-.ring>div span{width:100%;height:100%;border-radius:50%;background:var(--gs);display:flex;align-items:center;justify-content:center}
-.hd h1{font-size:20px;margin:0;font-weight:900;letter-spacing:-.2px}
-.hd small{color:var(--mut);display:block;font-size:13px;font-weight:600}
-.gtext{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -4px 24px rgba(150,47,191,.07);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
-nav.tabs button{flex:1;background:none;border:0;color:var(--mut);font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;cursor:pointer;font-family:inherit;font-weight:700}
-nav.tabs button .ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;padding:2.5px;transition:.2s}
-nav.tabs button.on{color:var(--tx);font-weight:800}
-nav.tabs button.on .ic{background:var(--g);transform:translateY(-2px)}
-nav.tabs button .ic i{font-style:normal;width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center}
-nav.tabs button.on .ic i{background:#fff}
-@media(min-width:900px){nav.tabs{max-width:560px;margin:0 auto;bottom:16px;border-radius:26px}}
-section.tab{display:none;padding:14px 0 10px;animation:fade .25s ease}
-section.tab.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h2{font-size:25px;margin:6px 0 4px;line-height:1.2;font-weight:900;letter-spacing:-.3px}
-h3{font-size:17px;margin:0 0 8px;font-weight:800}
-b,strong{font-weight:800}
-p.mut,.mut{color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
-.gb{position:relative;border-color:transparent}
-.gb::before{content:"";position:absolute;inset:0;border-radius:24px;padding:2px;background:var(--g);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.85}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--card2);color:var(--tx)}
-.pill.g{background:var(--g);color:#fff}
-.pill.o{background:#fff1e6;color:#d9620a}
-.pill.p{background:#fde8f2;color:#c2185b}
-.pill.b{background:#eef0ff;color:#4450c4}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;font-weight:600}
+body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:20;background:rgba(246,246,248,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding-top:env(safe-area-inset-top);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-color:var(--line)}
+.hd{display:flex;align-items:center;gap:12px;height:62px}
+.logo{width:38px;height:38px;border-radius:50%;background:var(--g);padding:2.5px;flex:none}
+.logo span{display:flex;width:100%;height:100%;border-radius:50%;background:#fff;align-items:center;justify-content:center}
+.logo span i{width:60%;height:60%;border-radius:50%;background:var(--g);display:block}
+.back{display:none;width:38px;height:38px;border-radius:12px;border:0;background:var(--card);box-shadow:var(--sh);align-items:center;justify-content:center;cursor:pointer;color:var(--tx);flex:none}
+body.inner .back{display:flex} body.inner .logo{display:none}
+.hd h1{font-size:18px;margin:0;font-weight:900;letter-spacing:-.2px;line-height:1.2}
+.hd small{display:block;color:var(--mut);font-size:12.5px;font-weight:700}
+.view{display:none;padding:10px 0 20px;animation:fade .22s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{font-size:26px;font-weight:900;letter-spacing:-.4px;margin:6px 0 2px;line-height:1.2}
+h3{font-size:16px;font-weight:800;margin:0 0 8px}
+.mut{color:var(--mut)}
+.lead{color:var(--mut);margin:2px 0 14px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:var(--sh)}
+.gb{border-color:transparent;box-shadow:0 0 0 1.5px rgba(232,51,109,.35),var(--sh)}
+/* home */
+.today{position:relative;overflow:hidden;border:0;padding:20px;color:#fff;background:linear-gradient(135deg,#2a1f3d 0%,#3b2250 55%,#5a2350 100%);box-shadow:0 10px 30px rgba(59,34,80,.25)}
+.today::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--g);opacity:.35;filter:blur(30px)}
+.today .eyebrow{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;opacity:.75}
+.today .hl{font-size:20px;font-weight:900;line-height:1.3;margin:8px 0 10px;position:relative;z-index:1}
+.today .obj{font-size:14px;opacity:.85;margin:0 0 16px;position:relative;z-index:1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 4px}
+.wd{text-align:center;font-size:11.5px;font-weight:800;color:var(--mut)}
+.wd b{display:flex;margin:6px auto 0;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.wd.t{color:var(--tx)} .wd.t b{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--tx)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin:22px 0 8px}
+@media(min-width:560px){.apps{grid-template-columns:repeat(5,1fr)}}
+.app{background:none;border:0;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--tx);font-size:13px;font-weight:800;padding:0}
+.app .sq{width:66px;height:66px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 18px rgba(16,16,24,.12);transition:transform .15s}
+.app .sq svg.i{width:30px;height:30px;stroke-width:1.9}
+.app:active .sq{transform:scale(.93)}
+.sec-t{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;margin:22px 0 4px}
+/* buttons */
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{appearance:none;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit;color:var(--tx);background:var(--card2);display:inline-flex;align-items:center;gap:7px;transition:transform .15s,box-shadow .15s}
-.btn.g{background:var(--g);color:#fff;box-shadow:0 6px 18px rgba(214,41,118,.28)}
-.btn.w{background:#fff;color:var(--tx)}
-.btn.sm{padding:9px 14px;font-size:13.5px}
-.btn:active{transform:scale(.96)}
-.grid2{display:grid;grid-template-columns:1fr;gap:18px}
-@media(min-width:860px){.grid2{grid-template-columns:360px 1fr;align-items:start}}
-.phone{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#eee;box-shadow:0 18px 50px rgba(150,47,191,.18),0 0 0 6px #fff,0 0 0 7px var(--line)}
-.phone canvas{width:100%;height:100%;display:block}
-.sbar{position:absolute;top:10px;left:12px;right:12px;height:3px;border-radius:3px;background:rgba(255,255,255,.5)}
-.sbar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:#fff;border-radius:3px}
-.suser{position:absolute;top:20px;left:14px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.suser .ring{width:28px;height:28px;padding:2px}
-.suser .ring>div{padding:1px;font-size:11px;color:var(--tx);text-shadow:none}
-label.f{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:800}
-input[type=text],input[type=number],textarea,select{width:100%;background:#fcfafd;border:1.5px solid var(--line);color:var(--tx);border-radius:16px;padding:12px 14px;font-size:16px;font-family:inherit;font-weight:600;transition:border-color .15s,box-shadow .15s}
-textarea{min-height:160px;resize:vertical;line-height:1.55}
-textarea.h{min-height:60px}
-input:focus,textarea:focus,select:focus{outline:none;border-color:#e98ab7;box-shadow:0 0 0 4px rgba(214,41,118,.1);background:#fff}
-.days{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
-@media(min-width:760px){.days{grid-template-columns:1fr 1fr}}
-.day{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--sh)}
-.day.today{border-color:transparent;box-shadow:0 0 0 2px #e98ab7,var(--sh)}
-.day .dt{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.story-txt{white-space:pre-line;font-size:14.5px;background:var(--gs);border-radius:18px;padding:14px;margin:10px 0;line-height:1.55}
-.story-txt b.hl{display:block;font-size:15.5px;margin-bottom:6px;font-weight:900}
+.btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit;color:var(--tx);background:var(--soft);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+.btn svg.i{width:18px;height:18px}
+.btn.p{background:var(--tx);color:#fff}
+.btn.g{background:var(--g);color:#fff}
+.btn.lt{background:rgba(255,255,255,.16);color:#fff}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
+.btn.ic{padding:8px;border-radius:11px}
+.btn:active{transform:scale(.97)}
+.btn.full{width:100%}
+/* blocks */
+.stage{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:8px 0 4px}
+.stage .dot{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
+.stage b{display:block;font-size:15px}
+.stage p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:12px 0;box-shadow:var(--sh);overflow:hidden}
+.blk .bh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 0 16px}
+.blk .lab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.blk .lab svg.i{width:16px;height:16px}
+.blk textarea{display:block;width:100%;border:0;background:none;resize:none;font-family:inherit;color:var(--tx);padding:8px 16px 16px;font-size:16px;line-height:1.55;font-weight:600;overflow:hidden}
+.blk textarea:focus{outline:none}
+.blk.big textarea{font-size:19px;font-weight:900;line-height:1.35}
+.blk .kwline{padding:0 16px 14px;font-size:13.5px;color:var(--mut)}
 .kw{color:var(--pink);font-weight:900}
-.idea{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
-.idea:first-child{border-top:0}
-.idea .em{width:50px;height:50px;border-radius:50%;background:var(--g);padding:2.5px;flex:none}
-.idea .em div{width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
-.idea h4{margin:2px 0 2px;font-size:16px;font-weight:800}
-.idea p{margin:2px 0 10px;font-size:13.5px;color:var(--mut)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.note{font-size:13.5px;color:var(--mut);padding:12px 14px;border-radius:14px;background:var(--soft)}
+/* week list */
+.day{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:10px 0;box-shadow:var(--sh);overflow:hidden}
+.day.t{box-shadow:0 0 0 2px var(--tx),var(--sh);border-color:transparent}
+.day summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.day summary::-webkit-details-marker{display:none}
+.day .dd{width:44px;text-align:center;flex:none}
+.day .dd small{display:block;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.day .dd b{font-size:19px;font-weight:900}
+.day .ds{flex:1;min-width:0}
+.day .ds .st{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
+.day .ds .h{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .chev{color:var(--mut);transition:transform .2s}
+.day[open] .chev{transform:rotate(90deg)}
+.day .body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.txt{white-space:pre-line;font-size:14.5px;line-height:1.55;margin:12px 0}
+.txt .h{display:block;font-weight:900;font-size:15.5px;margin-bottom:6px}
+.txt .im{display:block;color:var(--mut);font-size:13.5px;margin-bottom:8px}
+/* forms */
+label.f{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:800}
+input[type=text],input[type=number],select{width:100%;background:#fff;border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;font-weight:600}
+input:focus,select:focus{outline:none;border-color:#c9c9d1;box-shadow:0 0 0 4px rgba(29,29,31,.06)}
+.seg{display:flex;background:#e9e9ee;border-radius:12px;padding:3px;gap:3px;margin:6px 0 4px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:8px 6px;border-radius:10px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit}
+.seg button.on{background:#fff;color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.item{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .em{width:46px;height:46px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.item h4{margin:0 0 2px;font-size:15.5px;font-weight:800}
+.item p{margin:2px 0 10px;font-size:13.5px;color:var(--mut)}
+.tag{display:inline-block;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mut);vertical-align:middle}
+.tag.dk{background:var(--tx);color:#fff}
 ol.steps,ul.ck{padding-left:22px;margin:6px 0}
 ol.steps li,ul.ck li{margin:8px 0}
 ol.steps li::marker{color:var(--pink);font-weight:900}
-ul.ck li::marker{color:var(--orange)}
-.tip{font-size:13.5px;color:#7a5a3a;background:#fff6ee;border-radius:16px;padding:12px 14px;margin-top:12px}
-.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--tx);color:#fff;font-weight:800;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:50;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-.seg{display:flex;background:var(--card2);border-radius:999px;padding:4px;gap:4px}
-.seg button{flex:1;border:0;background:none;color:var(--mut);padding:9px 8px;border-radius:999px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.2s}
-.seg button.on{background:#fff;color:var(--tx);box-shadow:0 2px 10px rgba(150,47,191,.12)}
+.story-txt{white-space:pre-line;font-size:14.5px;background:var(--soft);border-radius:14px;padding:14px;margin:10px 0}
+.story-txt b.hl{display:block;margin-bottom:6px}
+.tip{font-size:13.5px;color:var(--mut);background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:12px}
 .empty{text-align:center;color:var(--mut);padding:26px 10px}
-details summary{cursor:pointer;font-weight:800;padding:4px 0}
-.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
-.stars{display:flex;gap:6px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--tx);color:#fff;font-weight:800;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.22s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<header><div class="wrap hd">
-  <div class="ring"><div><span>📲</span></div></div>
-  <div><h1>Stories <span class="gtext">que Vendem</span></h1><small id="hdDate"></small></div>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-story" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3.5 2.2"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v13a2.5 2.5 0 0 0-2.5-2.5h-7zM21.5 4.5h-6A3.5 3.5 0 0 0 12 8v13a2.5 2.5 0 0 1 2.5-2.5h7z"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+ <symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+ <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></symbol>
+ <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.4-5A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+ <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></symbol>
+ <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h11M4 18h8"/></symbol>
+ <symbol id="i-tap" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="12" cy="12" r="1"/></symbol>
+</svg>
+
+<header id="hdr"><div class="wrap hd">
+  <button class="back" id="back" aria-label="Voltar"><svg class="i"><use href="#i-back"/></svg></button>
+  <div class="logo"><span><i></i></span></div>
+  <div><h1 id="hT">Stories Lucrativos</h1><small id="hS"></small></div>
 </div></header>
 
 <main class="wrap">
 
-<!-- HOJE -->
-<section class="tab on" id="t-hoje">
-  <div class="row" style="justify-content:space-between">
-    <div><span class="pill g" id="faseTag"></span></div>
-    <div class="seg" id="modoSeg" style="flex:1;min-width:260px">
-      <button data-m="semana" class="on">Produto da semana</button>
-      <button data-m="dia">Produto do dia</button>
+<!-- INÍCIO -->
+<section class="view on" id="v-home">
+  <h2 id="ola"></h2>
+  <p class="lead">Seu story de hoje já está pronto.</p>
+
+  <div class="card today">
+    <div class="eyebrow" id="hmStage"></div>
+    <div class="hl" id="hmHead"></div>
+    <p class="obj" id="hmObj"></p>
+    <div class="row" style="position:relative;z-index:1">
+      <button class="btn g" data-go="hoje">Abrir story de hoje</button>
+      <button class="btn lt" id="hmCopy"><svg class="i"><use href="#i-copy"/></svg>Copiar</button>
     </div>
   </div>
-  <h2 id="hojeTit" style="margin-top:12px"></h2>
-  <p class="mut" id="hojeDica" style="margin:4px 0 0"></p>
 
-  <div class="grid2" style="margin-top:16px">
-    <div>
-      <div class="phone">
-        <canvas id="cv" width="1080" height="1920"></canvas>
-        <div class="sbar"></div>
-        <div class="suser"><div class="ring"><div><span style="font-size:11px">A</span></div></div>alinetransforma <span style="opacity:.7;font-weight:400">2 h</span></div>
-      </div>
-      <div class="row" style="justify-content:center;margin-top:12px">
-        <label class="btn sm" for="foto">📷 Escolher foto</label>
-        <input type="file" id="foto" accept="image/*" hidden>
-        <select id="pos" style="width:auto;padding:9px 12px;font-size:14px;border-radius:999px">
-          <option value="top">Texto no topo</option>
-          <option value="mid">Texto no meio</option>
-          <option value="bot">Texto embaixo</option>
-        </select>
-        <button class="btn sm g" id="baixar">⬇️ Baixar story</button>
-      </div>
-      <p class="hint" style="text-align:center" id="fotoDica"></p>
-    </div>
-
-    <div>
-      <div class="card gb" style="margin-top:0">
-        <div class="row" style="justify-content:space-between">
-          <h3 style="margin:0">Texto do story de hoje</h3>
-          <button class="btn sm" id="outra">🔄 Outra versão</button>
-        </div>
-        <label class="f">Headline (1 linha, com emoji)</label>
-        <textarea class="h" id="eHead"></textarea>
-        <div class="row" style="margin-top:6px"><button class="btn sm" id="trocaHead">✨ Outra headline</button><button class="btn sm" data-copy="eHead">Copiar</button></div>
-        <label class="f">Texto curto (cada frase puxa a próxima)</label>
-        <textarea id="eBody"></textarea>
-        <div class="row" style="margin-top:6px"><button class="btn sm" data-copy="eBody">Copiar texto</button></div>
-        <label class="f">Chamada final</label>
-        <textarea class="h" id="eCta"></textarea>
-        <label class="f">Palavra-chave (pinte de outra cor no Instagram)</label>
-        <input type="text" id="eKw" maxlength="20">
-        <div class="row" style="margin-top:14px">
-          <button class="btn g" id="copiaTudo">📋 Copiar tudo</button>
-          <button class="btn" id="copiaIA">🤖 Copiar pra ajustar na IA</button>
-          <button class="btn" id="salvar">⭐ Salvar</button>
-        </div>
-      </div>
-
-      <div class="card" id="dmCard">
-        <h3>💬 Mensagem automática do direct</h3>
-        <p class="mut" style="margin:0 0 8px;font-size:14px">Cole isso no ManyChat pra quem comentar a palavra.</p>
-        <div class="story-txt" id="dmTxt"></div>
-        <button class="btn sm" id="copiaDm">Copiar mensagem</button>
-      </div>
-
-      <div class="card">
-        <div class="row" style="justify-content:space-between"><h3 style="margin:0">💡 Ideia pra vender hoje</h3><span class="pill o">muda todo dia</span></div>
-        <div id="ideiaHoje"></div>
-      </div>
-    </div>
+  <div class="apps">
+    <button class="app" data-go="hoje"><span class="sq" style="background:linear-gradient(135deg,#f9a03f,#e8336d)"><svg class="i"><use href="#i-story"/></svg></span>Story de hoje</button>
+    <button class="app" data-go="semana"><span class="sq" style="background:linear-gradient(135deg,#e8336d,#a8359e)"><svg class="i"><use href="#i-cal"/></svg></span>Semana</button>
+    <button class="app" data-go="ideias"><span class="sq" style="background:linear-gradient(135deg,#a8359e,#6d48d8)"><svg class="i"><use href="#i-bulb"/></svg></span>Produtos</button>
+    <button class="app" data-go="metodo"><span class="sq" style="background:linear-gradient(135deg,#5a5ae0,#3d8bf0)"><svg class="i"><use href="#i-book"/></svg></span>Método</button>
+    <button class="app" data-go="salvos"><span class="sq" style="background:linear-gradient(135deg,#2b2b33,#55556a)"><svg class="i"><use href="#i-save"/></svg></span>Salvos</button>
   </div>
+
+  <div class="sec-t">Sua semana</div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><div class="mut" style="font-size:13px;font-weight:800">Produto da semana</div><div style="font-weight:900;font-size:16px" id="hmProd"></div></div>
+      <button class="btn sm" data-go="semana">Ver plano</button>
+    </div>
+    <div class="week" id="hmWeek"></div>
+    <div class="legend"><span style="--c:var(--c-aq)">Aquecimento</span><span style="--c:var(--c-of)">Oferta</span><span style="--c:var(--c-cx)">Conexão</span></div>
+  </div>
+
+  <div class="sec-t">Ideia de produto pra hoje</div>
+  <div class="card" id="hmIdeia" style="padding-top:4px;padding-bottom:4px"></div>
+</section>
+
+<!-- STORY DE HOJE -->
+<section class="view" id="v-hoje">
+  <div class="stage"><span class="dot" id="stDot"></span><div><b id="stTit"></b><p id="stObj"></p></div></div>
+
+  <div class="blk"><div class="bh"><span class="lab"><svg class="i"><use href="#i-img"/></svg>Ideia de imagem</span></div>
+    <textarea id="eImg" rows="1"></textarea></div>
+
+  <div class="blk big"><div class="bh"><span class="lab"><svg class="i"><use href="#i-type"/></svg>Headline</span>
+    <div class="row" style="gap:6px"><button class="btn ic" id="trocaHead" title="Outra headline"><svg class="i"><use href="#i-ref"/></svg></button><button class="btn ic" data-copy="eHead" title="Copiar"><svg class="i"><use href="#i-copy"/></svg></button></div></div>
+    <textarea id="eHead" rows="1"></textarea></div>
+
+  <div class="blk" id="bBody"><div class="bh"><span class="lab"><svg class="i"><use href="#i-text"/></svg>Copy</span>
+    <button class="btn ic" data-copy="eBody" title="Copiar"><svg class="i"><use href="#i-copy"/></svg></button></div>
+    <textarea id="eBody" rows="3"></textarea></div>
+
+  <div class="blk"><div class="bh"><span class="lab" id="ctaLab"><svg class="i"><use href="#i-tap"/></svg>Chamada final</span>
+    <button class="btn ic" data-copy="eCta" title="Copiar"><svg class="i"><use href="#i-copy"/></svg></button></div>
+    <textarea id="eCta" rows="1"></textarea>
+    <div class="kwline" id="kwLine"></div></div>
+
+  <div class="actions">
+    <button class="btn p" id="copiaTudo"><svg class="i"><use href="#i-copy"/></svg>Copiar tudo</button>
+    <button class="btn" id="outra"><svg class="i"><use href="#i-ref"/></svg>Outra versão</button>
+    <button class="btn" id="copiaIA"><svg class="i"><use href="#i-spark"/></svg>Ajustar na IA</button>
+    <button class="btn" id="salvar"><svg class="i"><use href="#i-save"/></svg>Salvar</button>
+  </div>
+
+  <div class="blk" id="dmCard"><div class="bh"><span class="lab"><svg class="i"><use href="#i-msg"/></svg>Mensagem automática do direct</span>
+    <button class="btn ic" id="copiaDm" title="Copiar"><svg class="i"><use href="#i-copy"/></svg></button></div>
+    <div class="txt" id="dmTxt" style="padding:0 16px 4px;margin:8px 0 12px"></div></div>
+  <p class="note">Monte no seu celular com a sua foto e a fonte do Instagram. Pinte a palavra-chave de outra cor e coloque um 👇 ou uma setinha.</p>
 </section>
 
 <!-- SEMANA -->
-<section class="tab" id="t-semana">
-  <h2>Plano da semana</h2>
-  <p class="mut" style="margin-top:2px">Seg a qua: aquece falando do problema ou do resultado, sem dizer o que é. Qui e sex: abre a oferta com 1 story. Sáb e dom: só conexão.</p>
-  <div class="card gb">
+<section class="view" id="v-semana">
+  <p class="lead">Segunda a quarta você aquece sem revelar o produto. Quinta e sexta abre a oferta com 1 story. Sábado e domingo, só conexão.</p>
+  <div class="card">
     <label class="f" style="margin-top:0">Produto desta semana</label>
     <select id="selProd"></select>
-    <p class="hint" id="selInfo"></p>
-    <div class="row" style="margin-top:10px">
-      <button class="btn sm" id="sorteia">🎲 Sugerir outro</button>
-      <button class="btn sm" id="irCriar">➕ Usar um produto meu</button>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sm" id="sorteia"><svg class="i"><use href="#i-dice"/></svg>Sugerir outro</button>
+      <button class="btn sm" id="irCriar"><svg class="i"><use href="#i-plus"/></svg>Cadastrar produto meu</button>
     </div>
   </div>
-  <div class="days" id="dias"></div>
+  <div id="dias"></div>
 </section>
 
-<!-- IDEIAS -->
-<section class="tab" id="t-ideias">
-  <h2>Ideias de produtos baratos</h2>
-  <p class="mut" style="margin-top:2px">Pra vender no direct depois do story. Os preços dos seus produtos atuais são sugestões: confira antes de usar.</p>
-  <div class="seg" id="filtroSeg" style="margin-top:12px">
+<!-- PRODUTOS -->
+<section class="view" id="v-ideias">
+  <p class="lead">Produtos baratos pra vender no direct depois do story. Confira os preços antes de usar.</p>
+  <div class="seg" id="filtroSeg">
     <button data-f="todos" class="on">Todos</button>
     <button data-f="meu">Já tenho</button>
-    <button data-f="novo">Novas</button>
+    <button data-f="novo">Ideias</button>
     <button data-f="custom">Meus</button>
   </div>
   <div class="card" id="listaIdeias" style="padding-top:4px;padding-bottom:4px"></div>
 
-  <div class="card gb" id="criarCard">
-    <h3>➕ Cadastrar um produto meu</h3>
+  <div class="card" id="criarCard">
+    <h3>Cadastrar um produto meu</h3>
     <p class="mut" style="margin:0;font-size:14px">A ferramenta monta os stories da semana com ele.</p>
-    <label class="f">Nome do produto</label><input type="text" id="cNome" placeholder="Ex.: Planilha de preço certo">
+    <label class="f">Nome do produto</label><input type="text" id="cNome" placeholder="Ex.: Planilha do preço certo">
     <div class="row" style="gap:10px;flex-wrap:nowrap">
       <div style="flex:1"><label class="f">Preço</label><input type="text" id="cPreco" placeholder="R$ 19,90"></div>
       <div style="flex:1"><label class="f">Palavra-chave</label><input type="text" id="cKw" placeholder="PREÇO" maxlength="20"></div>
@@ -225,17 +271,18 @@ details summary{cursor:pointer;font-weight:800;padding:4px 0}
     <label class="f">Resultado que ela quer (começando com verbo)</label><input type="text" id="cRes" placeholder="ver lucro de verdade em cada venda">
     <label class="f">O que você entrega</label><input type="text" id="cAj" placeholder="uma planilha simples que mostra o preço certo">
     <label class="f">Chamada final (opcional)</label><input type="text" id="cPara" placeholder="Comenta PREÇO que eu te mando a planilha">
-    <div class="row" style="margin-top:14px"><button class="btn g" id="cSalvar">Salvar produto</button></div>
+    <button class="btn p full" id="cSalvar" style="margin-top:16px">Salvar produto</button>
   </div>
 </section>
 
 <!-- MÉTODO -->
-<section class="tab" id="t-metodo">
-  <h2>O método do story único</h2>
-  <p class="mut" style="margin-top:2px">O que a Stella ensina nas duas aulas, organizado pra você seguir.</p>
+<section class="view" id="v-metodo">
+  <p class="lead">O que a Stella ensina nas duas aulas, organizado pra consulta.</p>
+  
+  
 
   <div class="card gb">
-    <h3>📲 A estrutura (menos de 10 minutos)</h3>
+    <h3>A estrutura (menos de 10 minutos)</h3>
     <ol class="steps">
       <li><b>Uma foto que chama atenção</b> e conversa com o texto (você fazendo algo, o produto, o resultado).</li>
       <li><b>Headline de 1 linha, no máximo 2, com emoji.</b> Ela tem um único trabalho: fazer a pessoa parar de passar os stories.</li>
@@ -245,7 +292,7 @@ details summary{cursor:pointer;font-weight:800;padding:4px 0}
   </div>
 
   <div class="card gb">
-    <h3>✍️ A copy que ativa o "quero agora"</h3>
+    <h3>A copy que ativa o "quero agora"</h3>
     <p style="margin:0 0 8px">A regra dela: <b>a primeira frase existe pra pessoa ler a segunda. A segunda, pra ler a terceira.</b> A cada linha a pessoa pensa "opa, como assim?" e continua até a palavra.</p>
     <div class="story-txt"><b class="hl">O caminho de um story dela, linha por linha:</b>Se eu não consigo vencer [o problema], eu faço diferente. → <i>opa, diferente como?</i>
 Me antecipo. → <i>como assim?</i>
@@ -260,7 +307,7 @@ Pra [benefício no dia a dia], comenta <span class="kw">PALAVRA</span> 👇</div
   </div>
 
   <div class="card">
-    <h3>🔑 A palavra-chave</h3>
+    <h3>A palavra-chave</h3>
     <ul class="ck">
       <li>Curta e fácil de digitar, sem preguiça e sem erro.</li>
       <li>Melhor ainda se for o nome do produto ou da mudança que ele traz.</li>
@@ -270,25 +317,25 @@ Pra [benefício no dia a dia], comenta <span class="kw">PALAVRA</span> 👇</div
   </div>
 
   <div class="card">
-    <h3>🚀 Por que pedir comentário e não colocar link</h3>
+    <h3>Por que pedir comentário e não colocar link</h3>
     <p style="margin:0">Segundo ela, o story com figurinha de link chega a cerca de 1/5 das pessoas que o story com comentário alcança. Cada comentário faz o Instagram entregar pra mais gente, que comenta também, e vira uma bola de neve. Ela mostra stories com 58 mil e 76 mil de alcance e de 1.700 a 3.800 comentários.</p>
   </div>
 
   <div class="card">
-    <h3>🤖 O funil por trás</h3>
+    <h3>O funil por trás</h3>
     <ol class="steps">
       <li>Pessoa comenta a palavra no story.</li>
       <li>A automação (ManyChat) manda no direct a mensagem com o link.</li>
       <li>O link vai direto pro checkout, o mais simples possível. O checkout "feinho" dela é o que mais converte.</li>
       <li>O destino pode ser produto barato, isca gratuita, ferramenta ou link de parceria.</li>
     </ol>
-    <div class="tip">No ManyChat: crie a automação "Comentário em story", coloque a palavra-chave e escreva a mensagem com o link. A aba Hoje já te dá a mensagem pronta.</div>
+    <div class="tip">No ManyChat: crie a automação "Comentário em story", coloque a palavra-chave e escreva a mensagem com o link. A tela Story de hoje já te dá a mensagem pronta.</div>
   </div>
 
   <div class="card">
-    <h3>♻️ Pulos do gato</h3>
+    <h3>Pulos do gato</h3>
     <ul class="ck">
-      <li><b>Reposte os campeões.</b> Ela postou o melhor story 3 vezes e vendeu o mesmo nas 3. Use a aba Salvos pra guardar os seus.</li>
+      <li><b>Reposte os campeões.</b> Ela postou o melhor story 3 vezes e vendeu o mesmo nas 3. Use a pasta Salvos pra guardar os seus.</li>
       <li><b>IA como revisora:</b> ela tira print do story pronto e pede "ajusta pra converter 20x mais". Usa só o que fizer sentido (às vezes só o título).</li>
       <li><b>Crianças:</b> não mostre o rosto. Só mãozinha, de costas ou desfocado. Prefira fotos suas.</li>
       <li>Ela trocou os stories de "novelinha", que tomavam o dia, por esse formato de 1 story só.</li>
@@ -296,36 +343,27 @@ Pra [benefício no dia a dia], comenta <span class="kw">PALAVRA</span> 👇</div
   </div>
 
   <div class="card">
-    <h3>🧲 Modelos de headline que funcionaram pra ela</h3>
+    <h3>Modelos de headline que funcionaram pra ela</h3>
     <ul class="ck" id="modelosHead"></ul>
   </div>
+
 </section>
 
 <!-- SALVOS -->
-<section class="tab" id="t-salvos">
-  <h2>Meus campeões</h2>
-  <p class="mut" style="margin-top:2px">Guarde os stories que deram certo e anote quantos comentários tiveram. Story campeão se reposta.</p>
+<section class="view" id="v-salvos">
+  <p class="lead">Guarde os stories que deram certo. Story campeão se reposta.</p>
   <div id="listaSalvos"></div>
   <div class="card">
-    <h3>💾 Backup</h3>
-    <p class="mut" style="margin:0 0 10px;font-size:14px">Seus dados ficam só neste aparelho. Pra passar do computador pro celular, copie o backup e cole no outro.</p>
+    <h3>Backup</h3>
+    <p class="mut" style="margin:0 0 12px;font-size:14px">Seus dados ficam neste aparelho. Pra levar do computador pro celular, copie aqui e cole no outro.</p>
     <div class="row"><button class="btn sm" id="bkCopiar">Copiar backup</button><button class="btn sm" id="bkColar">Colar backup</button></div>
   </div>
 </section>
 
 </main>
-
-<nav class="tabs">
-  <button data-t="hoje" class="on"><span class="ic"><i>📲</i></span>Hoje</button>
-  <button data-t="semana"><span class="ic"><i>🗓️</i></span>Semana</button>
-  <button data-t="ideias"><span class="ic"><i>💡</i></span>Ideias</button>
-  <button data-t="metodo"><span class="ic"><i>📖</i></span>Método</button>
-  <button data-t="salvos"><span class="ic"><i>⭐</i></span>Salvos</button>
-</nav>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ================== DADOS ================== */
 const PRODUTOS = [
  {id:"pwv", tipo:"meu", em:"📲", nome:"Protocolo WhatsApp que Vende", preco:"R$ 67", kw:"GRUPO",
   dv:"manda oferta no grupo e ninguém responde", r:"vender toda semana pelo grupo de WhatsApp",
@@ -470,251 +508,181 @@ const FORMULAS_HEAD = [
  p=>`Se você ${p.dv}, leia isso 👇`
 ];
 
-/* ================== UTIL ================== */
+/* ============ UTIL ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
-const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"], DC=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const LS="sqv_v1";
 let DB; try{DB=JSON.parse(localStorage.getItem(LS))||{}}catch(e){DB={}}
-DB.custom=DB.custom||[]; DB.semanas=DB.semanas||{}; DB.var=DB.var||{}; DB.salvos=DB.salvos||[]; DB.modo=DB.modo||"semana";
+DB.custom=DB.custom||[]; DB.semanas=DB.semanas||{}; DB.var=DB.var||{}; DB.salvos=DB.salvos||[];
 function save(){try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}}
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
-async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copiado ✓")}
-function hoje(){return new Date()}
-function dayNum(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1700)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copiado")}
+const hoje=()=>new Date();
+function dayNum(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
 function dKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function segundaDe(d){const x=new Date(d);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);x.setHours(12,0,0,0);return x}
-function wKey(d){return dKey(segundaDe(d))}
-function todos(){return PRODUTOS.concat(DB.custom)}
-function prodById(id){return todos().find(p=>p.id===id)}
-function produtoSemana(d){
-  const k=wKey(d); if(DB.semanas[k]&&prodById(DB.semanas[k])) return prodById(DB.semanas[k]);
-  const n=Math.floor(dayNum(segundaDe(d))/7); return PRODUTOS[n%PRODUTOS.length];
-}
-function ideiaDoDia(d,skip){const n=dayNum(d);let i=(n*7+3)%PRODUTOS.length;if(PRODUTOS[i].id===skip)i=(i+1)%PRODUTOS.length;return PRODUTOS[i]}
-function pick(arr,n){return arr[((n%arr.length)+arr.length)%arr.length]}
-
-/* corpo genérico para produtos cadastrados */
-function corposDe(p){
-  if(p.corpos&&p.corpos.length) return p.corpos;
-  return [`Se você ${p.dv}, eu faço diferente.\nEu uso ${p.aj}.\nSimples, rápido e direto ao ponto.\nSem lançamento, sem gravar vídeo, sem passar horas no celular.`];
-}
+function segundaDe(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(12,0,0,0);return x}
+const wKey=d=>dKey(segundaDe(d));
+const todos=()=>PRODUTOS.concat(DB.custom);
+const prodById=id=>todos().find(p=>p.id===id);
+function produtoSemana(d){const k=wKey(d);if(DB.semanas[k]&&prodById(DB.semanas[k]))return prodById(DB.semanas[k]);return PRODUTOS[Math.floor(dayNum(segundaDe(d))/7)%PRODUTOS.length]}
+function ideiaDoDia(d,skip){let i=(dayNum(d)*7+3)%PRODUTOS.length;if(PRODUTOS[i].id===skip)i=(i+1)%PRODUTOS.length;return PRODUTOS[i]}
+const pick=(a,n)=>a[((n%a.length)+a.length)%a.length];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function kwSpan(t,k){const i=k?t.lastIndexOf(k):-1;return i<0?t:t.slice(0,i)+`<span class="kw">${k}</span>`+t.slice(i+k.length)}
+function corposDe(p){return p.corpos&&p.corpos.length?p.corpos:[`Se você ${p.dv}, eu faço diferente.\nEu uso ${p.aj}.\nSimples, rápido e direto ao ponto.\nSem lançamento, sem gravar vídeo, sem passar horas no celular.`]}
 function headsDe(p){return (p.heads&&p.heads.length?p.heads:[`${cap(p.r)} com 1 coisa simples 🤯`,`Se você ${p.dv}, leia isso 👇`]).concat(FORMULAS_HEAD.map(f=>f(p)))}
 
-/* ================== PLANO DO DIA ================== */
-function planoDia(d, p, v){
-  const w=d.getDay(), n=dayNum(d)+v;
-  if(w>=1&&w<=3){
+/* ============ PLANO ============ */
+const ETAPA={aq:{n:"Aquecimento",c:"var(--c-aq)"},of:{n:"Oferta",c:"var(--c-of)"},cx:{n:"Conexão",c:"var(--c-cx)"}};
+function faseDe(w){return w>=1&&w<=3?"aq":(w===4||w===5)?"of":"cx"}
+function planoDia(d,p,v){
+  const w=d.getDay(), n=dayNum(d)+v, f=faseDe(w);
+  if(f==="aq"){
     const t=pick(AQUECE[w-1],n)(p);
-    return {fase:"aquecer",tag:["","🔥 Aquecer · dia 1 de 3","🔥 Aquecer · dia 2 de 3","🔥 Aquecer · dia 3 de 3"][w],
-      tit:["","Fale do problema, sem dizer o produto","Fale do resultado, sem dizer o produto","Crie expectativa pra amanhã"][w],
-      dica:`Hoje você não fala o nome nem o que é o produto (${p.nome}). Quem comentar ${t.k} entra na sua lista pra receber a oferta na quinta.`,
+    return {f,etapa:`Aquecimento · dia ${w} de 3`,
+      obj:["","Fale do problema que o produto resolve, sem dizer o que é.","Mostre o resultado, sem dizer o que é.","Avise que amanhã abre, ainda sem dizer o que é."][w]+` Quem comentar ${t.k} entra na lista da quinta.`,
+      img:["","Você com cara de quem vai contar um segredo, ou no dia a dia do negócio.","Você trabalhando, celular na mão, ou um print de resultado.","Você sorrindo pra câmera, clima de novidade chegando."][w],
       h:t.h,b:t.b,c:t.c,k:t.k,
-      dm:`Oi! Que bom que você comentou 💛\nAnotei teu nome aqui. Quinta eu te mando em primeira mão, antes de todo mundo.\nMe conta: hoje o que mais te trava nas vendas?`,
-      foto:"Foto sua com cara de quem está contando um segredo, ou fazendo algo do dia a dia do negócio."};
+      dm:`Oi! Que bom que você comentou 💛\nAnotei teu nome. Quinta eu te mando em primeira mão, antes de todo mundo.\nMe conta: hoje, o que mais te trava nas vendas?`};
   }
-  if(w===4||w===5){
-    const hs=headsDe(p), cs=corposDe(p);
-    let h=pick(hs,n), b=w===5&&cs.length>1?pick(cs,n+1):pick(cs,n), c=p.cta;
-    if(w===5){ h=hs.length>1?pick(hs,n+1):h; c="Só até hoje às 23h59. "+p.cta;}
-    return {fase:"oferta",tag:w===4?"💸 Oferta · abre hoje":"💸 Oferta · último dia",
-      tit:w===4?"Abra a oferta com 1 story só":"Último dia da oferta, mesmo formato",
-      dica:`Quem comenta ${p.kw} recebe o link no direct. Mande também, à mão, pra quem comentou na segunda, terça e quarta.`,
+  if(f==="of"){
+    const hs=headsDe(p), cs=corposDe(p); let h=pick(hs,n), b=pick(cs,n), c=p.cta;
+    if(w===5){h=hs.length>1?pick(hs,n+1):h; b=cs.length>1?pick(cs,n+1):b; c="Só até hoje às 23h59. "+p.cta;}
+    return {f,etapa:w===4?"Oferta · abertura":"Oferta · último dia",
+      obj:w===4?`Hoje o produto aparece: ${p.nome} (${p.preco}). Mande o link também pra quem comentou de segunda a quarta.`:`Mesmo formato de ontem, agora com prazo. Fecha hoje às 23h59.`,
+      img:"Foto que mostra o resultado: você trabalhando, o celular com pedidos, o produto em uso.",
       h,b,c,k:p.kw,
-      dm:`Oi! Que bom que você comentou 💛\nAqui está o ${p.nome} por ${p.preco}:\n[COLE O LINK DO CHECKOUT]\n${w===5?"A condição vai até hoje às 23h59.\n":""}Se ficar com alguma dúvida, me responde aqui.`,
-      foto:"Foto que mostra o resultado: você trabalhando, o celular com vendas, o produto em uso."};
+      dm:`Oi! Que bom que você comentou 💛\nAqui está o ${p.nome} por ${p.preco}:\n[COLE O LINK DO CHECKOUT]\n${w===5?"A condição vai até hoje às 23h59.\n":""}Qualquer dúvida, me responde aqui.`};
   }
-  const cx=pick(CONEXAO,n+(w===0?7:0));
-  return {fase:"conexao",tag:"🤍 Conexão · "+(w===6?"sábado":"domingo"),
-    tit:"Só conexão: foto sua e uma frase",
-    dica:"Sem oferta hoje. Uma foto sua e uma frase em que a audiência se reconheça. Se quiser conversa, use uma figurinha.",
-    h:cx[1],b:"",c:"Figurinha sugerida: "+pick(FIGURINHAS,n),k:"",
-    dm:"", foto:"Ideia de foto: "+cx[0]+"."};
-}
-function planoModoDia(d,v){
-  const p=ideiaDoDia(d,produtoSemana(d).id), n=dayNum(d)+v;
-  return {fase:"oferta",tag:"⚡ Produto do dia",tit:"Venda "+p.nome+" hoje",
-    dica:"Story único de oferta. Quem comenta "+p.kw+" recebe o link no direct.",
-    h:pick(headsDe(p),n),b:pick(corposDe(p),n),c:p.cta,k:p.kw,
-    dm:`Oi! Que bom que você comentou 💛\nAqui está o ${p.nome} por ${p.preco}:\n[COLE O LINK DO CHECKOUT]\nSe ficar com alguma dúvida, me responde aqui.`,
-    foto:"Foto sua mostrando o resultado ou o produto.", p};
+  const x=pick(CONEXAO,n+(w===0?7:0));
+  return {f,etapa:"Conexão · "+(w===6?"sábado":"domingo"),
+    obj:"Sem venda hoje. Uma foto sua e uma frase em que a sua audiência se reconheça.",
+    img:x[0]+".", h:x[1], b:"", c:pick(FIGURINHAS,n), k:"", fig:true, dm:""};
 }
 
-/* ================== CANVAS ================== */
-const cv=$("#cv"), cx=cv.getContext("2d"); let IMG=null;
-const FONT='"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-function wrapWords(text,maxW,font){
-  cx.font=font; const out=[];
-  String(text).split("\n").forEach(par=>{
-    if(!par.trim()){out.push([]);return}
-    let line=[],w=0; const sp=cx.measureText(" ").width;
-    par.split(/\s+/).filter(Boolean).forEach(word=>{
-      const ww=cx.measureText(word).width;
-      if(line.length&&w+sp+ww>maxW){out.push(line);line=[word];w=ww}else{w+=(line.length?sp:0)+ww;line.push(word)}
-    });
-    if(line.length) out.push(line);
-  });
-  return out;
+/* ============ NAVEGAÇÃO ============ */
+const TITULOS={home:"Stories Lucrativos",hoje:"Story de hoje",semana:"Plano da semana",ideias:"Produtos",metodo:"Método",salvos:"Salvos"};
+function go(v,push=true){
+  if(!TITULOS[v])v="home";
+  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.body.classList.toggle("inner",v!=="home");
+  $("#hT").textContent=TITULOS[v];
+  if(v==="home")montaHome(); if(v==="hoje")montaHoje(); if(v==="semana")montaSemana(); if(v==="ideias")montaIdeias(); if(v==="salvos")montaSalvos();
+  if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
+  window.scrollTo(0,0); cabecalho();
 }
-function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
-function blockSize(lines,font,lh){cx.font=font;let mw=0;lines.forEach(l=>{mw=Math.max(mw,cx.measureText(l.join(" ")).width)});return {w:mw,h:lines.length*lh}}
-function drawBlock(lines,font,lh,y,opt){
-  const pad=opt.pad, W=1080; cx.font=font;
-  const s=blockSize(lines,font,lh), bw=Math.min(s.w+pad*2,W-80), bx=(W-bw)/2;
-  cx.fillStyle=opt.bg; rr(bx,y,bw,s.h+pad*1.4,opt.r); cx.fill();
-  cx.textBaseline="middle";
-  lines.forEach((l,i)=>{
-    const lw=cx.measureText(l.join(" ")).width; let x=(W-lw)/2; const ly=y+pad*0.7+lh*i+lh/2;
-    l.forEach((word,j)=>{
-      const clean=word.replace(/[^\p{L}\p{N}]/gu,"");
-      cx.fillStyle=(opt.kw&&clean&&clean===clean.toUpperCase()&&clean.toUpperCase()===opt.kw.replace(/[^\p{L}\p{N}]/gu,"").toUpperCase())?"#d62976":opt.fg;
-      const t=word+(j<l.length-1?" ":""); cx.fillText(t,x,ly); x+=cx.measureText(t).width;
-    });
-  });
-  return s.h+pad*1.4;
-}
-function render(){
-  const W=1080,H=1920;
-  cx.clearRect(0,0,W,H);
-  if(IMG){const r=Math.max(W/IMG.width,H/IMG.height),w=IMG.width*r,h=IMG.height*r;cx.drawImage(IMG,(W-w)/2,(H-h)/2,w,h);cx.fillStyle="rgba(0,0,0,.08)";cx.fillRect(0,0,W,H)}
-  else{const g=cx.createLinearGradient(0,H,W,0);[["#ffe3cf",0],["#fbd3e6",.45],["#e3dcff",1]].forEach(([c,s])=>g.addColorStop(s,c));cx.fillStyle=g;cx.fillRect(0,0,W,H);
-    cx.fillStyle="rgba(43,34,51,.55)";cx.font="600 40px "+FONT;cx.textAlign="left";cx.textBaseline="alphabetic";cx.fillText("📷 Escolha sua foto",W/2-170,H-150);}
-  cx.textAlign="left";
-  const h=$("#eHead").value.trim(), b=$("#eBody").value.trim(), c=$("#eCta").value.trim(), k=$("#eKw").value.trim();
-  const fH="900 64px "+FONT, fB="600 43px "+FONT, fC="900 45px "+FONT;
-  const lH=wrapWords(h,880,fH), lB=b?wrapWords(b,860,fB):[], lC=(c&&!c.startsWith("Figurinha"))?wrapWords(c+(k?" 👇":""),860,fC):[];
-  const gap=26, hh=lH.length*76+38, bh=lB.length?lB.length*58+34:0, ch=lC.length?lC.length*60+34:0;
-  const total=hh+(bh?gap+bh:0)+(ch?gap+ch:0);
-  const pos=$("#pos").value; let y=pos==="top"?230:pos==="mid"?(H-total)/2:H-total-260;
-  y+=drawBlock(lH,fH,76,y,{pad:28,bg:"#ffffff",fg:"#000",r:26})+gap;
-  if(lB.length) y+=drawBlock(lB,fB,58,y,{pad:24,bg:"rgba(255,255,255,.93)",fg:"#111",r:24})+gap;
-  if(lC.length) drawBlock(lC,fC,60,y,{pad:24,bg:"#ffffff",fg:"#000",r:24,kw:k});
-}
-let rT; function rerender(){clearTimeout(rT);rT=setTimeout(render,60)}
+window.addEventListener("popstate",()=>go(location.hash.slice(1)||"home",false));
+$("#back").onclick=()=>{if(history.length>1&&location.hash)history.back();else go("home")};
+window.addEventListener("scroll",()=>$("#hdr").classList.toggle("sc",scrollY>4));
 
-/* ================== HOJE ================== */
+/* ============ HOME ============ */
+function hojePlano(){const d=hoje();return planoDia(d,produtoSemana(d),DB.var[dKey(d)]||0)}
+function textoDe(pl){return pl.fig?[pl.h,"Figurinha: "+pl.c].join("\n\n"):[pl.h,pl.b,pl.c+" 👇"].filter(Boolean).join("\n\n")}
+function montaHome(){
+  const d=hoje(), hr=d.getHours(), p=produtoSemana(d), pl=hojePlano();
+  $("#ola").textContent=(hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite")+", Aline";
+  $("#hmStage").textContent=pl.etapa; $("#hmHead").textContent=pl.h; $("#hmObj").textContent=pl.obj.split(". ")[0].replace(/\.$/,"")+".";
+  $("#hmProd").textContent=p.nome;
+  const seg=segundaDe(d); let h="";
+  for(let i=0;i<7;i++){const dd=new Date(seg);dd.setDate(seg.getDate()+i);const f=faseDe(dd.getDay());h+=`<div class="wd ${dKey(dd)===dKey(d)?"t":""}">${DC[dd.getDay()]}<b style="background:${ETAPA[f].c}">${dd.getDate()}</b></div>`}
+  $("#hmWeek").innerHTML=h;
+  const id=ideiaDoDia(d,p.id);
+  $("#hmIdeia").innerHTML=`<div class="item"><div class="em">${id.em}</div><div style="flex:1"><h4>${esc(id.nome)}</h4><p>${esc(id.preco)} · palavra <span class="kw">${esc(id.kw)}</span><br>Pra quem ${esc(id.dv)}.</p><button class="btn sm" data-sem="${id.id}">Usar como produto da semana</button></div></div>`;
+}
+$("#hmCopy").onclick=()=>copy(textoDe(hojePlano()));
+
+/* ============ HOJE ============ */
 let CUR=null, headIdx=0;
-function vKey(){return dKey(hoje())+"_"+DB.modo}
+function autosize(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}
 function montaHoje(){
-  const d=hoje(), v=DB.var[vKey()]||0;
-  const pS=produtoSemana(d);
-  CUR = DB.modo==="dia" ? planoModoDia(d,v) : planoDia(d,pS,v);
-  CUR.prod = CUR.p||pS;
-  $("#faseTag").textContent=CUR.tag;
-  $("#hojeTit").textContent=CUR.tit;
-  $("#hojeDica").textContent=CUR.dica;
-  $("#eHead").value=CUR.h; $("#eBody").value=CUR.b; $("#eCta").value=CUR.c; $("#eKw").value=CUR.k;
-  $("#fotoDica").textContent=CUR.foto;
-  $("#dmCard").style.display=CUR.dm?"":"none";
-  $("#dmTxt").textContent=CUR.dm;
-  $$("#modoSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===DB.modo));
-  headIdx=0; render(); montaIdeiaHoje();
+  CUR=hojePlano(); CUR.prod=produtoSemana(hoje());
+  $("#stDot").style.background=ETAPA[CUR.f].c; $("#stTit").textContent=CUR.etapa; $("#stObj").textContent=CUR.obj;
+  $("#eImg").value=CUR.img; $("#eHead").value=CUR.h; $("#eBody").value=CUR.b; $("#eCta").value=CUR.c;
+  $("#bBody").style.display=CUR.fig?"none":"";
+  $("#ctaLab").lastChild.textContent=CUR.fig?"Figurinha sugerida":"Chamada final";
+  $("#kwLine").innerHTML=CUR.k?`Palavra-chave: <span class="kw">${esc(CUR.k)}</span>, pinte de outra cor`:"";
+  $("#dmCard").style.display=CUR.dm?"":"none"; $("#dmTxt").textContent=CUR.dm;
+  headIdx=0; requestAnimationFrame(()=>$$("#v-hoje textarea").forEach(autosize));
 }
-function montaIdeiaHoje(){
-  const d=hoje(), p=ideiaDoDia(d,produtoSemana(d).id);
-  $("#ideiaHoje").innerHTML=`<div class="idea" style="border:0;padding-bottom:4px"><div class="em"><div>${p.em}</div></div><div style="flex:1"><h4>${p.nome}</h4><p>${p.preco} · palavra <span class="kw">${p.kw}</span><br>Pra quem ${p.dv}.</p><div class="row"><button class="btn sm g" data-act="dia">Fazer story de oferta hoje</button><button class="btn sm" data-act="sem" data-id="${p.id}">Usar na semana</button></div></div></div>`;
-}
-function textoCompleto(){const h=$("#eHead").value.trim(),b=$("#eBody").value.trim(),c=$("#eCta").value.trim(),k=$("#eKw").value.trim();return [h,b,c+(k?" 👇":"")].filter(Boolean).join("\n\n")}
-
-/* ================== SEMANA ================== */
-function montaSemana(){
-  const d=hoje(), p=produtoSemana(d), seg=segundaDe(d);
-  const sel=$("#selProd"); sel.innerHTML=todos().map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${x.em||"⭐"} ${x.nome} (${x.preco})</option>`).join("");
-  $("#selInfo").textContent=`Palavra da oferta: ${p.kw}. Pra quem ${p.dv}.`;
-  const v=DB.var[dKey(d)+"_semana"]||0;
-  let html="";
-  for(let i=0;i<7;i++){
-    const dd=new Date(seg); dd.setDate(seg.getDate()+i);
-    const isT=dKey(dd)===dKey(d); const pl=planoDia(dd,p,isT?v:0);
-    const cls=pl.fase==="aquecer"?"o":pl.fase==="oferta"?"p":"b";
-    const txt=pl.fase==="conexao"?`<b class="hl">${esc(pl.h)}</b><span class="mut">${esc(pl.foto)}\n${esc(pl.c)}</span>`:`<b class="hl">${esc(pl.h)}</b>${esc(pl.b)}\n\n${kwSpan(esc(pl.c),esc(pl.k))} 👇`;
-    html+=`<div class="day ${isT?"today":""}"><div class="dt"><b>${DIAS[dd.getDay()]} <span class="mut" style="font-weight:400">${dd.getDate()}/${dd.getMonth()+1}</span>${isT?' <span class="pill g" style="margin-left:4px">hoje</span>':""}</b><span class="pill ${cls}">${pl.tag.split("·")[0].trim()}</span></div><div class="mut" style="font-size:13px">${esc(pl.tit)}</div><div class="story-txt">${txt}</div><div class="row"><button class="btn sm" data-copyday="${i}">Copiar</button></div></div>`;
-  }
-  $("#dias").innerHTML=html;
-  $("#dias")._p=p; $("#dias")._seg=seg;
-}
-function kwSpan(t,k){const i=k?t.lastIndexOf(k):-1;return i<0?t:t.slice(0,i)+`<span class="kw">${k}</span>`+t.slice(i+k.length)}
-function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
-
-/* ================== IDEIAS ================== */
-let FILTRO="todos";
-function montaIdeias(){
-  const d=hoje(), pid=produtoSemana(d).id;
-  const lista=todos().filter(p=>FILTRO==="todos"||(FILTRO==="custom"?p.custom:p.tipo===FILTRO));
-  $("#listaIdeias").innerHTML=lista.length?lista.map(p=>`<div class="idea"><div class="em"><div>${p.em||"⭐"}</div></div><div style="flex:1"><h4>${esc(p.nome)} ${p.id===pid?'<span class="pill g">da semana</span>':""}</h4><p>${esc(p.preco)} · palavra <span class="kw">${esc(p.kw)}</span> · ${p.custom?"meu produto":p.tipo==="meu"?"já tenho":"ideia nova"}<br>Pra quem ${esc(p.dv)}.<br>Promessa: ${esc(p.r)}.</p><div class="row"><button class="btn sm g" data-act="sem" data-id="${p.id}">Usar na semana</button>${p.custom?`<button class="btn sm" data-del="${p.id}">Apagar</button>`:""}</div></div></div>`).join(""):`<div class="empty">Nada aqui ainda. Cadastre um produto seu abaixo.</div>`;
-}
-
-/* ================== SALVOS ================== */
-function montaSalvos(){
-  const l=DB.salvos;
-  $("#listaSalvos").innerHTML=l.length?l.map((s,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13px">${s.data}${s.prod?" · "+esc(s.prod):""}</span>${s.campeao?'<span class="pill g">🏆 campeão</span>':""}</div><div class="story-txt"><b class="hl">${esc(s.h)}</b>${esc(s.b)}${s.c?"\n\n"+esc(s.c):""}</div><label class="f" style="margin-top:4px">Quantos comentários teve?</label><input type="number" inputmode="numeric" value="${s.com||""}" data-com="${i}" placeholder="Ex.: 85"><div class="row" style="margin-top:10px"><button class="btn sm g" data-repost="${i}">♻️ Repostar hoje</button><button class="btn sm" data-camp="${i}">${s.campeao?"Tirar 🏆":"Marcar 🏆"}</button><button class="btn sm" data-delsalvo="${i}">Apagar</button></div></div>`).join(""):`<div class="card empty">Quando gostar de um story, toque em ⭐ Salvar na aba Hoje.</div>`;
-}
-
-/* ================== EVENTOS ================== */
-$$("nav.tabs button").forEach(b=>b.onclick=()=>{$$("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));$$("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+b.dataset.t));
-  if(b.dataset.t==="semana")montaSemana(); if(b.dataset.t==="ideias")montaIdeias(); if(b.dataset.t==="salvos")montaSalvos(); window.scrollTo(0,0)});
-function irAba(t){$(`nav.tabs button[data-t="${t}"]`).click()}
-$$("#modoSeg button").forEach(b=>b.onclick=()=>{DB.modo=b.dataset.m;save();montaHoje()});
-["#eHead","#eBody","#eCta","#eKw"].forEach(s=>$(s).addEventListener("input",rerender));
-$("#eKw").addEventListener("change",()=>{$("#eKw").value=$("#eKw").value.toUpperCase();render()});
-$("#pos").onchange=render;
-$("#foto").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{IMG=im;render()};im.src=r.result};r.readAsDataURL(f)};
-$("#outra").onclick=()=>{const k=vKey();DB.var[k]=(DB.var[k]||0)+1;save();montaHoje();toast("Nova versão ✨")};
+$$("#v-hoje textarea").forEach(t=>t.addEventListener("input",()=>autosize(t)));
+function textoAtual(){const h=$("#eHead").value.trim(),b=$("#eBody").value.trim(),c=$("#eCta").value.trim();return CUR&&CUR.fig?[h,"Figurinha: "+c].join("\n\n"):[h,b,c+(CUR&&CUR.k?" 👇":"")].filter(Boolean).join("\n\n")}
 $("#trocaHead").onclick=()=>{
-  let hs;
-  if(CUR.fase==="conexao") hs=CONEXAO.map(c=>c[1]);
-  else if(CUR.fase==="aquecer") hs=AQUECE[hoje().getDay()-1].map(f=>f(CUR.prod).h);
-  else hs=headsDe(CUR.prod);
-  headIdx=(headIdx+1)%hs.length; let h=hs[headIdx]; if(h===$("#eHead").value){headIdx=(headIdx+1)%hs.length;h=hs[headIdx]}
-  $("#eHead").value=h; render();
+  let hs=CUR.f==="cx"?CONEXAO.map(c=>c[1]):CUR.f==="aq"?AQUECE[hoje().getDay()-1].map(f=>f(CUR.prod).h):headsDe(CUR.prod);
+  headIdx=(headIdx+1)%hs.length; if(hs[headIdx]===$("#eHead").value)headIdx=(headIdx+1)%hs.length;
+  $("#eHead").value=hs[headIdx]; autosize($("#eHead"));
 };
 $$("[data-copy]").forEach(b=>b.onclick=()=>copy($("#"+b.dataset.copy).value));
-$("#copiaTudo").onclick=()=>copy(textoCompleto());
+$("#copiaTudo").onclick=()=>copy(textoAtual());
 $("#copiaDm").onclick=()=>copy($("#dmTxt").textContent);
-$("#copiaIA").onclick=()=>copy(`Ajusta esse story pra converter 20x mais.\nRegras:\n- Headline de 1 linha com emoji: desejo, problema específico ou frase de impacto, que faça a pessoa parar.\n- Texto curto em que a primeira frase existe pra pessoa ler a segunda, a segunda pra ler a terceira (a pessoa tem que pensar \"opa, como assim?\" a cada linha).\n- Use números e coisas concretas e tire o peso (\"sem lançamento, sem gravar vídeo\").\n- Linguagem simples, de quem conversa com uma empreendedora de negócio pequeno. Sem as palavras "transformar", "jornada" e "publicar".\n- Terminar com "Pra [benefício], comenta ${$("#eKw").value.trim()||"[PALAVRA]"}".\nMe dê 3 versões.\n\nStory:\n${textoCompleto()}`);
-$("#salvar").onclick=()=>{DB.salvos.unshift({data:new Date().toLocaleDateString("pt-BR"),prod:CUR.fase==="conexao"?"conexão":CUR.prod.nome,h:$("#eHead").value.trim(),b:$("#eBody").value.trim(),c:$("#eCta").value.trim()+($("#eKw").value.trim()?" 👇":""),k:$("#eKw").value.trim()});save();toast("Salvo em ⭐")};
-$("#baixar").onclick=()=>{render();cv.toBlob(async bl=>{
-  const f=new File([bl],"story-"+dKey(hoje())+".png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
-  const u=URL.createObjectURL(bl), a=document.createElement("a"); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(u),4000); toast("Story baixado ✓");
-},"image/png")};
-document.addEventListener("click",e=>{
-  const t=e.target.closest("button"); if(!t)return;
-  if(t.dataset.act==="dia"){DB.modo="dia";save();irAba("hoje");montaHoje();}
-  if(t.dataset.act==="sem"){DB.semanas[wKey(hoje())]=t.dataset.id;DB.modo="semana";save();toast("Produto da semana trocado ✓");irAba("hoje");montaHoje();}
-  if(t.dataset.del){DB.custom=DB.custom.filter(p=>p.id!==t.dataset.del);save();montaIdeias()}
-  if(t.dataset.copyday!==undefined){const i=+t.dataset.copyday,seg=$("#dias")._seg,dd=new Date(seg);dd.setDate(seg.getDate()+i);const isT=dKey(dd)===dKey(hoje());const pl=planoDia(dd,$("#dias")._p,isT?(DB.var[dKey(hoje())+"_semana"]||0):0);copy(pl.fase==="conexao"?pl.h+"\n\n"+pl.foto+"\n"+pl.c:[pl.h,pl.b,pl.c+" 👇"].join("\n\n"))}
-  if(t.dataset.repost!==undefined){const s=DB.salvos[+t.dataset.repost];irAba("hoje");$("#eHead").value=s.h;$("#eBody").value=s.b;$("#eCta").value=s.c.replace(/\s*👇$/,"");$("#eKw").value=s.k||"";render();toast("Carregado pra repostar ♻️")}
-  if(t.dataset.camp!==undefined){const s=DB.salvos[+t.dataset.camp];s.campeao=!s.campeao;save();montaSalvos()}
-  if(t.dataset.delsalvo!==undefined){DB.salvos.splice(+t.dataset.delsalvo,1);save();montaSalvos()}
-});
-document.addEventListener("change",e=>{if(e.target.dataset.com!==undefined){DB.salvos[+e.target.dataset.com].com=e.target.value;save()}});
-$("#selProd").onchange=e=>{DB.semanas[wKey(hoje())]=e.target.value;save();montaSemana();montaHoje()};
-$("#sorteia").onclick=()=>{const cur=produtoSemana(hoje()).id;let p;do{p=PRODUTOS[Math.floor(Math.random()*PRODUTOS.length)]}while(p.id===cur);DB.semanas[wKey(hoje())]=p.id;save();montaSemana();montaHoje();toast(p.em+" "+p.nome)};
-$("#irCriar").onclick=()=>{irAba("ideias");setTimeout(()=>$("#criarCard").scrollIntoView({behavior:"smooth"}),50)};
+$("#outra").onclick=()=>{const k=dKey(hoje());DB.var[k]=(DB.var[k]||0)+1;save();montaHoje();toast("Nova versão")};
+$("#copiaIA").onclick=()=>copy(`Ajusta esse story pra converter 20x mais.\nRegras:\n- Headline de 1 linha com emoji: desejo, problema específico ou frase de impacto, que faça a pessoa parar.\n- Texto curto em que a primeira frase existe pra pessoa ler a segunda, a segunda pra ler a terceira (a pessoa tem que pensar "opa, como assim?" a cada linha).\n- Use números e coisas concretas e tire o peso ("sem lançamento, sem gravar vídeo").\n- Linguagem simples, de quem conversa com uma empreendedora de negócio pequeno. Sem as palavras "transformar", "jornada" e "publicar".\n- Terminar com "Pra [benefício], comenta ${CUR.k||"[PALAVRA]"}" ou "Comenta ${CUR.k||"[PALAVRA]"} que eu te mostro exatamente como eu faço".\nMe dê 3 versões.\n\nStory:\n${textoAtual()}`);
+$("#salvar").onclick=()=>{DB.salvos.unshift({data:new Date().toLocaleDateString("pt-BR"),prod:CUR.f==="cx"?"Conexão":CUR.prod.nome,h:$("#eHead").value.trim(),b:$("#eBody").value.trim(),c:$("#eCta").value.trim(),k:CUR.k,fig:!!CUR.fig});save();toast("Salvo")};
+
+/* ============ SEMANA ============ */
+function montaSemana(){
+  const d=hoje(), p=produtoSemana(d), seg=segundaDe(d);
+  $("#selProd").innerHTML=todos().map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${esc(x.nome)} · ${esc(x.preco)}</option>`).join("");
+  let h="";
+  for(let i=0;i<7;i++){
+    const dd=new Date(seg);dd.setDate(seg.getDate()+i);const t=dKey(dd)===dKey(d);
+    const pl=planoDia(dd,p,t?(DB.var[dKey(d)]||0):0);
+    const body=pl.fig?`<span class="im">Imagem: ${esc(pl.img)}</span><span class="h">${esc(pl.h)}</span>Figurinha: ${esc(pl.c)}`:`<span class="im">Imagem: ${esc(pl.img)}</span><span class="h">${esc(pl.h)}</span>${esc(pl.b)}\n\n${kwSpan(esc(pl.c),esc(pl.k))} 👇`;
+    h+=`<details class="day ${t?"t":""}" ${t?"open":""}><summary><div class="dd"><small>${DC[dd.getDay()]}</small><b>${dd.getDate()}</b></div><div class="ds"><div class="st" style="color:${ETAPA[pl.f].c}">${esc(pl.etapa)}</div><div class="h">${esc(pl.h)}</div></div><svg class="i chev"><use href="#i-chev"/></svg></summary><div class="body"><p class="mut" style="font-size:13.5px;margin:12px 0 0">${esc(pl.obj)}</p><div class="txt">${body}</div><button class="btn sm" data-cday="${i}"><svg class="i"><use href="#i-copy"/></svg>Copiar</button></div></details>`;
+  }
+  $("#dias").innerHTML=h; $("#dias")._p=p; $("#dias")._seg=seg;
+}
+$("#selProd").onchange=e=>{DB.semanas[wKey(hoje())]=e.target.value;save();montaSemana();toast("Produto da semana trocado")};
+$("#sorteia").onclick=()=>{const cur=produtoSemana(hoje()).id;let p;do{p=PRODUTOS[Math.floor(Math.random()*PRODUTOS.length)]}while(p.id===cur);DB.semanas[wKey(hoje())]=p.id;save();montaSemana();toast(p.nome)};
+$("#irCriar").onclick=()=>{go("ideias");setTimeout(()=>$("#criarCard").scrollIntoView({behavior:"smooth"}),60)};
+
+/* ============ PRODUTOS ============ */
+let FILTRO="todos";
+function montaIdeias(){
+  const pid=produtoSemana(hoje()).id;
+  const l=todos().filter(p=>FILTRO==="todos"||(FILTRO==="custom"?p.custom:p.tipo===FILTRO));
+  $("#listaIdeias").innerHTML=l.length?l.map(p=>`<div class="item"><div class="em">${p.em||"⭐"}</div><div style="flex:1"><h4>${esc(p.nome)} ${p.id===pid?'<span class="tag dk">desta semana</span>':""}</h4><p>${esc(p.preco)} · palavra <span class="kw">${esc(p.kw)}</span> · ${p.custom?"meu produto":p.tipo==="meu"?"já tenho":"ideia nova"}<br>Pra quem ${esc(p.dv)}.<br>Promessa: ${esc(p.r)}.</p><div class="row">${p.id===pid?"":`<button class="btn sm" data-sem="${p.id}">Usar como produto da semana</button>`}${p.custom?`<button class="btn sm" data-del="${p.id}">Apagar</button>`:""}</div></div></div>`).join(""):`<div class="empty">Nada aqui ainda. Cadastre um produto seu abaixo.</div>`;
+}
 $$("#filtroSeg button").forEach(b=>b.onclick=()=>{FILTRO=b.dataset.f;$$("#filtroSeg button").forEach(x=>x.classList.toggle("on",x===b));montaIdeias()});
 $("#cSalvar").onclick=()=>{
-  const g=s=>$(s).value.trim(); const nome=g("#cNome");
+  const g=s=>$(s).value.trim(), nome=g("#cNome");
   if(!nome||!g("#cDor")||!g("#cRes")){toast("Preencha nome, problema e resultado");return}
   const kw=(g("#cKw")||nome.split(/\s+/)[0]).toUpperCase();
-  const p={id:"c"+Date.now(),custom:true,tipo:"custom",em:"⭐",nome,preco:g("#cPreco")||"R$ ?",kw,dv:g("#cDor").replace(/^(você|voce)\s+/i,""),r:g("#cRes"),aj:g("#cAj")||"um passo a passo simples",cta:g("#cPara")||`Comenta ${kw} que eu te mostro exatamente como eu faço`};
-  DB.custom.push(p); DB.semanas[wKey(hoje())]=p.id; save();
+  DB.custom.push({id:"c"+Date.now(),custom:true,tipo:"custom",em:"⭐",nome,preco:g("#cPreco")||"R$ ?",kw,dv:g("#cDor").replace(/^(você|voce)\s+/i,""),r:g("#cRes"),aj:g("#cAj")||"um passo a passo simples",cta:g("#cPara")||`Comenta ${kw} que eu te mostro exatamente como eu faço`});
+  DB.semanas[wKey(hoje())]=DB.custom[DB.custom.length-1].id; save();
   ["#cNome","#cPreco","#cKw","#cDor","#cRes","#cAj","#cPara"].forEach(s=>$(s).value="");
-  toast("Produto salvo e colocado na semana ✓"); montaIdeias(); montaHoje();
+  toast("Salvo e colocado nesta semana"); montaIdeias();
 };
-$("#bkCopiar").onclick=()=>copy(JSON.stringify(DB));
-$("#bkColar").onclick=()=>{const t=prompt("Cole aqui o backup:");if(!t)return;try{const o=JSON.parse(t);DB=Object.assign({custom:[],semanas:{},var:{},salvos:[],modo:"semana"},o);save();montaHoje();montaSalvos();toast("Backup restaurado ✓")}catch(e){toast("Backup inválido")}};
 
-/* ================== INÍCIO ================== */
-function cabecalho(){const d=hoje();$("#hdDate").textContent=`${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`}
-$("#modelosHead").innerHTML=MODELOS_HEAD.map(m=>`<li>${esc(m)}</li>`).join("");
-let ultimoDia=dKey(hoje());
-cabecalho(); montaHoje();
-if(document.fonts&&document.fonts.ready){document.fonts.load("900 64px Nunito");document.fonts.load("600 43px Nunito");document.fonts.ready.then(()=>render())}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dKey(hoje())!==ultimoDia){ultimoDia=dKey(hoje());cabecalho();montaHoje();montaSemana()}});
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+/* ============ SALVOS ============ */
+function montaSalvos(){
+  const l=DB.salvos;
+  $("#listaSalvos").innerHTML=l.length?l.map((s,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13px">${s.data} · ${esc(s.prod||"")}</span>${s.campeao?'<span class="tag dk">Campeão</span>':""}</div><div class="txt"><span class="h">${esc(s.h)}</span>${esc(s.b||"")}${s.c?"\n\n"+(s.fig?"Figurinha: ":"")+kwSpan(esc(s.c),esc(s.k||"")):""}</div><label class="f" style="margin-top:0">Comentários que teve</label><input type="number" inputmode="numeric" value="${s.com||""}" data-com="${i}" placeholder="Ex.: 85"><div class="row" style="margin-top:12px"><button class="btn sm p" data-rep="${i}">Copiar pra repostar</button><button class="btn sm" data-camp="${i}">${s.campeao?"Tirar campeão":"Marcar campeão"}</button><button class="btn sm" data-dels="${i}">Apagar</button></div></div>`).join(""):`<div class="card empty">Quando gostar de um story, toque em Salvar.</div>`;
+}
+$("#bkCopiar").onclick=()=>copy(JSON.stringify(DB));
+$("#bkColar").onclick=()=>{const t=prompt("Cole aqui o backup:");if(!t)return;try{DB=Object.assign({custom:[],semanas:{},var:{},salvos:[]},JSON.parse(t));save();montaSalvos();toast("Backup restaurado")}catch(e){toast("Backup inválido")}};
+
+/* ============ EVENTOS GERAIS ============ */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t)return;
+  if(t.dataset.go)go(t.dataset.go);
+  if(t.dataset.sem){DB.semanas[wKey(hoje())]=t.dataset.sem;save();toast("Produto da semana trocado");if($("#v-home").classList.contains("on"))montaHome();else montaIdeias()}
+  if(t.dataset.del){DB.custom=DB.custom.filter(p=>p.id!==t.dataset.del);save();montaIdeias()}
+  if(t.dataset.cday!==undefined){const i=+t.dataset.cday,dd=new Date($("#dias")._seg);dd.setDate(dd.getDate()+i);const tt=dKey(dd)===dKey(hoje());copy(textoDe(planoDia(dd,$("#dias")._p,tt?(DB.var[dKey(hoje())]||0):0)))}
+  if(t.dataset.rep!==undefined){const s=DB.salvos[+t.dataset.rep];copy(s.fig?[s.h,"Figurinha: "+s.c].join("\n\n"):[s.h,s.b,s.c+(s.k?" 👇":"")].filter(Boolean).join("\n\n"))}
+  if(t.dataset.camp!==undefined){const s=DB.salvos[+t.dataset.camp];s.campeao=!s.campeao;save();montaSalvos()}
+  if(t.dataset.dels!==undefined){DB.salvos.splice(+t.dataset.dels,1);save();montaSalvos()}
+});
+document.addEventListener("change",e=>{if(e.target.dataset.com!==undefined){DB.salvos[+e.target.dataset.com].com=e.target.value;save()}});
+
+/* ============ INÍCIO ============ */
+function cabecalho(){const d=hoje();$("#hS").textContent=`${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`}
+$("#modelosHead")&&($("#modelosHead").innerHTML=MODELOS_HEAD.map(m=>`<li>${esc(m)}</li>`).join(""));
+let ultimo=dKey(hoje());
+go(location.hash.slice(1)||"home",false);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dKey(hoje())!==ultimo){ultimo=dKey(hoje());go(location.hash.slice(1)||"home",false)}});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
