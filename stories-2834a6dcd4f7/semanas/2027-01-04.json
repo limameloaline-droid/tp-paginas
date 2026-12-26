@@ -1,0 +1,78 @@
+{
+ "produto": "volta",
+ "nota": "Primeira semana de 2027: dezembro trouxe muita cliente nova e janeiro esfria, então o produto é Mensagens de Pós-venda, pra quem comprou no Natal voltar a comprar sem gastar com anúncio.",
+ "dias": {
+  "1": {
+   "img": "Você olhando no celular a lista de pedidos de dezembro, cara de quem sente falta.",
+   "h": "\"Ela comprou no Natal e sumiu\" 😱",
+   "b": "Dezembro encheu teu direct de cliente nova: presente da sogra, amigo secreto, lembrancinha da professora. Aí janeiro chega, o grupo fica quieto e você começa a caçar cliente nova de novo. Só que quem comprou em dezembro já confia em você, já sabe como paga e já recebeu teu produto em casa. Ela não sumiu porque não gostou. Ela sumiu porque ninguém chamou ela de volta. Essa semana eu te mostro como chamar.",
+   "c": "Se você tem cliente assim, me responde \"EU\"",
+   "k": "EU"
+  },
+  "2": {
+   "img": "Você segurando um pano de prato dobrado, sorrindo pra câmera.",
+   "h": "R$ 1.813 com as mesmas clientes 😳",
+   "b": "Ela vende pano de prato e vendia R$ 176. Mesmo produto, mesmas clientes, mesmo grupo de WhatsApp, e passou pra R$ 1.813. Não precisou de cliente nova. Precisou saber o que falar pra quem já estava ali. E a cliente que já comprou de você é a que mais escuta o que você tem pra dizer. Quinta eu te mostro o que eu mando pra ela.",
+   "c": "Quer ver primeiro? Me responde \"QUERO\"",
+   "k": "QUERO"
+  },
+  "3": {
+   "img": "Você tirando os enfeites da árvore no Dia de Reis, fazendo \"shhh\" com o dedo.",
+   "h": "Amanhã eu abro 🔴",
+   "b": "Todo janeiro eu escuto \"ela comprou uma vez e nunca mais voltou\". Agora finalmente criei forma de resolver isso de um jeito simples. Eu abro AMANHÃ: as mensagens que eu mando pra quem já comprou, prontas pra você copiar. Quem está na lista entra primeiro, no preço de estreia.",
+   "c": "Me responde \"AVISA\" aqui que eu te coloco na lista",
+   "k": "AVISA"
+  },
+  "4": {
+   "img": "Você mostrando a tela do celular com uma conversa de WhatsApp aberta (nome da cliente escondido).",
+   "h": "No ar!!! 🔥",
+   "b": "As Mensagens de Pós-venda que Fazem Recomprar tão no ar. São 3 mensagens prontas: uma de cuidado, uma pedindo a opinião dela e uma de novidade. Você manda pra quem comprou no Natal e ela volta a comprar em janeiro, sem você gastar com anúncio. Hoje e amanhã no preço de estreia: de {de} por {preco}.",
+   "c": "Comenta \"VOLTA\" que eu te mando o link agora",
+   "k": "VOLTA"
+  },
+  "5": {
+   "img": "Você com o celular na mão, cara de despedida.",
+   "h": "Último dia 💔",
+   "b": "Sou muito grata por cada uma que entrou nesses dias. De verdade. Mas a condição de estreia das Mensagens de Pós-venda encerra HOJE, e quando encerrar, {preco} vira {de}.",
+   "c": "Comenta \"VOLTA\" pra entrar antes de fechar",
+   "k": "VOLTA",
+   "etapa": "Oferta · último dia"
+  },
+  "6": {
+   "img": "Você guardando os enfeites de Natal numa caixa, celular do lado.",
+   "h": "Guardei a árvore, voltei pro grupo 🎄",
+   "c": "Enquete: \"Já guardou a árvore?\" Já / Ainda não 😅"
+  },
+  "0": {
+   "img": "Você olhando o app do banco no celular (valores escondidos), sorrindo.",
+   "h": "Motivação de empreendedora adulta é vendas e Pix 💸",
+   "c": "Caixinha: \"Já fez a primeira venda de 2027?\""
+  }
+ },
+ "livres": [
+  {
+   "tema": "Liquidação de janeiro",
+   "img": "Você com uma arara ou prateleira de produtos, segurando uma etiqueta de preço.",
+   "h": "Não saia baixando preço em janeiro 🤐",
+   "b": "Janeiro chega, a venda esfria e a primeira ideia é fazer liquidação de tudo. Só que dar desconto sem planejar não é estratégia, é desespero. Antes de mexer no preço, separa o que está parado, escolhe pra quem vai oferecer primeiro e marca até quando vale. Assim o desconto vira venda e não vira prejuízo.",
+   "c": "Pra vender em janeiro sem queimar teu preço, comenta \"AULA\"",
+   "k": "AULA"
+  },
+  {
+   "tema": "Começo de ano",
+   "img": "Você com cara de cansada segurando o celular, caderno de metas do lado.",
+   "h": "\"Esse ano eu vou postar todo dia\" 😅",
+   "b": "Toda virada de ano eu vejo essa promessa, e ela costuma durar até o dia 15. Postar todo dia cansa e, sozinho, não traz pedido. O que traz é ter um produto por semana, um grupo de WhatsApp que conversa com você e uma oferta com prazo pra acabar. Isso cabe até numa rotina corrida de casa, filho e trabalho.",
+   "c": "Pra ver como eu faço no meu grupo, comenta \"GRUPO\"",
+   "k": "GRUPO"
+  },
+  {
+   "tema": "Começo de ano",
+   "img": "Você rolando as conversas do direct no celular, com cara de quem achou algo.",
+   "h": "\"Vou pensar\" de dezembro ainda vale 👀",
+   "b": "Aquela cliente que perguntou o preço em dezembro e respondeu \"vou pensar\" não esqueceu de você. Ela só se perdeu no meio da correria de fim de ano. Manda hoje uma mensagem curta lembrando o que ela olhou e perguntando se ainda quer. Tem venda de janeiro parada no teu direct esperando você chamar.",
+   "c": "Pra saber o que mandar pra ela, comenta \"DIRECT\"",
+   "k": "DIRECT"
+  }
+ ]
+}
